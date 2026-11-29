@@ -1,5 +1,5 @@
 /* 217 Cares — offline shell for the pantry list */
-var VERSION = "217cares-v93";
+var VERSION = "217cares-v94";
 var SHELL = [
   "./",
   "index.html",
@@ -9,6 +9,8 @@ var SHELL = [
   "assets/lang-sync.js",
   "assets/contact.js",
   "assets/install.js",
+  "assets/emailjs-config.js",
+  "assets/report-send.js",
   "assets/logo.png",
   "assets/favicon-32.png",
   "assets/favicon-192.png",

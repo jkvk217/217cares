@@ -180,26 +180,24 @@
     els.note.textContent = "";
     els.fallback.hidden = true;
 
-    fetch("/api/report", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        message: text,
-        email: els.email.value.trim(),
-        subject: words.subject,
-        elapsed: Date.now() - openedAt,
-        website: els.trap.value
-      })
-    }).then(function (res) {
-      return res.json().catch(function () { return { error: "send_failed" }; })
-        .then(function (payload) { return { ok: res.ok, body: payload }; });
+    if (!window.reportSend) {
+      fail(true);
+      return;
+    }
+
+    window.reportSend({
+      message: text,
+      email: els.email.value.trim(),
+      subject: words.subject,
+      elapsed: Date.now() - openedAt,
+      website: els.trap.value
     }).then(function (result) {
-      if (result.ok && result.body.ok) {
+      if (result.ok) {
         els.note.textContent = words.sent;
         els.email.value = "";
         return;
       }
-      fail(result.body.error === "not_configured");
+      fail(result.notConfigured);
     }).catch(function () {
       fail(false);
     }).then(function () {

@@ -1070,13 +1070,18 @@
       if (!reportConfigured) reportFailed("report.notConfigured");
       return;
     }
+    // A host without the server function (GitHub Pages) sends straight to EmailJS
+    // from the browser, so a missing endpoint is not a failure there.
+    var useBrowser = !!(window.EMAILJS_SITE && window.EMAILJS_SITE.publicKey);
     fetch("/api/report").then(function (res) {
+      if (res.status === 404 || res.status === 405) return null;
       return res.json();
     }).then(function (body) {
-      reportConfigured = !!(body && body.configured);
+      reportConfigured = body ? !!(body && body.configured) : useBrowser;
       if (!reportConfigured) reportFailed("report.notConfigured");
     }).catch(function () {
-      reportConfigured = false;
+      reportConfigured = useBrowser;
+      if (!reportConfigured) reportFailed("report.notConfigured");
     });
   }
 
@@ -1099,6 +1104,10 @@
       reportEls.text.focus();
       return;
     }
+    if (!window.reportSend) {
+      reportFailed("report.notConfigured");
+      return;
+    }
 
     var subject = reportMode === "contact"
       ? t("contact.subject")
@@ -1110,26 +1119,19 @@
     reportEls.note.textContent = "";
     reportEls.fallback.hidden = true;
 
-    fetch("/api/report", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        message: text,
-        email: reportEls.email.value.trim(),
-        subject: subject,
-        elapsed: Date.now() - reportOpenedAt,
-        website: reportEls.trap.value
-      })
-    }).then(function (res) {
-      return res.json().catch(function () { return { error: "send_failed" }; })
-        .then(function (body) { return { ok: res.ok, body: body }; });
+    window.reportSend({
+      message: text,
+      email: reportEls.email.value.trim(),
+      subject: subject,
+      elapsed: Date.now() - reportOpenedAt,
+      website: reportEls.trap.value
     }).then(function (result) {
-      if (result.ok && result.body.ok) {
+      if (result.ok) {
         reportEls.note.textContent = t("report.sent");
         reportEls.email.value = "";
         return;
       }
-      reportFailed(result.body.error === "not_configured" ? "report.notConfigured" : "report.failed");
+      reportFailed(result.notConfigured ? "report.notConfigured" : "report.failed");
     }).catch(function () {
       reportFailed("report.failed");
     }).then(function () {
