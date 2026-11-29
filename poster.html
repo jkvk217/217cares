@@ -73,6 +73,9 @@
     margin-bottom: 18px;
   }
   .top-main { flex: 1 1 auto; }
+  .qr { flex: 0 0 auto; text-align: center; }
+  .qr img { width: 132px; height: 132px; display: block; }
+  .qr span { display: block; font-family: system-ui, sans-serif; font-size: 10.5px; color: var(--muted); margin-top: 4px; }
   .days { columns: 2; column-gap: 26px; }
   .day { break-inside: avoid; margin: 0 0 14px; }
   .day h2 {
@@ -116,6 +119,7 @@
     h1 { font-size: 30px; }
     .entry { font-size: 11.5px; }
     .day { margin-bottom: 10px; }
+    .qr img { width: 110px; height: 110px; }
   }
 </style>
 </head>
@@ -139,7 +143,8 @@
     en: {
       eyebrow: "Springfield, Illinois",
       title: "Food pantries &amp; free meals",
-      sub: "What is open in the next seven days.",
+      sub: "What is open in the next seven days. Scan the code for live hours, maps and directions.",
+      scan: "Scan for the live list",
       today: "Today",
       empty: "Nothing listed",
       hours: "Hours",
@@ -155,7 +160,8 @@
     es: {
       eyebrow: "Springfield, Illinois",
       title: "Despensas de alimentos y comidas gratis",
-      sub: "Lo que está abierto en los próximos siete días.",
+      sub: "Lo que está abierto en los próximos siete días. Escanea el código para ver horarios, mapa e indicaciones.",
+      scan: "Escanea para ver la lista en vivo",
       today: "Hoy",
       empty: "Nada listado",
       hours: "Horario",
@@ -327,10 +333,12 @@
     var root = document.getElementById("poster");
     var pantry = target ? data.pantries.filter(function (p) { return p.id === target; })[0] : null;
 
+    var qr = pantry ? "qr/" + pantry.id + ".png" : "assets/qr-site.png";
     var head = '<div class="top"><div class="top-main">' +
       '<p class="eyebrow">' + t("eyebrow") + "</p>" +
       "<h1>" + (pantry ? pantry.name : t("title")) + "</h1>" +
-      '<p class="sub">' + (pantry ? pantry.address + " · " + t("sub") : t("sub")) + "</p></div></div>";
+      '<p class="sub">' + (pantry ? pantry.address + " · " + t("sub") : t("sub")) + "</p></div>" +
+      '<div class="qr"><img src="' + qr + '" alt="" /><span>' + t("scan") + "</span></div></div>";
 
     root.innerHTML = head;
     var body = document.createElement("div");
