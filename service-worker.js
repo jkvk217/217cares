@@ -1,5 +1,5 @@
 /* 217 Cares — offline shell for the pantry list */
-var VERSION = "217cares-v92";
+var VERSION = "217cares-v93";
 var SHELL = [
   "./",
   "index.html",
