@@ -12,6 +12,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "St. John's Breadline",
+        "telephone": "217-528-6098",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "430 N 5th St",
@@ -62,6 +63,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Kumler Outreach Ministries",
+        "telephone": "217-523-2269",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "303 N Grand Ave E",
@@ -98,6 +100,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "A Table of Life Ministries",
+        "telephone": "217-720-5100",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "2600 S 5th St",
@@ -138,6 +141,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Dream Center",
+        "telephone": "217-685-9375",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "1480 N 5th St",
@@ -182,6 +186,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Firm Family Foundation",
+        "telephone": "217-707-8850",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "520 S Livingston St",
@@ -214,6 +219,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Real Life Church",
+        "telephone": "217-528-2299",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "2701 Hermitage Rd",
@@ -236,6 +242,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Washington Street Mission",
+        "telephone": "217-544-9011",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "408 N 4th St",
@@ -268,6 +275,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "St. Martin de Porres",
+        "telephone": "217-299-7921",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "1725 S Grand Ave E",
@@ -302,6 +310,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Abundant Faith",
+        "telephone": "217-585-4000",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "301 W Reynolds St",
@@ -334,6 +343,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Faith Ministries International",
+        "telephone": "217-553-7874",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "3075 Normandy Rd",
@@ -356,6 +366,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Grace Lutheran",
+        "telephone": "217-522-3965",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "714 E Capitol Ave",
@@ -390,6 +401,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Fifth Street Renaissance",
+        "telephone": "217-544-5040",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "1315 N 5th St",
@@ -422,6 +434,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Emmanuel Temple",
+        "telephone": "217-525-0156",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "2401 E Ash St",
@@ -476,6 +489,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "The Salvation Army",
+        "telephone": "217-525-2196",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "1600 E Clear Lake Ave",
@@ -510,6 +524,7 @@
       "item": {
         "@type": "FoodEstablishment",
         "name": "Word & Spirit Worship Center",
+        "telephone": "217-679-1930",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "2105 E Reservoir St",

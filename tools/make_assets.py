@@ -1,11 +1,9 @@
-"""Build the installable-app icons and the QR codes used by the poster and share pages.
+"""Build the installable-app icons.
 
 Run after changing the logo or the site address:  python3 tools/make_assets.py
 """
-import json
 import os
 
-import segno
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,22 +41,5 @@ def make_icons():
     print("icons: icon-192.png, icon-512.png, icon-maskable-512.png")
 
 
-def save_qr(url, path, scale=10):
-    qr = segno.make(url, error="m")
-    qr.save(path, scale=scale, border=2, dark="#14503c", light="#ffffff")
-
-
-def make_qr():
-    save_qr(SITE, os.path.join(ROOT, "assets", "qr-site.png"), scale=8)
-
-    out = os.path.join(ROOT, "qr")
-    os.makedirs(out, exist_ok=True)
-    pantries = json.load(open(DATA, encoding="utf-8"))["pantries"]
-    for p in pantries:
-        save_qr(SITE + "#" + p["id"], os.path.join(out, p["id"] + ".png"), scale=6)
-    print("qr: assets/qr-site.png + %d pantry codes" % len(pantries))
-
-
 if __name__ == "__main__":
     make_icons()
-    make_qr()

@@ -100,6 +100,7 @@
       "install.hint": "Open the browser menu and pick “Install app” or “Add to Home screen”.",
       "map.loading": "Loading the map…",
       "footer.poster": "Print a poster",
+      "footer.top": "Back to top",
       "card.next": "Next {when} · {time}",
       "card.nextAt": "Next at {time}",
       "card.tomorrow": "tomorrow",
@@ -263,6 +264,7 @@
       "install.hint": "Abre el menú del navegador y elige “Instalar app” o “Agregar a inicio”.",
       "map.loading": "Cargando el mapa…",
       "footer.poster": "Imprimir un cartel",
+      "footer.top": "Volver arriba",
       "card.next": "Próximo {when} · {time}",
       "card.nextAt": "Próximo a las {time}",
       "card.tomorrow": "mañana",
@@ -2073,6 +2075,14 @@
     highlightTarget();
     startQuietLocation();
 
+    // A link from the About or Privacy page: /#contact opens the contact form
+    // directly, so "Contact Us" there does something instead of dumping you at
+    // the top of the list.
+    if (location.hash === "#contact") {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
+      openContact();
+    }
+
     // Trust what actually arrived: a fresh copy always clears the banner, even when
     // the device still reports itself as offline.
     if (cachedAt) showOffline(tf("offline.showing", { date: stampLabel(cachedAt) }));
@@ -2103,6 +2113,14 @@
   }
 
   function boot() {
+    // Phones restore the last scroll position on reload, and a home-screen app
+    // reopens wherever it was left, which drops people into the middle of the
+    // list. Always start at the top unless a deep link asked for a listing.
+    try {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    } catch (e) { /* older browsers */ }
+    if (!location.hash) window.scrollTo(0, 0);
+
     var retryBtn = document.getElementById("offline-retry");
     if (retryBtn) retryBtn.addEventListener("click", retry);
     window.addEventListener("online", function () { retry(); });

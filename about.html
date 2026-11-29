@@ -10,9 +10,15 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="14503c" />
+  <link rel="alternate" hreflang="en" href="https://food-pantries-of-springfield-x4t7p1.freebuff.site/about" />
+  <link rel="alternate" hreflang="es" href="https://food-pantries-of-springfield-x4t7p1.freebuff.site/es/about" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/scroll-top.js"></script>
+  <script src="assets/lang-sync.js"></script>
+  <script src="assets/contact.js" defer></script>
+  <script src="assets/install.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to the page</a>
 
   <nav class="site-nav" aria-label="Site">
@@ -29,9 +35,15 @@
   <main class="doc" id="main">
     <div class="wrap">
       <div class="doc-inner">
+        <div class="doc-lang">
+          <span class="lang-switch" role="group" aria-label="Language">
+            <a href="about" class="is-active" aria-current="true">English</a>
+            <a href="es/about" lang="es" hreflang="es">Español</a>
+          </span>
+        </div>
         <h1>About <strong>217 Cares</strong></h1>
         <p class="doc-lede">
-          <strong>217 Cares</strong> is a free, unofficial <strong>Directory</strong> of food pantries, hot meals and food giveaways in
+          <strong>217 Cares</strong> is a free, unofficial directory of food pantries, hot meals and food giveaways in
           Springfield, Illinois — built so that someone who needs food today can find the nearest open
           door without having to take desperate measures or simply go without.
         </p>
@@ -73,13 +85,13 @@
         </p>
         <p>
           If you know of a pantry, church, school or community group in Springfield that gives out food
-          and is not listed here, send it in through the Contact us button on the <strong>Directory</strong> page.
+          and is not listed here, send it in through the <a href="./#contact">Contact us</a> button on the directory page.
           Adding a listing is free and always will be.
         </p>
 
         <h2>Built for a phone, and for a bad connection</h2>
         <ul>
-          <li>Click the <strong>Install app</strong> button on the <strong>Directory</strong> page to add it to your home screen.</li>
+          <li>Click <a href="./" data-install><strong>Install app</strong></a> to add it to your home screen.</li>
           <li>You can also utilize the printed version if you prefer to have that as a backup or hang it on your fridge.</li>
           <li>Directions open in whatever map app you already use.</li>
           <li>There is a week view if you are planning ahead instead of eating today.</li>
@@ -87,11 +99,11 @@
 
         <h2>Language</h2>
         <p>
-          The <strong>Directory</strong> is available in English and Spanish. The Spanish text is a working translation
+          The directory is available in English and Spanish. The Spanish text is a working translation
           and is being reviewed by native speakers — if a phrase reads wrong to you, tell us and it will
           be fixed. If there is a language that is not represented that would assist you in any way,
-          please do not hesitate to utilize the <strong>Contact Us</strong> option on the <strong>Directory</strong> page and we
-          will be happy to accommodate. You can also email
+          please do not hesitate to utilize the <a href="./#contact"><strong>Contact Us</strong></a> option on the
+          directory page and we will be happy to accommodate. You can also email
           <a href="mailto:217cares@gmail.com">217cares@gmail.com</a>.
         </p>
 
@@ -114,10 +126,12 @@
         <span><strong>This page is unofficial and not run by any of the organizations listed.</strong></span>
       </p>
       <p class="footer-links">
-        <a href="./">Back to the <strong>Directory</strong></a>
+        <a href="./">Back to the directory</a>
         <a href="privacy">Privacy</a>
         <a href="poster.html">Print a poster</a>
+        <a href="#top">Back to top</a>
       </p>
+      <p class="copyright">© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
     </div>
   </footer>
 </body>

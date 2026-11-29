@@ -11,7 +11,7 @@ import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
-COPY = ["assets", "data", "cal", "qr", "p"]
+COPY = ["assets", "data", "cal", "p", "es"]
 FILES = [
     "index.html",
     "about.html",
@@ -25,10 +25,12 @@ FILES = [
 
 
 def main():
-    # Windows can hold a handle on a just-written file, so never fail on cleanup:
-    # overwrite in place instead of insisting on an empty folder.
-    if not os.path.isdir(DIST):
-        os.makedirs(DIST)
+    # Start from an empty folder: a deploy must never carry content that has been
+    # removed from source (an old qr/ folder, for example). Windows can hold a
+    # handle on a just-written file, so a failed cleanup must not stop the build,
+    # and the copies below overwrite in place if anything survives.
+    shutil.rmtree(DIST, ignore_errors=True)
+    os.makedirs(DIST, exist_ok=True)
     for name in COPY:
         shutil.copytree(os.path.join(ROOT, name), os.path.join(DIST, name), dirs_exist_ok=True)
     for name in FILES:

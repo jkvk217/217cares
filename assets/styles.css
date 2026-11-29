@@ -85,7 +85,7 @@ a { color: inherit; }
   display: inline-block;
   padding: .5rem .72rem;
   border-radius: 999px;
-  font-size: .9rem;
+  font-size: 18px;
   font-weight: 600;
   color: var(--muted);
   text-decoration: none;
@@ -97,7 +97,7 @@ a { color: inherit; }
 @media (max-width: 620px) {
   .site-nav .wrap { gap: .4rem; }
   .site-nav-mark { font-size: .92rem; }
-  .site-nav-links a { padding: .5rem .45rem; font-size: .85rem; }
+  .site-nav-links a { padding: .5rem .45rem; }
 }
 
 /* ---------- text pages: about, privacy ---------- */
@@ -181,7 +181,8 @@ a { color: inherit; }
   border-radius: 999px;
   padding: 3px;
 }
-.lang-switch button {
+.lang-switch button,
+.lang-switch a {
   font: inherit;
   font-size: .82rem;
   font-weight: 600;
@@ -192,9 +193,23 @@ a { color: inherit; }
   border-radius: 999px;
   padding: .34rem .8rem;
   cursor: pointer;
+  text-decoration: none;
 }
-.lang-switch button.is-active { background: var(--green); color: #fff; }
-.lang-switch button:focus-visible { outline: 2px solid var(--green-2); outline-offset: 2px; }
+.lang-switch button.is-active,
+.lang-switch a.is-active { background: var(--green); color: #fff; }
+.lang-switch button:focus-visible,
+.lang-switch a:focus-visible { outline: 2px solid var(--green-2); outline-offset: 2px; }
+
+/* The guidance the install link shows when the browser has no prompt. */
+.install-note {
+  display: block;
+  margin: .4rem 0 0;
+  font-size: .85em;
+  color: var(--muted);
+}
+
+/* Language choice on the text pages, centred above the heading. */
+.doc-lang { display: flex; justify-content: center; margin: 0 0 1.2rem; }
 
 .eyebrow {
   margin: 0;
@@ -852,7 +867,24 @@ body.has-dialog { overflow: hidden; }
   color: #5f675f;
   text-align: center;
 }
-.site-footer p span { display: block; }
+.site-footer p span {
+  display: block;
+  /* These two lines must never wrap: the type shrinks with the window instead. */
+  white-space: nowrap;
+  font-size: min(.92rem, calc(100vw / 47 - 1px));
+}
+.site-footer .copyright {
+  /* One line, and one blank line of air above it. The type shrinks with the
+     window instead of wrapping, down to 8px; only below that does it wrap. */
+  max-width: none;
+  margin: calc(1.4rem + 1.55em) auto 0;
+  font-size: clamp(8px, calc(100vw / 82), .75rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.55;
+  color: #6d766d;
+  text-align: center;
+}
 .site-footer strong { color: #4a544c; }
 
 @media (max-width: 860px) {
@@ -1016,6 +1048,7 @@ body.has-dialog { overflow: hidden; }
 /* ---------- touch targets + contrast (accessibility pass) ---------- */
 
 .lang-switch button,
+.lang-switch a,
 .chip,
 .tool-btn,
 .view-toggle button,
@@ -1026,7 +1059,8 @@ body.has-dialog { overflow: hidden; }
   min-height: 44px;
 }
 
-.lang-switch button {
+.lang-switch button,
+.lang-switch a {
   display: inline-flex;
   align-items: center;
   justify-content: center;

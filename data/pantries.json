@@ -14,6 +14,7 @@
       "id": "st-johns-breadline",
       "name": "St. John's Breadline",
       "address": "430 N 5th St, Springfield, IL 62702",
+      "phone": "217-528-6098",
       "offers": [
         "meal"
       ],
@@ -57,6 +58,7 @@
       "id": "kumler-outreach",
       "name": "Kumler Outreach Ministries",
       "address": "303 N Grand Ave E, Springfield, IL 62702",
+      "phone": "217-523-2269",
       "offers": [
         "pantry"
       ],
@@ -107,6 +109,7 @@
       "id": "table-of-life",
       "name": "A Table of Life Ministries",
       "address": "2600 S 5th St, Springfield, IL 62703",
+      "phone": "217-720-5100",
       "offers": [
         "meal",
         "pantry"
@@ -161,6 +164,7 @@
       "id": "dream-center",
       "name": "Dream Center",
       "address": "1480 N 5th St, Springfield, IL 62702",
+      "phone": "217-685-9375",
       "offers": [
         "pantry"
       ],
@@ -232,6 +236,7 @@
       "id": "firm-family",
       "name": "Firm Family Foundation",
       "address": "520 S Livingston St, Southern View, IL 62703",
+      "phone": "217-707-8850",
       "offers": [
         "meal",
         "pantry"
@@ -275,6 +280,7 @@
       "id": "real-life-church",
       "name": "Real Life Church",
       "address": "2701 Hermitage Rd, Springfield, IL 62703",
+      "phone": "217-528-2299",
       "offers": [
         "pantry"
       ],
@@ -316,6 +322,7 @@
       "id": "washington-street-mission",
       "name": "Washington Street Mission",
       "address": "408 N 4th St, Springfield, IL 62702",
+      "phone": "217-544-9011",
       "offers": [
         "pantry"
       ],
@@ -350,6 +357,7 @@
       "id": "st-martin-de-porres",
       "name": "St. Martin de Porres",
       "address": "1725 S Grand Ave E, Springfield, IL 62703",
+      "phone": "217-299-7921",
       "offers": [
         "pantry"
       ],
@@ -391,6 +399,7 @@
       "id": "abundant-faith",
       "name": "Abundant Faith",
       "address": "301 W Reynolds St, Springfield, IL 62702",
+      "phone": "217-585-4000",
       "offers": [
         "pantry"
       ],
@@ -425,6 +434,7 @@
       "id": "faith-ministries",
       "name": "Faith Ministries International",
       "address": "3075 Normandy Rd, Springfield, IL 62703",
+      "phone": "217-553-7874",
       "offers": [
         "pantry"
       ],
@@ -462,6 +472,7 @@
       "id": "grace-lutheran",
       "name": "Grace Lutheran",
       "address": "714 E Capitol Ave, Springfield, IL 62701",
+      "phone": "217-522-3965",
       "offers": [
         "pantry"
       ],
@@ -503,6 +514,7 @@
       "id": "fifth-street-renaissance",
       "name": "Fifth Street Renaissance",
       "address": "1315 N 5th St, Springfield, IL 62702",
+      "phone": "217-544-5040",
       "offers": [
         "pantry"
       ],
@@ -533,6 +545,7 @@
       "id": "emmanuel-temple",
       "name": "Emmanuel Temple",
       "address": "2401 E Ash St, Springfield, IL 62703",
+      "phone": "217-525-0156",
       "offers": [
         "pantry"
       ],
@@ -645,6 +658,7 @@
       "id": "word-and-spirit",
       "name": "Word & Spirit Worship Center",
       "address": "2105 E Reservoir St, Springfield, IL 62702",
+      "phone": "217-679-1930",
       "offers": [
         "pantry"
       ],

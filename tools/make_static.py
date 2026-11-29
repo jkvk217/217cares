@@ -5,6 +5,7 @@ Run after changing data/pantries.json (or the site address):
 """
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://food-pantries-of-springfield-x4t7p1.freebuff.site/"
@@ -122,6 +123,8 @@ def page(pantry, checked):
   .brand span {{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }}
   h1 {{ font-family:Georgia,serif; font-size:30px; line-height:1.15; margin:0 0 6px; }}
   .addr {{ color:var(--muted); margin:0 0 18px; }}
+  .addr a.tel {{ color:var(--green); font-weight:600; text-decoration:none;
+    border-bottom:1px solid rgba(20,80,60,.28); }}
   table {{ width:100%; border-collapse:collapse; margin:0 0 16px; }}
   th {{ text-align:left; font-weight:600; color:var(--green); padding:8px 0; width:42%;
     border-bottom:1px solid var(--line); vertical-align:top; }}
@@ -130,13 +133,16 @@ def page(pantry, checked):
   li {{ margin-bottom:6px; }}
   .note {{ margin:0 0 10px; font-size:14px; color:#8a4b12; }}
   .note.ok {{ color:var(--green); }}
-  .qr {{ display:flex; gap:14px; align-items:center; margin:20px 0; }}
-  .qr img {{ width:104px; height:104px; }}
-  .qr p {{ margin:0; font-size:13px; color:var(--muted); }}
   .cta {{ display:inline-block; background:var(--green); color:#fff; text-decoration:none;
     padding:14px 22px; border-radius:10px; font-weight:700; margin-top:6px; }}
   footer {{ margin-top:26px; font-size:12px; color:var(--muted); }}
   footer strong {{ font-weight:600; }}
+  footer .disclaimer {{ white-space:nowrap; font-size:min(11.5px, calc(100vw / 47 - 1px)); }}
+  footer .foot-links {{ margin:8px 0 0; }}
+  footer .foot-links a {{ color:var(--green); font-weight:600; text-decoration:underline;
+    text-underline-offset:2px; }}
+  footer .foot-links span {{ color:var(--muted); margin:0 6px; }}
+  footer .copy {{ margin:32px 0 0; font-size:11.5px; font-style:italic; text-align:center; color:#6d766d; }}
   .nav {{ display:flex; align-items:center; gap:16px; margin-bottom:18px;
     font-size:13px; font-weight:600; }}
   .nav a {{ color:var(--green); text-decoration:none; padding-bottom:2px;
@@ -156,21 +162,21 @@ def page(pantry, checked):
     <span><strong>217 Cares</strong> · Springfield, Illinois</span>
   </div>
   <h1>{name}</h1>
-  <p class="addr">{address}</p>
+  <p class="addr">{address}{phone_html}</p>
   <table>
     <tbody>{rows}</tbody>
   </table>
   {limit}{id_line}
   <ul>{notes}</ul>
-  <div class="qr">
-    <img src="../qr/{pid}.png" alt="QR code for this listing" />
-    <p>Scan to open this listing in the live list, with a map and directions.</p>
-  </div>
   <a class="cta" href="../#{pid}">See this pantry and what's open now →</a>
   <footer>
-    <p><strong>Hours and rules may change without notice — check with the pantry before you make the trip.</strong></p>
-    <p><strong>This page is unofficial and not run by any of the organizations listed.</strong></p>
+    <p class="disclaimer"><strong>Hours and rules may change without notice — check with the pantry before you make the trip.</strong></p>
+    <p class="disclaimer"><strong>This page is unofficial and not run by any of the organizations listed.</strong></p>
+    <p class="foot-links">
+      <a href="../about">About</a><span aria-hidden="true"> · </span><a href="../privacy">Privacy</a>
+    </p>
     <p>Hours checked {checked}. Something wrong? Email 217cares@gmail.com.</p>
+    <p class="copy">© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
   </footer>
 </div>
 </body>
@@ -186,6 +192,10 @@ def page(pantry, checked):
             fmt_range(pantry["services"][0]),
         ),
         address=pantry["address"],
+        phone_html=(
+            '<br /><a class="tel" href="tel:%s">Call %s</a>'
+            % (re.sub(r"[^0-9+]", "", pantry["phone"]), pantry["phone"])
+        ) if pantry.get("phone") else "",
         rows=rows,
         limit=limit,
         id_line=id_line,
@@ -210,6 +220,7 @@ def structured_data(pantries, checked):
         entry = {
             "@type": "FoodEstablishment",
             "name": p["name"],
+            **({"telephone": p["phone"]} if p.get("phone") else {}),
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": p["address"].split(",")[0],
@@ -253,7 +264,9 @@ def main():
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
                "  <url><loc>%s</loc></url>" % SITE,
                "  <url><loc>%sabout</loc></url>" % SITE,
-               "  <url><loc>%sprivacy</loc></url>" % SITE]
+               "  <url><loc>%sprivacy</loc></url>" % SITE,
+               "  <url><loc>%ses/about</loc></url>" % SITE,
+               "  <url><loc>%ses/privacy</loc></url>" % SITE]
     for pantry in data["pantries"]:
         sitemap.append("  <url><loc>%sp/%s</loc></url>" % (SITE, pantry["id"]))
     sitemap.append("</urlset>")

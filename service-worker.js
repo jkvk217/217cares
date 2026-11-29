@@ -1,10 +1,14 @@
 /* 217 Cares — offline shell for the pantry list */
-var VERSION = "217cares-v66";
+var VERSION = "217cares-v92";
 var SHELL = [
   "./",
   "index.html",
   "assets/styles.css",
   "assets/app.js",
+  "assets/scroll-top.js",
+  "assets/lang-sync.js",
+  "assets/contact.js",
+  "assets/install.js",
   "assets/logo.png",
   "assets/favicon-32.png",
   "assets/favicon-192.png",
