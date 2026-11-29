@@ -3,7 +3,7 @@
   "@type": "ItemList",
   "name": "Food pantries and free meals in Springfield, Illinois",
   "description": "Every pantry, hot meal, and food giveaway in Springfield, Illinois. Hours checked 2026-11-28.",
-  "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/",
+  "url": "https://217cares.freebuff.site/",
   "numberOfItems": 17,
   "itemListElement": [
     {
@@ -20,7 +20,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#st-johns-breadline",
+        "url": "https://217cares.freebuff.site/#st-johns-breadline",
         "description": "Hot meals at St. John's Breadline — Mon–Fri · 8am–9am.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -71,7 +71,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#kumler-outreach",
+        "url": "https://217cares.freebuff.site/#kumler-outreach",
         "description": "Groceries at Kumler Outreach Ministries — Mon–Fri · 9am–12pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -108,7 +108,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#table-of-life",
+        "url": "https://217cares.freebuff.site/#table-of-life",
         "description": "Hot meals and groceries at A Table of Life Ministries — Sun · 1pm–2pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -149,7 +149,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#dream-center",
+        "url": "https://217cares.freebuff.site/#dream-center",
         "description": "Groceries at Dream Center — 2nd Saturday, 4th Saturday · 9am–12pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -171,7 +171,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#token-of-hope",
+        "url": "https://217cares.freebuff.site/#token-of-hope",
         "description": "Groceries at Token of Hope — 2nd Sunday · 1pm–3pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -194,7 +194,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#firm-family",
+        "url": "https://217cares.freebuff.site/#firm-family",
         "description": "Hot meals and groceries at Firm Family Foundation — Sun · 7:30am–8:30am.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -227,7 +227,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#real-life-church",
+        "url": "https://217cares.freebuff.site/#real-life-church",
         "description": "Groceries at Real Life Church — 2nd Tuesday, 4th Tuesday · 4pm–6pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -250,7 +250,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#washington-street-mission",
+        "url": "https://217cares.freebuff.site/#washington-street-mission",
         "description": "Groceries at Washington Street Mission — Wed · 12:30pm–3pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -283,7 +283,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#st-martin-de-porres",
+        "url": "https://217cares.freebuff.site/#st-martin-de-porres",
         "description": "Groceries at St. Martin de Porres — Wed–Thu, Sat · 9am–11am.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -318,7 +318,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#abundant-faith",
+        "url": "https://217cares.freebuff.site/#abundant-faith",
         "description": "Groceries at Abundant Faith — Tue · 4:30pm–6pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -351,7 +351,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#faith-ministries",
+        "url": "https://217cares.freebuff.site/#faith-ministries",
         "description": "Groceries at Faith Ministries International — Last Saturday · 12pm–12:30pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -374,7 +374,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#grace-lutheran",
+        "url": "https://217cares.freebuff.site/#grace-lutheran",
         "description": "Groceries at Grace Lutheran — Mon–Tue, Thu · 11am–1pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -409,7 +409,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#fifth-street-renaissance",
+        "url": "https://217cares.freebuff.site/#fifth-street-renaissance",
         "description": "Groceries at Fifth Street Renaissance — Wed · 11am–1pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -442,7 +442,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#emmanuel-temple",
+        "url": "https://217cares.freebuff.site/#emmanuel-temple",
         "description": "Groceries at Emmanuel Temple — Wed · 7:30pm–8pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -474,7 +474,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#food-not-bombs",
+        "url": "https://217cares.freebuff.site/#food-not-bombs",
         "description": "Hot meals and groceries at Food Not Bombs — 2nd Saturday · 4pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -497,7 +497,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#salvation-army",
+        "url": "https://217cares.freebuff.site/#salvation-army",
         "description": "Groceries at The Salvation Army — Mon, Wed, Fri · 9am–12pm.",
         "geo": {
           "@type": "GeoCoordinates",
@@ -532,7 +532,7 @@
           "addressRegion": "IL",
           "addressCountry": "US"
         },
-        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#word-and-spirit",
+        "url": "https://217cares.freebuff.site/#word-and-spirit",
         "description": "Groceries at Word & Spirit Worship Center — 3rd Friday · 6pm–8pm.",
         "geo": {
           "@type": "GeoCoordinates",

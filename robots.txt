@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://food-pantries-of-springfield-x4t7p1.freebuff.site/sitemap.xml
+Sitemap: https://217cares.freebuff.site/sitemap.xml
