@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Food Pantries of Springfield, IL — what's open right now</title>
+  <meta name="description" content="Every pantry, hot meal, and food giveaway in Springfield, Illinois — one page sorted by what is open right now, with hours, distance and directions." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#14503c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="217 Cares" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <!-- SCHEMA -->
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to the listings</a>
+
+  <nav class="site-nav" aria-label="Site" data-i18n-aria="nav.label">
+    <div class="wrap">
+      <a class="site-nav-mark" href="./"><img src="assets/icon-192.png" alt="217 Cares" width="52" height="52" /></a>
+      <ul class="site-nav-links">
+        <li><a href="./" aria-current="page" data-i18n="nav.directory">Directory</a></li>
+        <li><a href="about" data-i18n="nav.about">About</a></li>
+        <li><a href="privacy" data-i18n="nav.privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="offline-bar" id="offline-bar" role="status" hidden>
+    <span id="offline-text"></span>
+    <button type="button" class="offline-retry" id="offline-retry" data-i18n="offline.retry">Retry</button>
+  </div>
+
+  <div class="geo-bar" id="geo-bar" role="region" aria-live="polite" aria-labelledby="geo-text" hidden>
+    <span id="geo-text"></span>
+    <button type="button" class="primary" id="geo-allow" data-i18n="geo.allow">Show distances</button>
+    <button type="button" id="geo-dismiss" data-i18n="geo.dismiss">Not now</button>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Springfield, Illinois</p>
+          <h1 data-i18n="hero.title" data-i18n-html>Food pantries <em>&amp;</em> free meals</h1>
+          <p class="lede" data-i18n="hero.lede">
+            Every pantry, hot meal, and food giveaway in Springfield — one page sorted by what's
+            open right now, when the next one opens, which is closest to you, and how to get there.
+            Search by street, pick a day, or scan the whole week.
+          </p>
+          <p class="hero-note">
+            <span data-i18n="footer.note">Hours and rules may change without notice — check with the pantry before you make the trip.</span>
+            <span data-i18n="footer.disclaimer">This page is unofficial and not run by any of the organizations listed.</span>
+            <a class="hero-note-link" href="poster.html" data-i18n="footer.poster">Print a poster</a>
+          </p>
+        </div>
+        <div class="hero-aside">
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+            <button type="button" data-lang="en" class="is-active" aria-pressed="true">English</button>
+            <button type="button" data-lang="es" aria-pressed="false">Español</button>
+          </div>
+          <img class="hero-mark" src="assets/logo.png" alt="217 Cares" width="512" height="512" />
+          <button type="button" class="install-btn" id="install-btn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" /></svg>
+            <span id="install-label" data-i18n="install.label">Install app</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="live-bar" aria-labelledby="live-title">
+    <div class="wrap">
+      <div class="live-head">
+        <h2 id="live-title">
+          <span class="pulse" id="pulse" aria-hidden="true"></span>
+          <span id="live-label" data-i18n="live.checking">Checking hours…</span>
+        </h2>
+        <div class="live-meta">
+          <p class="clock" id="clock"></p>
+          <p class="live-contact">
+            <span data-i18n="live.contactAsk">Know of additional resources?</span>
+            <button type="button" class="live-contact-link" id="contact-link" aria-haspopup="dialog" data-i18n="live.contactLink">Contact us</button>
+          </p>
+        </div>
+      </div>
+      <ul class="live-list" id="live-list" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="stats" id="stats"></div>
+
+      <section class="controls" aria-label="Filter the listings">
+        <div class="search-row">
+          <label class="search">
+            <span class="visually-hidden" data-i18n="search.placeholder">Search pantries</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.2-4.2" /></svg>
+            <input id="search" type="search" placeholder="Search a pantry, street or neighborhood…" autocomplete="off" />
+          </label>
+          <button type="button" id="near-btn" class="tool-btn" aria-pressed="false">Near me</button>
+          <button type="button" id="map-all" class="tool-btn">Map</button>
+          <div class="view-toggle" role="group" aria-label="View">
+            <button type="button" id="view-cards" class="is-active" aria-pressed="true">List</button>
+            <button type="button" id="view-week" aria-pressed="false">Week</button>
+          </div>
+        </div>
+
+        <p class="near-note" id="near-note" role="status" hidden></p>
+
+        <div class="days" id="days" role="group" aria-label="Day of the week"></div>
+
+        <div class="chips" id="chips" role="group" aria-label="What you need"></div>
+      </section>
+
+      <p class="result-count" id="count" aria-live="polite"></p>
+
+      <section id="cards" class="cards" aria-label="Pantries"></section>
+      <section id="week" class="week-view" aria-label="This week's schedule" hidden></section>
+      <p class="empty" id="empty" hidden></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <span data-i18n="footer.note">Hours and rules may change without notice — check with the pantry before you make the trip.</span>
+        <span data-i18n="footer.disclaimer">This page is unofficial and not run by any of the organizations listed.</span>
+      </p>
+      <p class="footer-links">
+        <a href="poster.html" data-i18n="footer.poster">Print a poster</a>
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title">
+    <div class="map-shell">
+      <header class="map-head">
+        <div>
+          <h2 id="map-title">Map</h2>
+          <p class="map-addr" id="map-addr"></p>
+        </div>
+        <button type="button" class="map-close" id="map-close" aria-label="Close map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div class="map-frame" id="map-frame"></div>
+      <footer class="map-foot">
+        <p class="map-note" id="map-note">Drag and zoom to explore the neighborhood.</p>
+        <div class="map-actions">
+          <button type="button" class="btn btn-ghost" id="map-locate">Use my location</button>
+          <a class="btn btn-primary" id="map-directions" href="#" target="_blank" rel="noopener">Directions ↗</a>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="report-dialog" class="map-dialog report-dialog" aria-labelledby="report-title">
+    <div class="map-shell">
+      <header class="map-head">
+        <div>
+          <h2 id="report-title">Report a problem</h2>
+          <p class="map-addr" id="report-sub"></p>
+        </div>
+        <button type="button" class="map-close" id="report-close" aria-label="Close report form">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div class="report-body">
+        <label class="report-label" id="report-label" for="report-text" data-i18n="report.label">Tell us what is wrong with this listing</label>
+        <textarea id="report-text" class="report-text" rows="7" spellcheck="true"></textarea>
+        <label class="report-email-label" for="report-email" data-i18n="report.emailLabel">Your email — optional, only if you want a reply</label>
+        <input id="report-email" class="report-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" />
+        <input id="report-website" class="report-trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="report-hint" id="report-hint" data-i18n="report.hint">Add the detail we need — closed, different hours, wrong address, new ID rules — then send or copy it.</p>
+      </div>
+      <footer class="map-foot">
+        <p class="map-note" id="report-note" role="status" aria-live="polite"></p>
+        <div class="map-actions">
+          <button type="button" class="btn btn-ghost" id="report-copy">Copy details</button>
+          <button type="button" class="btn btn-primary" id="report-send" data-i18n="report.send">Send</button>
+        </div>
+        <p class="report-fallback" id="report-fallback" hidden>
+          <a id="report-mailto" href="#" data-i18n="report.fallbackLink">Open it in your mail app instead</a>
+        </p>
+      </footer>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="wrap empty" data-i18n="noscript">This page needs JavaScript to sort hours by day and by what's open now.</p>
+  </noscript>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

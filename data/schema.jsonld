@@ -1,0 +1,530 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Food pantries and free meals in Springfield, Illinois",
+  "description": "Every pantry, hot meal, and food giveaway in Springfield, Illinois. Hours checked 2026-11-28.",
+  "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/",
+  "numberOfItems": 17,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "St. John's Breadline",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "430 N 5th St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#st-johns-breadline",
+        "description": "Hot meals at St. John's Breadline — Mon–Fri · 8am–9am.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.805387,
+          "longitude": -89.649129
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "08:00",
+            "closes": "09:00",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ]
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "10:30",
+            "closes": "13:30",
+            "dayOfWeek": [
+              "Sunday",
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Kumler Outreach Ministries",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "303 N Grand Ave E",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#kumler-outreach",
+        "description": "Groceries at Kumler Outreach Ministries — Mon–Fri · 9am–12pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.81627,
+          "longitude": -89.651712
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "09:00",
+            "closes": "12:00",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "A Table of Life Ministries",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2600 S 5th St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#table-of-life",
+        "description": "Hot meals and groceries at A Table of Life Ministries — Sun · 1pm–2pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.768744,
+          "longitude": -89.649814
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "13:00",
+            "closes": "14:00",
+            "dayOfWeek": [
+              "Sunday"
+            ]
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "17:00",
+            "closes": "18:00",
+            "dayOfWeek": [
+              "Thursday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Dream Center",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1480 N 5th St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#dream-center",
+        "description": "Groceries at Dream Center — 2nd Saturday, 4th Saturday · 9am–12pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.820479,
+          "longitude": -89.64923
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Token of Hope",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1840 S 14th St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#token-of-hope",
+        "description": "Groceries at Token of Hope — 2nd Sunday · 1pm–3pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.78235,
+          "longitude": -89.636961
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Firm Family Foundation",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "520 S Livingston St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#firm-family",
+        "description": "Hot meals and groceries at Firm Family Foundation — Sun · 7:30am–8:30am.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.7981,
+          "longitude": -89.615981
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "07:30",
+            "closes": "08:30",
+            "dayOfWeek": [
+              "Sunday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Real Life Church",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2701 Hermitage Rd",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#real-life-church",
+        "description": "Groceries at Real Life Church — 2nd Tuesday, 4th Tuesday · 4pm–6pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.76993,
+          "longitude": -89.612092
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Washington Street Mission",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "408 N 4th St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#washington-street-mission",
+        "description": "Groceries at Washington Street Mission — Wed · 12:30pm–3pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.805161,
+          "longitude": -89.650531
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "12:30",
+            "closes": "15:00",
+            "dayOfWeek": [
+              "Wednesday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "St. Martin de Porres",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1725 S Grand Ave E",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#st-martin-de-porres",
+        "description": "Groceries at St. Martin de Porres — Wed–Thu, Sat · 9am–11am.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.787322,
+          "longitude": -89.632015
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "09:00",
+            "closes": "11:00",
+            "dayOfWeek": [
+              "Wednesday",
+              "Thursday",
+              "Saturday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Abundant Faith",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "301 W Reynolds St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#abundant-faith",
+        "description": "Groceries at Abundant Faith — Tue · 4:30pm–6pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.806418,
+          "longitude": -89.657577
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "16:30",
+            "closes": "18:00",
+            "dayOfWeek": [
+              "Tuesday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Faith Ministries International",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3075 Normandy Rd",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#faith-ministries",
+        "description": "Groceries at Faith Ministries International — Last Saturday · 12pm–12:30pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.760141,
+          "longitude": -89.619952
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Grace Lutheran",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "714 E Capitol Ave",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#grace-lutheran",
+        "description": "Groceries at Grace Lutheran — Mon–Tue, Thu · 11am–1pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.798222,
+          "longitude": -89.646271
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "11:00",
+            "closes": "13:00",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Thursday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Fifth Street Renaissance",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1315 N 5th St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#fifth-street-renaissance",
+        "description": "Groceries at Fifth Street Renaissance — Wed · 11am–1pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.818088,
+          "longitude": -89.649337
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "11:00",
+            "closes": "13:00",
+            "dayOfWeek": [
+              "Wednesday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Emmanuel Temple",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2401 E Ash St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#emmanuel-temple",
+        "description": "Groceries at Emmanuel Temple — Wed · 7:30pm–8pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.779878,
+          "longitude": -89.619304
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "19:30",
+            "closes": "20:00",
+            "dayOfWeek": [
+              "Wednesday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Food Not Bombs",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "321 S 7th St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#food-not-bombs",
+        "description": "Hot meals and groceries at Food Not Bombs — 2nd Saturday · 4pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.799151,
+          "longitude": -89.646581
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "The Salvation Army",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1600 E Clear Lake Ave",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#salvation-army",
+        "description": "Groceries at The Salvation Army — Mon, Wed, Fri · 9am–12pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.80284,
+          "longitude": -89.63291
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "09:00",
+            "closes": "12:00",
+            "dayOfWeek": [
+              "Monday",
+              "Wednesday",
+              "Friday"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "FoodEstablishment",
+        "name": "Word & Spirit Worship Center",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2105 E Reservoir St",
+          "addressLocality": "Springfield",
+          "addressRegion": "IL",
+          "addressCountry": "US"
+        },
+        "url": "https://food-pantries-of-springfield-x4t7p1.freebuff.site/#word-and-spirit",
+        "description": "Groceries at Word & Spirit Worship Center — 3rd Friday · 6pm–8pm.",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.815514,
+          "longitude": -89.624816
+        }
+      }
+    }
+  ]
+}

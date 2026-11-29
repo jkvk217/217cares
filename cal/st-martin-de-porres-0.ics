@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:st-martin-de-porres-0@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261128T090000
+DTEND:20261128T110000
+RRULE:FREQ=WEEKLY;BYDAY=WE,TH,SA
+SUMMARY:St. Martin de Porres — Pantry
+LOCATION:1725 S Grand Ave E\, Springfield\, IL 62703
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). Once per week. Clothing and household items 
+ are also available. ID requested.
+END:VEVENT
+END:VCALENDAR

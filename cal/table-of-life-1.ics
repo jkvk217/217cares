@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:table-of-life-1@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261203T170000
+DTEND:20261203T180000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:A Table of Life Ministries — Backpack pick-up
+LOCATION:2600 S 5th St\, Springfield\, IL 62703
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). Three different services run here — check wh
+ ich one you need. Backpack pick-up gives school-age kids food for the we
+ ekend.
+END:VEVENT
+END:VCALENDAR

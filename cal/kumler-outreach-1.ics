@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kumler-outreach-1@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261217T173000
+DTEND:20261217T183000
+RRULE:FREQ=MONTHLY;BYDAY=3TH
+SUMMARY:Kumler Outreach Ministries — Evening pantry
+LOCATION:303 N Grand Ave E\, Springfield\, IL 62702
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). Once per month per household. ID required (o
+ r copies) — a Social Security card\, medical card or birth certificate f
+ or children is fine.
+END:VEVENT
+END:VCALENDAR

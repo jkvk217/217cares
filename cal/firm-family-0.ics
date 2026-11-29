@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:firm-family-0@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261212T130000
+DTEND:20261212T133000
+RRULE:FREQ=MONTHLY;BYDAY=2SA
+SUMMARY:Firm Family Foundation — Pantry
+LOCATION:520 S Livingston St\, Southern View\, IL 62703
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). Sunday breakfast every week\; pantry on the 
+ second Saturday.
+END:VEVENT
+END:VCALENDAR

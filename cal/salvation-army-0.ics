@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:salvation-army-0@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261130T090000
+DTEND:20261130T120000
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR
+SUMMARY:The Salvation Army — Pantry
+LOCATION:1600 E Clear Lake Ave\, Springfield\, IL 62703
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). The calendar lists Monday\, Wednesday and Fr
+ iday mornings but no rules — call ahead to confirm.
+END:VEVENT
+END:VCALENDAR

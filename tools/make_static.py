@@ -1,0 +1,271 @@
+"""Generate the per-pantry share pages and the search-engine structured data.
+
+Run after changing data/pantries.json (or the site address):
+    python3 tools/make_static.py
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://food-pantries-of-springfield-x4t7p1.freebuff.site/"
+DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+DAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+
+
+def load():
+    with open(os.path.join(ROOT, "data", "pantries.json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def fmt_time(hhmm):
+    h, m = (int(x) for x in hhmm.split(":"))
+    out = "%d" % (h % 12 or 12)
+    if m:
+        out += ":%02d" % m
+    return out + ("pm" if h >= 12 else "am")
+
+
+def fmt_range(service):
+    if service.get("end"):
+        return "%s–%s" % (fmt_time(service["start"]), fmt_time(service["end"]))
+    return fmt_time(service["start"])
+
+
+def ranges(days):
+    uniq = sorted(days)
+    runs = []
+    for d in uniq:
+        if runs and d == runs[-1][1] + 1:
+            runs[-1][1] = d
+        else:
+            runs.append([d, d])
+    return ", ".join(
+        DAY_SHORT[a] if a == b else "%s–%s" % (DAY_SHORT[a], DAY_SHORT[b]) for a, b in runs
+    )
+
+
+def schedule_label(service):
+    if service.get("daily"):
+        return "Every day"
+    if service.get("weekly"):
+        return ranges(service["weekly"])
+    if service.get("monthly"):
+        ords = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", -1: "Last"}
+        day = DAY_NAMES[service["monthly"]["weekday"]]
+        return ", ".join(
+            "%s %s" % (ords.get(n, str(n)), day) for n in sorted(service["monthly"].get("nth", []))
+        )
+    return ""
+
+
+def summary(pantry):
+    """One line for link previews: what it offers and when."""
+    offers = []
+    if "meal" in pantry["offers"]:
+        offers.append("hot meals")
+    if "pantry" in pantry["offers"]:
+        offers.append("groceries")
+    if not offers:
+        offers.append("food")
+    first = sorted(pantry["services"], key=lambda s: s["start"])[0]
+    return "%s at %s — %s · %s." % (
+        " and ".join(offers).capitalize(),
+        pantry["name"],
+        schedule_label(first),
+        fmt_range(first),
+    )
+
+
+def page(pantry, checked):
+    title = "%s — food pantry hours in Springfield, IL" % pantry["name"]
+    desc = summary(pantry)
+    rows = "".join(
+        "<tr><th>%s</th><td>%s · %s</td></tr>"
+        % (schedule_label(s), s["title"], fmt_range(s))
+        for s in pantry["services"]
+    )
+    notes = "".join("<li>%s</li>" % n for n in pantry["notes"])
+    limit = ""
+    if pantry.get("limitDays"):
+        limit = "<p class=\"note\">Visit limit: once every %d days.</p>" % pantry["limitDays"]
+    idr = pantry.get("idRequired")
+    id_line = {
+        "no": "<p class=\"note ok\">No ID required.</p>",
+        "yes": "<p class=\"note\">ID required.</p>",
+        "maybe": "<p class=\"note\">ID may be required — call ahead.</p>",
+    }.get(idr, "")
+
+    return """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content="{desc}" />
+<link rel="canonical" href="{site}#{pid}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="217 Cares — Food Pantries of Springfield" />
+<meta property="og:title" content="{name} — {hours}" />
+<meta property="og:description" content="{desc}" />
+<meta property="og:url" content="{site}#{pid}" />
+<meta property="og:image" content="{site}assets/icon-512.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" />
+<style>
+  :root {{ --ink:#16241d; --muted:#5c6b62; --green:#14503c; --cream:#faf7f0; --line:#ddd6c6; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; background:var(--cream); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5; }}
+  .wrap {{ max-width:560px; margin:0 auto; padding:26px 20px 44px; }}
+  .brand {{ display:flex; align-items:center; gap:10px; margin-bottom:22px; }}
+  .brand img {{ width:44px; height:44px; border-radius:11px; }}
+  .brand span {{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }}
+  h1 {{ font-family:Georgia,serif; font-size:30px; line-height:1.15; margin:0 0 6px; }}
+  .addr {{ color:var(--muted); margin:0 0 18px; }}
+  table {{ width:100%; border-collapse:collapse; margin:0 0 16px; }}
+  th {{ text-align:left; font-weight:600; color:var(--green); padding:8px 0; width:42%;
+    border-bottom:1px solid var(--line); vertical-align:top; }}
+  td {{ padding:8px 0; border-bottom:1px solid var(--line); }}
+  ul {{ margin:0 0 16px; padding-left:20px; }}
+  li {{ margin-bottom:6px; }}
+  .note {{ margin:0 0 10px; font-size:14px; color:#8a4b12; }}
+  .note.ok {{ color:var(--green); }}
+  .qr {{ display:flex; gap:14px; align-items:center; margin:20px 0; }}
+  .qr img {{ width:104px; height:104px; }}
+  .qr p {{ margin:0; font-size:13px; color:var(--muted); }}
+  .cta {{ display:inline-block; background:var(--green); color:#fff; text-decoration:none;
+    padding:14px 22px; border-radius:10px; font-weight:700; margin-top:6px; }}
+  footer {{ margin-top:26px; font-size:12px; color:var(--muted); }}
+  footer strong {{ font-weight:600; }}
+  .nav {{ display:flex; align-items:center; gap:16px; margin-bottom:18px;
+    font-size:13px; font-weight:600; }}
+  .nav a {{ color:var(--green); text-decoration:none; padding-bottom:2px;
+    border-bottom:1px solid rgba(20,80,60,.28); }}
+  .nav a:hover {{ border-bottom-color:var(--green); }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <a href="../">Directory</a>
+    <a href="../about">About</a>
+    <a href="../privacy">Privacy</a>
+  </nav>
+  <div class="brand">
+    <img src="../assets/icon-192.png" alt="" />
+    <span><strong>217 Cares</strong> · Springfield, Illinois</span>
+  </div>
+  <h1>{name}</h1>
+  <p class="addr">{address}</p>
+  <table>
+    <tbody>{rows}</tbody>
+  </table>
+  {limit}{id_line}
+  <ul>{notes}</ul>
+  <div class="qr">
+    <img src="../qr/{pid}.png" alt="QR code for this listing" />
+    <p>Scan to open this listing in the live list, with a map and directions.</p>
+  </div>
+  <a class="cta" href="../#{pid}">See this pantry and what's open now →</a>
+  <footer>
+    <p><strong>Hours and rules may change without notice — check with the pantry before you make the trip.</strong></p>
+    <p><strong>This page is unofficial and not run by any of the organizations listed.</strong></p>
+    <p>Hours checked {checked}. Something wrong? Email 217cares@gmail.com.</p>
+  </footer>
+</div>
+</body>
+</html>
+""".format(
+        title=title,
+        desc=desc,
+        site=SITE,
+        pid=pantry["id"],
+        name=pantry["name"],
+        hours="%s %s" % (
+            schedule_label(pantry["services"][0]),
+            fmt_range(pantry["services"][0]),
+        ),
+        address=pantry["address"],
+        rows=rows,
+        limit=limit,
+        id_line=id_line,
+        notes=notes,
+        checked=checked,
+    )
+
+
+def structured_data(pantries, checked):
+    items = []
+    for p in pantries:
+        specs = []
+        for s in p["services"]:
+            spec = {"@type": "OpeningHoursSpecification", "opens": s["start"], "closes": s.get("end", s["start"])}
+            if s.get("daily"):
+                spec["dayOfWeek"] = DAY_NAMES
+            elif s.get("weekly"):
+                spec["dayOfWeek"] = [DAY_NAMES[d] for d in s["weekly"]]
+            else:
+                continue  # "2nd Saturday" style rules do not fit this vocabulary
+            specs.append(spec)
+        entry = {
+            "@type": "FoodEstablishment",
+            "name": p["name"],
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": p["address"].split(",")[0],
+                "addressLocality": "Springfield",
+                "addressRegion": "IL",
+                "addressCountry": "US",
+            },
+            "url": "%s#%s" % (SITE, p["id"]),
+            "description": summary(p),
+        }
+        if "geo" not in p and isinstance(p.get("lat"), (int, float)):
+            entry["geo"] = {"@type": "GeoCoordinates", "latitude": p["lat"], "longitude": p["lng"]}
+        if specs:
+            entry["openingHoursSpecification"] = specs
+        items.append(entry)
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Food pantries and free meals in Springfield, Illinois",
+        "description": "Every pantry, hot meal, and food giveaway in Springfield, Illinois. Hours checked %s."
+        % checked,
+        "url": SITE,
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": item} for i, item in enumerate(items)
+        ],
+    }
+
+
+def main():
+    data = load()
+    checked = data["source"].get("checked") or data["source"].get("extracted")
+    out = os.path.join(ROOT, "p")
+    os.makedirs(out, exist_ok=True)
+    for pantry in data["pantries"]:
+        with open(os.path.join(out, pantry["id"] + ".html"), "w", encoding="utf-8") as fh:
+            fh.write(page(pantry, checked))
+
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+               "  <url><loc>%s</loc></url>" % SITE,
+               "  <url><loc>%sabout</loc></url>" % SITE,
+               "  <url><loc>%sprivacy</loc></url>" % SITE]
+    for pantry in data["pantries"]:
+        sitemap.append("  <url><loc>%sp/%s</loc></url>" % (SITE, pantry["id"]))
+    sitemap.append("</urlset>")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(sitemap) + "\n")
+
+    schema = structured_data(data["pantries"], checked)
+    with open(os.path.join(ROOT, "data", "schema.jsonld"), "w", encoding="utf-8") as fh:
+        json.dump(schema, fh, ensure_ascii=False, indent=2)
+
+    print("pages: p/*.html (%d), sitemap.xml, data/schema.jsonld" % len(data["pantries"]))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,678 @@
+{
+  "source": {
+    "calendar": "Food Pantries | Springfield, IL",
+    "calendarId": "53100762bb0a31e1847ea2ac716fb70b6083f9d78d6bab3c0581b22850c1a228@group.calendar.google.com",
+    "calendarUrl": "https://calendar.google.com/calendar/u/0/r?pli=1",
+    "extracted": "2026-11-28",
+    "checked": "2026-11-28",
+    "reportEmail": "217cares@gmail.com",
+    "entries": 26,
+    "timezone": "America/Chicago"
+  },
+  "pantries": [
+    {
+      "id": "st-johns-breadline",
+      "name": "St. John's Breadline",
+      "address": "430 N 5th St, Springfield, IL 62702",
+      "offers": [
+        "meal"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Breakfast on weekdays; lunch every day.",
+        "Weekends are lunch only."
+      ],
+      "services": [
+        {
+          "kind": "meal",
+          "title": "Breakfast",
+          "start": "08:00",
+          "end": "09:00",
+          "weekly": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "meal",
+          "title": "Lunch",
+          "start": "10:30",
+          "end": "13:30",
+          "daily": true
+        }
+      ],
+      "lat": 39.805387,
+      "lng": -89.649129,
+      "geocoded": "430 N 5TH ST, SPRINGFIELD, IL, 62702",
+      "notesEs": [
+        "Desayuno entre semana; almuerzo todos los días.",
+        "Los fines de semana solo hay almuerzo."
+      ]
+    },
+    {
+      "id": "kumler-outreach",
+      "name": "Kumler Outreach Ministries",
+      "address": "303 N Grand Ave E, Springfield, IL 62702",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Once per month per household.",
+        "ID required (or copies) — a Social Security card, medical card or birth certificate for children is fine."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "09:00",
+          "end": "12:00",
+          "weekly": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "pantry",
+          "title": "Evening pantry",
+          "start": "17:30",
+          "end": "18:30",
+          "monthly": {
+            "nth": [
+              3
+            ],
+            "weekday": 4
+          }
+        }
+      ],
+      "lat": 39.81627,
+      "lng": -89.651712,
+      "geocoded": "303 N GRAND AVE E, SPRINGFIELD, IL, 62702",
+      "notesEs": [
+        "Una vez al mes por hogar.",
+        "Se requiere identificación (o copias) — sirve la tarjeta de Seguro Social, la tarjeta médica o el acta de nacimiento de los niños."
+      ],
+      "limitDays": 30,
+      "idRequired": "yes"
+    },
+    {
+      "id": "table-of-life",
+      "name": "A Table of Life Ministries",
+      "address": "2600 S 5th St, Springfield, IL 62703",
+      "offers": [
+        "meal",
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Three different services run here — check which one you need.",
+        "Backpack pick-up gives school-age kids food for the weekend."
+      ],
+      "services": [
+        {
+          "kind": "meal",
+          "title": "Hot meal",
+          "start": "13:00",
+          "end": "14:00",
+          "weekly": [
+            0
+          ]
+        },
+        {
+          "kind": "meal",
+          "title": "Backpack pick-up",
+          "start": "17:00",
+          "end": "18:00",
+          "weekly": [
+            4
+          ]
+        },
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "16:00",
+          "end": "18:00",
+          "monthly": {
+            "nth": [
+              3
+            ],
+            "weekday": 5
+          }
+        }
+      ],
+      "lat": 39.768744,
+      "lng": -89.649814,
+      "geocoded": "2600 S 5TH ST, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "Aquí funcionan tres servicios distintos — revisa cuál necesitas.",
+        "La recogida de mochilas da comida a los niños en edad escolar para el fin de semana."
+      ]
+    },
+    {
+      "id": "dream-center",
+      "name": "Dream Center",
+      "address": "1480 N 5th St, Springfield, IL 62702",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [
+        "Clothing"
+      ],
+      "notes": [
+        "Second and fourth Saturday of the month.",
+        "Clothing is also available."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "09:00",
+          "end": "12:00",
+          "monthly": {
+            "nth": [
+              2,
+              4
+            ],
+            "weekday": 6
+          }
+        }
+      ],
+      "lat": 39.820479,
+      "lng": -89.64923,
+      "geocoded": "1480 N 5TH ST, SPRINGFIELD, IL, 62702",
+      "notesEs": [
+        "Segundo y cuarto sábado del mes.",
+        "También hay ropa disponible."
+      ]
+    },
+    {
+      "id": "token-of-hope",
+      "name": "Token of Hope",
+      "address": "1840 S 14th St, Springfield, IL 62703",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Usually the second Sunday — watch for announcements before you go."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "13:00",
+          "end": "15:00",
+          "monthly": {
+            "nth": [
+              2
+            ],
+            "weekday": 0
+          }
+        }
+      ],
+      "lat": 39.78235,
+      "lng": -89.636961,
+      "geocoded": "1840 S 14TH ST, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "Normalmente el segundo domingo — revisa los anuncios antes de ir."
+      ]
+    },
+    {
+      "id": "firm-family",
+      "name": "Firm Family Foundation",
+      "address": "520 S Livingston St, Southern View, IL 62703",
+      "offers": [
+        "meal",
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Sunday breakfast every week; pantry on the second Saturday."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "13:00",
+          "end": "13:30",
+          "monthly": {
+            "nth": [
+              2
+            ],
+            "weekday": 6
+          }
+        },
+        {
+          "kind": "meal",
+          "title": "Breakfast",
+          "start": "07:30",
+          "end": "08:30",
+          "weekly": [
+            0
+          ]
+        }
+      ],
+      "lat": 39.7981,
+      "lng": -89.615981,
+      "geocoded": "520 S LIVINGSTON ST, SOUTHERN VIEW, IL, 62703",
+      "notesEs": [
+        "Desayuno dominical cada semana; despensa el segundo sábado."
+      ]
+    },
+    {
+      "id": "real-life-church",
+      "name": "Real Life Church",
+      "address": "2701 Hermitage Rd, Springfield, IL 62703",
+      "offers": [
+        "pantry"
+      ],
+      "access": [
+        "Drive-thru"
+      ],
+      "extras": [],
+      "notes": [
+        "Drive-thru — enter at Hermitage.",
+        "One box per adult present; ID required.",
+        "Second and fourth Tuesday of the month."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "16:00",
+          "end": "18:00",
+          "monthly": {
+            "nth": [
+              2,
+              4
+            ],
+            "weekday": 2
+          }
+        }
+      ],
+      "lat": 39.76993,
+      "lng": -89.612092,
+      "geocoded": "2701 HERMITAGE RD, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "Auto-servicio — entra por Hermitage.",
+        "Una caja por adulto presente; se requiere identificación.",
+        "Segundo y cuarto martes del mes."
+      ],
+      "idRequired": "yes"
+    },
+    {
+      "id": "washington-street-mission",
+      "name": "Washington Street Mission",
+      "address": "408 N 4th St, Springfield, IL 62702",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Once per month; must be housed.",
+        "ID or proof of household size may be required — call for other rules."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "12:30",
+          "end": "15:00",
+          "weekly": [
+            3
+          ]
+        }
+      ],
+      "lat": 39.805161,
+      "lng": -89.650531,
+      "geocoded": "408 N 4TH ST, SPRINGFIELD, IL, 62702",
+      "notesEs": [
+        "Una vez al mes; debes tener vivienda.",
+        "Pueden pedir identificación o comprobante del tamaño del hogar — llama para conocer otras reglas."
+      ],
+      "limitDays": 30,
+      "idRequired": "maybe"
+    },
+    {
+      "id": "st-martin-de-porres",
+      "name": "St. Martin de Porres",
+      "address": "1725 S Grand Ave E, Springfield, IL 62703",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [
+        "Clothing",
+        "Household items"
+      ],
+      "notes": [
+        "Once per week.",
+        "Clothing and household items are also available.",
+        "ID requested."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "09:00",
+          "end": "11:00",
+          "weekly": [
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "lat": 39.787322,
+      "lng": -89.632015,
+      "geocoded": "1725 S GRAND AVE E, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "Una vez por semana.",
+        "También hay ropa y artículos para el hogar.",
+        "Se solicita identificación."
+      ],
+      "limitDays": 7,
+      "idRequired": "yes"
+    },
+    {
+      "id": "abundant-faith",
+      "name": "Abundant Faith",
+      "address": "301 W Reynolds St, Springfield, IL 62702",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Once per 30 days per household.",
+        "ID required (no copies)."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "16:30",
+          "end": "18:00",
+          "weekly": [
+            2
+          ]
+        }
+      ],
+      "lat": 39.806418,
+      "lng": -89.657577,
+      "geocoded": "301 W REYNOLDS ST, SPRINGFIELD, IL, 62702",
+      "notesEs": [
+        "Una vez cada 30 días por hogar.",
+        "Se requiere identificación (no copias)."
+      ],
+      "limitDays": 30,
+      "idRequired": "yes"
+    },
+    {
+      "id": "faith-ministries",
+      "name": "Faith Ministries International",
+      "address": "3075 Normandy Rd, Springfield, IL 62703",
+      "offers": [
+        "pantry"
+      ],
+      "access": [
+        "Drive-thru"
+      ],
+      "extras": [],
+      "notes": [
+        "Last Saturday of the month.",
+        "Drive-thru; you must be present."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "12:00",
+          "end": "12:30",
+          "monthly": {
+            "nth": [
+              -1
+            ],
+            "weekday": 6
+          }
+        }
+      ],
+      "lat": 39.760141,
+      "lng": -89.619952,
+      "geocoded": "3075 NORMANDY RD, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "Último sábado del mes.",
+        "Auto-servicio; debes estar presente."
+      ]
+    },
+    {
+      "id": "grace-lutheran",
+      "name": "Grace Lutheran",
+      "address": "714 E Capitol Ave, Springfield, IL 62701",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [
+        "Detergent",
+        "Toilet paper"
+      ],
+      "notes": [
+        "Detergent and toilet paper are available.",
+        "Once per 30 days per household.",
+        "ID requested."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "11:00",
+          "end": "13:00",
+          "weekly": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "lat": 39.798222,
+      "lng": -89.646271,
+      "geocoded": "714 E CAPITOL AVE, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "Hay detergente y papel higiénico disponibles.",
+        "Una vez cada 30 días por hogar.",
+        "Se solicita identificación."
+      ],
+      "limitDays": 30,
+      "idRequired": "yes"
+    },
+    {
+      "id": "fifth-street-renaissance",
+      "name": "Fifth Street Renaissance",
+      "address": "1315 N 5th St, Springfield, IL 62702",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Weekly pantry, Wednesdays only."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "11:00",
+          "end": "13:00",
+          "weekly": [
+            3
+          ]
+        }
+      ],
+      "lat": 39.818088,
+      "lng": -89.649337,
+      "geocoded": "1315 N 5TH ST, SPRINGFIELD, IL, 62702",
+      "notesEs": [
+        "Despensa semanal, solo los miércoles."
+      ]
+    },
+    {
+      "id": "emmanuel-temple",
+      "name": "Emmanuel Temple",
+      "address": "2401 E Ash St, Springfield, IL 62703",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "No ID required — give your name, phone number and number in household."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "19:30",
+          "end": "20:00",
+          "weekly": [
+            3
+          ]
+        }
+      ],
+      "lat": 39.779878,
+      "lng": -89.619304,
+      "geocoded": "2401 E ASH ST, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "No se requiere identificación — da tu nombre, número de teléfono y cuántas personas viven contigo."
+      ],
+      "idRequired": "no"
+    },
+    {
+      "id": "food-not-bombs",
+      "name": "Food Not Bombs",
+      "address": "321 S 7th St, Springfield, IL 62701",
+      "lat": 39.799151,
+      "lng": -89.646581,
+      "geocoded": "321 S 7TH ST, SPRINGFIELD, IL, 62701",
+      "offers": [
+        "meal",
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Served at First Presbyterian Church.",
+        "Second Saturday: meal and produce at 4pm.",
+        "Fourth Saturday: produce at 4pm."
+      ],
+      "services": [
+        {
+          "kind": "meal",
+          "title": "Meal & produce",
+          "start": "16:00",
+          "monthly": {
+            "nth": [
+              2
+            ],
+            "weekday": 6
+          }
+        },
+        {
+          "kind": "pantry",
+          "title": "Produce",
+          "start": "16:00",
+          "monthly": {
+            "nth": [
+              4
+            ],
+            "weekday": 6
+          }
+        }
+      ],
+      "notesEs": [
+        "Se sirve en la Primera Iglesia Presbiteriana.",
+        "Segundo sábado: comida y productos frescos a las 4 p. m.",
+        "Cuarto sábado: productos frescos a las 4 p. m."
+      ]
+    },
+    {
+      "id": "salvation-army",
+      "name": "The Salvation Army",
+      "address": "1600 E Clear Lake Ave, Springfield, IL 62703",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "The calendar lists Monday, Wednesday and Friday mornings but no rules — call 217-525-2196 to confirm."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "09:00",
+          "end": "12:00",
+          "weekly": [
+            1,
+            3,
+            5
+          ]
+        }
+      ],
+      "lat": 39.80284,
+      "lng": -89.63291,
+      "geocoded": "1600 E CLEAR LAKE AVE, SPRINGFIELD, IL, 62703",
+      "notesEs": [
+        "El calendario indica las mañanas de lunes, miércoles y viernes, pero no las reglas — llama al 217-525-2196 para confirmar."
+      ],
+      "phone": "217-525-2196"
+    },
+    {
+      "id": "word-and-spirit",
+      "name": "Word & Spirit Worship Center",
+      "address": "2105 E Reservoir St, Springfield, IL 62702",
+      "offers": [
+        "pantry"
+      ],
+      "access": [],
+      "extras": [],
+      "notes": [
+        "Third Friday of the month."
+      ],
+      "services": [
+        {
+          "kind": "pantry",
+          "title": "Pantry",
+          "start": "18:00",
+          "end": "20:00",
+          "monthly": {
+            "nth": [
+              3
+            ],
+            "weekday": 5
+          }
+        }
+      ],
+      "lat": 39.815514,
+      "lng": -89.624816,
+      "geocoded": "2105 E RESERVOIR ST, SPRINGFIELD, IL, 62702",
+      "notesEs": [
+        "Tercer viernes del mes."
+      ]
+    }
+  ]
+}

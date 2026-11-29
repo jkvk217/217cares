@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:st-johns-breadline-1@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261128T103000
+DTEND:20261128T133000
+RRULE:FREQ=DAILY
+SUMMARY:St. John's Breadline — Lunch
+LOCATION:430 N 5th St\, Springfield\, IL 62702
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). Breakfast on weekdays\; lunch every day. Wee
+ kends are lunch only.
+END:VEVENT
+END:VCALENDAR

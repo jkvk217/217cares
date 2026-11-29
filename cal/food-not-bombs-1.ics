@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:food-not-bombs-1@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261128T160000
+DTEND:20261128T170000
+RRULE:FREQ=MONTHLY;BYDAY=4SA
+SUMMARY:Food Not Bombs — Produce
+LOCATION:321 S 7th St\, Springfield\, IL 62701
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). Served at First Presbyterian Church. Second 
+ Saturday: meal and produce at 4pm. Fourth Saturday: produce at 4pm.
+END:VEVENT
+END:VCALENDAR

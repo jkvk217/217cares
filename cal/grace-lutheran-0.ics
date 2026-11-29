@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:grace-lutheran-0@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261130T110000
+DTEND:20261130T130000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,TH
+SUMMARY:Grace Lutheran — Pantry
+LOCATION:714 E Capitol Ave\, Springfield\, IL 62701
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). Detergent and toilet paper are available. On
+ ce per 30 days per household. ID requested.
+END:VEVENT
+END:VCALENDAR

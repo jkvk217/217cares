@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:emmanuel-temple-0@217cares
+DTSTAMP:20261128T165736Z
+DTSTART:20261202T193000
+DTEND:20261202T200000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Emmanuel Temple — Pantry
+LOCATION:2401 E Ash St\, Springfield\, IL 62703
+DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
+  are Central (Springfield). No ID required — give your name\, phone numb
+ er and number in household.
+END:VEVENT
+END:VCALENDAR

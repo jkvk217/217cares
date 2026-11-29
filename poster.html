@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Poster — 217 Cares food pantries</title>
+<meta name="robots" content="noindex" />
+<style>
+  :root {
+    --ink: #16241d;
+    --muted: #5c6b62;
+    --green: #14503c;
+    --cream: #faf7f0;
+    --line: #d9d2c2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Georgia", "Iowan Old Style", serif;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  .sheet {
+    max-width: 8.5in;
+    margin: 0 auto;
+    padding: 28px 30px 34px;
+    background: #fff;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--green);
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+  }
+  .bar button, .bar a {
+    font: inherit;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.5);
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .bar button.primary { background: #fff; color: var(--green); border-color: #fff; font-weight: 700; }
+  .eyebrow {
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0 0 6px;
+    letter-spacing: -.01em;
+  }
+  .sub { margin: 0 0 18px; font-size: 15px; color: var(--muted); font-family: system-ui, sans-serif; }
+  .top {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+  .top-main { flex: 1 1 auto; }
+  .qr { flex: 0 0 auto; text-align: center; }
+  .qr img { width: 132px; height: 132px; display: block; }
+  .qr span { display: block; font-family: system-ui, sans-serif; font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+  .days { columns: 2; column-gap: 26px; }
+  .day { break-inside: avoid; margin: 0 0 14px; }
+  .day h2 {
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .day h2 b { float: right; font-weight: 400; color: var(--muted); }
+  .entry { display: flex; gap: 8px; font-size: 13.5px; margin: 0 0 4px; line-height: 1.35; }
+  .entry time { flex: 0 0 78px; font-variant-numeric: tabular-nums; color: var(--green); font-weight: 700; }
+  .entry span { flex: 1 1 auto; }
+  .entry em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); }
+  .empty { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .one h2 { font-size: 26px; margin: 0 0 4px; }
+  .one .addr { font-family: system-ui, sans-serif; font-size: 15px; margin: 0 0 14px; }
+  .one table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-bottom: 14px; }
+  .one td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .one td:first-child { width: 40%; color: var(--green); font-weight: 700; }
+  .one ul { margin: 0 0 16px; padding-left: 20px; font-size: 14px; }
+  .one li { margin-bottom: 5px; }
+  .foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-family: system-ui, sans-serif;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .foot p { margin: 0 0 3px; }
+  .foot strong { color: var(--ink); }
+  @media print {
+    @page { size: letter portrait; margin: 0.45in; }
+    body { background: #fff; }
+    .sheet { max-width: none; padding: 0; }
+    .bar { display: none; }
+    h1 { font-size: 30px; }
+    .entry { font-size: 11.5px; }
+    .day { margin-bottom: 10px; }
+    .qr img { width: 110px; height: 110px; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span id="bar-label">Printable poster — one page, letter size</span>
+  <span>
+    <button type="button" id="lang">Español</button>
+    <button type="button" id="print" class="primary">Print / Save as PDF</button>
+    <a href="index.html">Back to the site</a>
+  </span>
+</div>
+
+<div class="sheet">
+  <div id="poster"></div>
+</div>
+
+<script>
+(function () {
+  var STR = {
+    en: {
+      eyebrow: "Springfield, Illinois",
+      title: "Food pantries &amp; free meals",
+      sub: "What is open in the next seven days. Scan the code for live hours, maps and directions.",
+      scan: "Scan for the live list",
+      today: "Today",
+      empty: "Nothing listed",
+      hours: "Hours",
+      notes: "Good to know",
+      all: "All pantries and what is open right now",
+      foot1: "Hours and rules may change without notice — check with the pantry before you make the trip.",
+      foot2: "This page is unofficial and not run by any of the organizations listed.",
+      bar: "Printable poster — one page, letter size",
+      print: "Print / Save as PDF",
+      back: "Back to the site",
+      other: "Español"
+    },
+    es: {
+      eyebrow: "Springfield, Illinois",
+      title: "Despensas de alimentos y comidas gratis",
+      sub: "Lo que está abierto en los próximos siete días. Escanea el código para ver horarios, mapa e indicaciones.",
+      scan: "Escanea para ver la lista en vivo",
+      today: "Hoy",
+      empty: "Nada listado",
+      hours: "Horario",
+      notes: "Bueno saber",
+      all: "Todas las despensas y lo que está abierto ahora",
+      foot1: "Los horarios y las reglas pueden cambiar sin aviso — confirma con la despensa antes de ir.",
+      foot2: "Esta página no es oficial y no es operada por las organizaciones listadas.",
+      bar: "Cartel imprimible — una página, tamaño carta",
+      print: "Imprimir / Guardar como PDF",
+      back: "Volver al sitio",
+      other: "English"
+    }
+  };
+  var DAY_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var DAY_ES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  var TZ = "America/Chicago";
+  var lang = "en";
+  var data = null;
+  var target = null;
+
+  function t(k) { return STR[lang][k]; }
+
+  function chicagoNow() {
+    var fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, hour12: false, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+    });
+    var g = {};
+    fmt.formatToParts(new Date()).forEach(function (p) { g[p.type] = p.value; });
+    return {
+      date: new Date(Date.UTC(+g.year, +g.month - 1, +g.day)),
+      minutes: (+g.hour % 24) * 60 + (+g.minute)
+    };
+  }
+
+  function addDays(d, n) { return new Date(d.getTime() + n * 86400000); }
+
+  function toMin(s) { var a = s.split(":"); return (+a[0]) * 60 + (+a[1]); }
+
+  function fmtTime(s) {
+    var a = s.split(":"), h = +a[0], m = +a[1], hh = h % 12 || 12;
+    var body = m ? hh + ":" + (m < 10 ? "0" + m : m) : String(hh);
+    return body + (h >= 12 ? (lang === "es" ? " p. m." : "pm") : (lang === "es" ? " a. m." : "am"));
+  }
+
+  function fmtRange(s) { return s.end ? fmtTime(s.start) + "–" + fmtTime(s.end) : fmtTime(s.start); }
+
+  function nthWeekdayOfMonth(date, weekday) {
+    var y = date.getUTCFullYear(), m = date.getUTCMonth();
+    var total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var days = [];
+    for (var d = 1; d <= total; d++) {
+      if (new Date(Date.UTC(y, m, d)).getUTCDay() === weekday) days.push(d);
+    }
+    return days;
+  }
+
+  function occursOn(service, date) {
+    var wd = date.getUTCDay();
+    if (service.daily) return true;
+    if (service.weekly) return service.weekly.indexOf(wd) !== -1;
+    if (service.monthly) {
+      var rule = service.monthly;
+      if (rule.weekday !== wd) return false;
+      var days = nthWeekdayOfMonth(date, rule.weekday);
+      var idx = days.indexOf(date.getUTCDate());
+      if (idx === -1) return false;
+      var nth = rule.nth || [];
+      if (nth.indexOf(idx + 1) !== -1) return true;
+      if (nth.indexOf(-1) !== -1 && idx === days.length - 1) return true;
+      return false;
+    }
+    return false;
+  }
+
+  function shortRange(days) {
+    var names = lang === "es"
+      ? ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]
+      : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var uniq = days.slice().sort(function (a, b) { return a - b; });
+    var runs = [];
+    uniq.forEach(function (d) {
+      var last = runs[runs.length - 1];
+      if (last && d === last[1] + 1) last[1] = d;
+      else runs.push([d, d]);
+    });
+    return runs.map(function (r) {
+      return r[0] === r[1] ? names[r[0]] : names[r[0]] + "–" + names[r[1]];
+    }).join(", ");
+  }
+
+  function scheduleLabel(s) {
+    if (s.daily) return lang === "es" ? "Todos los días" : "Every day";
+    if (s.weekly) return shortRange(s.weekly);
+    if (s.monthly) {
+      var nth = (s.monthly.nth || []).slice().sort(function (a, b) { return a - b; });
+      var ord = lang === "es"
+        ? { 1: "1.er", 2: "2.º", 3: "3.er", 4: "4.º", 5: "5.º", "-1": "último" }
+        : { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th", "-1": "Last" };
+      var day = (lang === "es" ? DAY_ES : DAY_EN)[s.monthly.weekday];
+      return nth.map(function (n) { return ord[n] + " " + day; }).join(", ");
+    }
+    return "";
+  }
+
+  function isClosed(p, date) {
+    if (!p.closures || !p.closures.length) return false;
+    return p.closures.indexOf(date.toISOString().slice(0, 10)) !== -1;
+  }
+
+  function renderWeek(root, now) {
+    var html = '<div class="days">';
+    for (var i = 0; i < 7; i++) {
+      var date = addDays(now.date, i);
+      var wd = date.getUTCDay();
+      var entries = [];
+      data.pantries.forEach(function (p) {
+        if (isClosed(p, date)) return;
+        p.services.forEach(function (s) {
+          if (occursOn(s, date)) entries.push({ pantry: p, service: s, start: toMin(s.start) });
+        });
+      });
+      entries.sort(function (a, b) { return a.start - b.start; });
+
+      var label = (lang === "es" ? DAY_ES : DAY_EN)[wd];
+      if (i === 0) label = t("today") + " · " + label;
+      var stamp = new Intl.DateTimeFormat(lang === "es" ? "es-US" : "en-US", {
+        month: "short", day: "numeric", timeZone: "UTC"
+      }).format(date);
+      html += '<div class="day"><h2>' + label + "<b>" + stamp + "</b></h2>";
+      if (!entries.length) {
+        html += '<p class="empty">' + t("empty") + "</p>";
+      } else {
+        entries.forEach(function (e) {
+          html += '<p class="entry"><time>' + fmtRange(e.service) + "</time><span>" +
+            e.pantry.name + "<em>" + (e.pantry.address.split(",")[0]) + "</em></span></p>";
+        });
+      }
+      html += "</div>";
+    }
+    html += "</div>";
+    root.innerHTML = html;
+  }
+
+  function renderOne(root, pantry) {
+    var rows = pantry.services.map(function (s) {
+      return "<tr><td>" + scheduleLabel(s) + "</td><td>" + s.title + " · " + fmtRange(s) + "</td></tr>";
+    }).join("");
+    var notes = (lang === "es" && pantry.notesEs ? pantry.notesEs : pantry.notes) || [];
+    root.innerHTML =
+      '<div class="one"><h2>' + pantry.name + "</h2>" +
+      '<p class="addr">' + pantry.address + "</p>" +
+      "<table><tbody>" + rows + "</tbody></table>" +
+      (notes.length ? "<h3>" + t("notes") + "</h3><ul>" +
+        notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ul>" : "") +
+      "</div>";
+  }
+
+  function render() {
+    document.title = lang === "es" ? "Cartel — 217 Cares" : "Poster — 217 Cares";
+    document.documentElement.lang = lang;
+    document.getElementById("bar-label").textContent = t("bar");
+    document.getElementById("print").textContent = t("print");
+    document.getElementById("lang").textContent = t("other");
+    document.querySelector(".bar a").textContent = t("back");
+    if (!data) return;
+
+    var now = chicagoNow();
+    var root = document.getElementById("poster");
+    var pantry = target ? data.pantries.filter(function (p) { return p.id === target; })[0] : null;
+
+    var qr = pantry ? "qr/" + pantry.id + ".png" : "assets/qr-site.png";
+    var head = '<div class="top"><div class="top-main">' +
+      '<p class="eyebrow">' + t("eyebrow") + "</p>" +
+      "<h1>" + (pantry ? pantry.name : t("title")) + "</h1>" +
+      '<p class="sub">' + (pantry ? pantry.address + " · " + t("sub") : t("sub")) + "</p></div>" +
+      '<div class="qr"><img src="' + qr + '" alt="" /><span>' + t("scan") + "</span></div></div>";
+
+    root.innerHTML = head;
+    var body = document.createElement("div");
+    body.id = "poster-body";
+    root.appendChild(body);
+    if (pantry) renderOne(body, pantry);
+    else renderWeek(body, now);
+
+    var foot = document.createElement("div");
+    foot.className = "foot";
+    foot.innerHTML = "<p><strong>" + t("foot1") + "</strong></p><p><strong>" + t("foot2") + "</strong></p>";
+    root.appendChild(foot);
+  }
+
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  document.getElementById("lang").addEventListener("click", function () {
+    lang = lang === "es" ? "en" : "es";
+    render();
+  });
+
+  target = decodeURIComponent((location.hash || "").replace("#", "")) || null;
+  window.addEventListener("hashchange", function () {
+    target = decodeURIComponent((location.hash || "").replace("#", "")) || null;
+    render();
+  });
+
+  fetch("data/pantries.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (json) { data = json; render(); })
+    .catch(function () {
+      document.getElementById("poster").innerHTML = '<p class="empty">Could not load the pantry list.</p>';
+    });
+})();
+</script>
+</body>
+</html>
