@@ -345,6 +345,45 @@ h1 em { font-style: italic; color: var(--green-2); font-weight: 400; }
   margin-top: .15rem;
 }
 
+/* ---------- calendar updates ---------- */
+
+.cal-updates {
+  margin: 0 0 1rem;
+  padding: .9rem 1rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 12px;
+}
+.cal-updates h2 {
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 .6rem;
+}
+.cal-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+.cal-item { display: flex; gap: .65rem; align-items: flex-start; }
+.cal-badge {
+  flex: none;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.cal-closure .cal-badge,
+.cal-alert .cal-badge { background: #f6dfd6; color: var(--clay); }
+.cal-body { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.cal-item-title { font-size: .98rem; }
+.cal-when, .cal-loc { font-size: .85rem; color: var(--muted); }
+.cal-desc { margin: .2rem 0 0; font-size: .9rem; white-space: pre-line; overflow-wrap: anywhere; }
+.cal-link { font-size: .88rem; font-weight: 600; color: var(--green); }
+.cal-synced { margin: .6rem 0 0; font-size: .78rem; color: var(--muted); }
+
 /* ---------- controls ---------- */
 
 .controls {

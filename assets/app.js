@@ -52,6 +52,14 @@
       "clock.suffix": "Springfield time",
       "live.contactAsk": "Know of additional resources?",
       "live.contactLink": "Contact us",
+      "cal.title": "Calendar updates",
+      "cal.synced": "Calendar last checked {date}.",
+      "cal.source": "Source",
+      "cal.closure": "Closure",
+      "cal.recall": "Recall",
+      "cal.event": "Event",
+      "cal.alert": "Alert",
+      "cal.notice": "Notice",
       "stat.pantries": "pantries listed",
       "stat.open": "open right now",
       "stat.windows": "service windows this week",
@@ -218,6 +226,14 @@
       "clock.suffix": "hora de Springfield",
       "live.contactAsk": "¿Conoces otros recursos?",
       "live.contactLink": "Contáctanos",
+      "cal.title": "Avisos del calendario",
+      "cal.synced": "Calendario revisado por última vez: {date}.",
+      "cal.source": "Fuente",
+      "cal.closure": "Cierre",
+      "cal.recall": "Retiro",
+      "cal.event": "Evento",
+      "cal.alert": "Alerta",
+      "cal.notice": "Aviso",
       "stat.pantries": "despensas en la lista",
       "stat.open": "abiertas ahora",
       "stat.windows": "horarios esta semana",
@@ -1918,11 +1934,127 @@
 
   /* ---------------- orchestrator ---------------- */
 
+  /* ---------------- calendar notices ---------------- */
+
+  var calendar = null;
+  var calApplyKey = "";
+
+  function calParse(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(s || "");
+    if (!m) return null;
+    return { y: +m[1], m: +m[2], d: +m[3], hh: m[4] ? +m[4] : null, mm: m[5] ? +m[5] : null };
+  }
+
+  function calDayText(s) {
+    var p = calParse(s);
+    if (!p) return "";
+    return new Intl.DateTimeFormat(locale(), {
+      timeZone: "UTC", weekday: "short", month: "short", day: "numeric"
+    }).format(new Date(Date.UTC(p.y, p.m - 1, p.d)));
+  }
+
+  function calWhenText(n) {
+    var a = calParse(n.start);
+    if (!a) return "";
+    if (a.hh === null) {
+      var b = calParse(n.end);
+      return calDayText(n.start) + (b && n.end !== n.start ? " \u2013 " + calDayText(n.end) : "");
+    }
+    function hhmm(h, mm) { return (h < 10 ? "0" + h : h) + ":" + (mm < 10 ? "0" + mm : mm); }
+    var tm = fmtTime(hhmm(a.hh, a.mm));
+    var b2 = calParse(n.end);
+    if (b2 && b2.hh !== null && b2.d === a.d && b2.m === a.m) tm += "\u2013" + fmtTime(hhmm(b2.hh, b2.mm));
+    return calDayText(n.start) + " \u00b7 " + tm;
+  }
+
+  function applyCalendarClosures() {
+    if (!calendar || !data || !data.pantries) return;
+    var key = (calendar.syncedAt || "") + "|" + (calendar.notices || []).length;
+    if (calApplyKey === key) return;
+    calApplyKey = key;
+    (calendar.notices || []).forEach(function (n) {
+      if (n.kind !== "closure" || !n.pantry) return;
+      var p = null;
+      data.pantries.forEach(function (x) { if (x.id === n.pantry) p = x; });
+      if (!p) return;
+      if (!p.closures) p.closures = [];
+      var a = calParse(n.start), b = calParse(n.end) || a;
+      if (!a) return;
+      var cur = new Date(Date.UTC(a.y, a.m - 1, a.d));
+      var last = new Date(Date.UTC(b.y, b.m - 1, b.d));
+      while (cur.getTime() <= last.getTime()) {
+        var isoD = isoDate(cur);
+        if (p.closures.indexOf(isoD) === -1) p.closures.push(isoD);
+        cur = addDays(cur, 1);
+      }
+    });
+  }
+
+  function renderUpdates(now) {
+    var panel = document.getElementById("calendar-updates");
+    var list = document.getElementById("cal-list");
+    var synced = document.getElementById("cal-synced");
+    if (!panel || !list) return;
+    var today = isoDate(now.date);
+    var items = (calendar && calendar.notices ? calendar.notices : []).filter(function (n) {
+      var lastDay = (n.end || n.start || "").slice(0, 10);
+      return lastDay >= today;
+    });
+    list.innerHTML = "";
+    items.forEach(function (n) {
+      var li = document.createElement("li");
+      li.className = "cal-item cal-" + n.kind;
+      var badge = document.createElement("span");
+      badge.className = "cal-badge";
+      badge.textContent = t("cal." + n.kind);
+      li.appendChild(badge);
+      var body = document.createElement("div");
+      body.className = "cal-body";
+      var title = document.createElement("strong");
+      title.className = "cal-item-title";
+      title.textContent = n.title || "";
+      body.appendChild(title);
+      var when = document.createElement("span");
+      when.className = "cal-when";
+      when.textContent = calWhenText(n);
+      body.appendChild(when);
+      if (n.location) {
+        var loc = document.createElement("span");
+        loc.className = "cal-loc";
+        loc.textContent = n.location;
+        body.appendChild(loc);
+      }
+      if (n.description) {
+        var desc = document.createElement("p");
+        desc.className = "cal-desc";
+        desc.textContent = n.description;
+        body.appendChild(desc);
+      }
+      if (n.link) {
+        var a = document.createElement("a");
+        a.className = "cal-link";
+        a.href = n.link;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = t("cal.source");
+        body.appendChild(a);
+      }
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+    panel.hidden = items.length === 0;
+    if (synced) {
+      var stamp = calendar && calendar.syncedAt ? Date.parse(calendar.syncedAt) : NaN;
+      synced.textContent = isNaN(stamp) ? "" : tf("cal.synced", { date: stampLabel(stamp) });
+    }
+  }
+
   function render() {
     var now = chicagoNow();
     renderLive(now);
     renderClock(now);
     renderStats(now);
+    renderUpdates(now);
     renderDays(now);
     renderChips();
     renderCount(now);
@@ -2093,6 +2225,8 @@
 
   function start(json, cachedAt, fromCache) {
     data = json;
+    calApplyKey = "";
+    applyCalendarClosures();
     saveCache(json);
 
     if (!wired) {
@@ -2131,6 +2265,13 @@
     else hideOffline();
   }
 
+  function fetchCalendar() {
+    return fetch("data/calendar.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).catch(function () { return null; });
+  }
+
   function fetchData() {
     return fetch("data/pantries.json", { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -2144,7 +2285,10 @@
   function retry() {
     var btn = document.getElementById("offline-retry");
     if (btn) btn.disabled = true;
-    fetchData().then(function (result) {
+    fetchCalendar().then(function (cal) {
+      if (cal) calendar = cal;
+      return fetchData();
+    }).then(function (result) {
       if (btn) btn.disabled = false;
       start(result.json, null, result.fromCache);
     }).catch(function () {
@@ -2169,7 +2313,10 @@
       if (data) showOffline(t("offline.off"));
     });
 
-    fetchData().then(function (result) {
+    fetchCalendar().then(function (cal) {
+      calendar = cal;
+      return fetchData();
+    }).then(function (result) {
       start(result.json, null, result.fromCache);
     }).catch(function (err) {
       var cached = readCache();
