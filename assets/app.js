@@ -74,6 +74,8 @@
       "view.list": "List",
       "view.week": "Week",
       "search.placeholder": "Search a pantry, street or neighborhood…",
+      "search.open": "Search pantries",
+      "search.close": "Close search",
       "count.showing": "Showing {n} pantries",
       "count.open": " — {n} open right now",
       "count.week": "Showing {n} pantries over the next seven days",
@@ -238,6 +240,8 @@
       "view.list": "Lista",
       "view.week": "Semana",
       "search.placeholder": "Busca una despensa, calle o colonia…",
+      "search.open": "Buscar despensas",
+      "search.close": "Cerrar búsqueda",
       "count.showing": "Mostrando {n} despensas",
       "count.open": " — {n} abiertas ahora",
       "count.week": "Mostrando {n} despensas en los próximos siete días",
@@ -2016,6 +2020,41 @@
       state.q = search.value.trim();
       render();
     });
+
+    var searchBox = document.getElementById("search-box");
+    var searchToggle = document.getElementById("search-toggle");
+    var searchClose = document.getElementById("search-close");
+    function openSearch() {
+      searchBox.classList.add("is-open");
+      searchToggle.setAttribute("aria-expanded", "true");
+      search.focus();
+    }
+    function closeSearch() {
+      if (!searchBox.classList.contains("is-open")) return;
+      searchBox.classList.remove("is-open");
+      searchToggle.setAttribute("aria-expanded", "false");
+    }
+    if (searchToggle && searchClose && searchBox) {
+      searchToggle.addEventListener("click", openSearch);
+      searchClose.addEventListener("click", function () {
+        closeSearch();
+        searchToggle.focus();
+      });
+      search.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (search.value) {
+            search.value = "";
+            state.q = "";
+            render();
+          }
+          closeSearch();
+          searchToggle.focus();
+        }
+      });
+      search.addEventListener("blur", function () {
+        if (!search.value.trim()) closeSearch();
+      });
+    }
 
     document.getElementById("view-cards").addEventListener("click", function () {
       state.view = "cards";

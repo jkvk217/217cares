@@ -99,11 +99,19 @@
 
       <section class="controls" aria-label="Filter the listings">
         <div class="search-row">
-          <label class="search">
-            <span class="visually-hidden" data-i18n="search.placeholder">Search pantries</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.2-4.2" /></svg>
-            <input id="search" type="search" placeholder="Search a pantry, street or neighborhood…" autocomplete="off" />
-          </label>
+          <div class="search" id="search-box">
+            <label class="search-field" for="search">
+              <span class="visually-hidden" data-i18n="search.placeholder">Search pantries</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.2-4.2" /></svg>
+              <input id="search" type="search" placeholder="Search a pantry, street or neighborhood…" autocomplete="off" />
+            </label>
+            <button type="button" id="search-toggle" class="search-toggle" aria-expanded="false" aria-controls="search" data-i18n-aria="search.open">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.2-4.2" /></svg>
+            </button>
+            <button type="button" id="search-close" class="search-close" data-i18n-aria="search.close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
           <button type="button" id="near-btn" class="tool-btn" aria-pressed="false">Near me</button>
           <button type="button" id="map-all" class="tool-btn">Map</button>
           <div class="view-toggle" role="group" aria-label="View">
@@ -201,8 +209,8 @@
     <p class="wrap empty" data-i18n="noscript">This page needs JavaScript to sort hours by day and by what's open now.</p>
   </noscript>
 
-  <script src="assets/emailjs-config.js?v=108"></script>
-  <script src="assets/report-send.js?v=108"></script>
+  <script src="assets/emailjs-config.js?v=109"></script>
+  <script src="assets/report-send.js?v=109"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
