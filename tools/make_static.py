@@ -123,14 +123,14 @@ def page(pantry, checked):
 <meta property="og:title" content="{name} — {hours}" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{site}food#{pid}" />
-<meta property="og:image" content="{site}assets/og-image.png" />
+<meta property="og:image" content="{site}assets/og-image.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{name} — {hours}" />
 <meta name="twitter:description" content="{desc}" />
-<meta name="twitter:image" content="{site}assets/og-image.png" />
+<meta name="twitter:image" content="{site}assets/og-image.png?v=2" />
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" />
 <style>
   :root {{ --ink:#16241d; --muted:#5c6b62; --green:#14503c; --cream:#faf7f0; --line:#ddd6c6; }}
