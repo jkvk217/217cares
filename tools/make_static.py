@@ -172,7 +172,7 @@ def page(pantry, checked):
 <body>
 <div class="wrap">
   <nav class="nav" aria-label="Site">
-    <a href="../">Directory</a>
+    <a href="../">Food Resources</a>
     <a href="../resources">Resources</a>
     <a href="../about">About</a>
     <a href="../privacy">Privacy</a>

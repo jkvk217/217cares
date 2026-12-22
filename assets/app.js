@@ -37,7 +37,7 @@
     en: {
       "skip": "Skip to the listings",
       "nav.label": "Site",
-      "nav.directory": "Directory",
+      "nav.directory": "Food Resources",
       "nav.about": "About",
       "nav.privacy": "Privacy",
       "nav.resources": "Community Resources",
@@ -221,7 +221,7 @@
     es: {
       "skip": "Ir a la lista",
       "nav.label": "Sitio",
-      "nav.directory": "Directorio",
+      "nav.directory": "Recursos de comida",
       "nav.about": "Acerca de",
       "nav.privacy": "Privacidad",
       "nav.resources": "Recursos comunitarios",
