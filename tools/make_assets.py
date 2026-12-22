@@ -9,7 +9,7 @@ import segno
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://217cares.freebuff.site/"
+SITE = "https://illinoishelpnetwork.freebuff.site/"
 CREAM = (250, 247, 240)
 
 LOGO = os.path.join(ROOT, "assets", "logo.png")
