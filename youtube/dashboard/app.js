@@ -19,7 +19,7 @@ const state = {
   studioSig: '', filter: 'all', studioNotice: '',
   topics: null, topicsFilter: 'all', ideasBusy: false, ideasJob: null, ideasError: '', ideasNotice: '', ideasCategory: '', ideaCount: 3,
   refBusy: false, refError: '', refUrl: '',
-  uploadBusy: {}, uploadError: {}, connectError: '', connectJobId: '',
+  uploadBusy: {}, uploadError: {},   connectError: '', connectJobId: '', settingsYtSig: '',
   configData: null, seenJobs: null, scheduleSig: '', settingsOk: false,
   saving: false,
 };
@@ -87,7 +87,7 @@ function catLabel(cat) {
 }
 
 function catShort(cat) {
-  const m = { money: 'Money', housing: 'Housing', mind: 'Mental health', rebuild: 'Rebuilding', community: 'Community' };
+  const m = { money: 'Money', housing: 'Housing', mind: 'Mental health', rebuild: 'Rebuilding', community: 'Community', humor: 'Inspirational humor' };
   return m[cat] || catLabel(cat) || cat;
 }
 
@@ -196,6 +196,7 @@ async function refreshOverview() {
   else if (state.view === 'studio') studioTick(ov);
   else if (state.view === 'ideas') ideasTick(ov);
   else if (state.view === 'schedule') scheduleTick(ov);
+  else if (state.view === 'settings') settingsYtTick(ov);
 }
 
 function showView(view) {
@@ -603,17 +604,89 @@ function workspaceHtml() {
   const minSW = lim.minSceneWords || 8, maxSW = lim.maxSceneWords || 36;
   const minW = lim.minWords || 95, maxW = lim.maxWords || 185;
 
-  const produceLabel = out.stale ? 'Produce again (script or audio changed)' : out.version ? 'Produce video again' : 'Produce video';
+  const produceLabel = out.stale ? 'Produce again (script or options changed)' : out.version ? 'Produce video again' : 'Produce video';
   const au = pay.audio || { narration: true, music: false, musicTone: 'calm' };
   const tones = pay.musicTones || [];
+  const orientations = pay.orientations || [];
+  const auOrient = orientations.some((o) => o.id === au.orientation) ? au.orientation : 'vertical';
+  const orientOpts = orientations.map((o) => `<option value="${esc(o.id)}" ${o.id === auOrient ? 'selected' : ''}>${esc(o.label)} — ${esc(o.note)}</option>`).join('');
+  const shortVoice = (n) => String(n || '').replace(/^en-US-/, '').replace(/MultilingualNeural$/, '').replace(/Neural$/, '');
+  const voices = pay.voices || [];
+  const auVoice = au.voice || '';
+  const curVoiceObj = voices.find((v) => v.name === auVoice) || {};
+  const vGender = curVoiceObj.gender === 'male' ? 'male' : 'female';
+  const vList = voices.filter((v) => !v.gender || v.gender === vGender);
+  if (auVoice && !vList.some((v) => v.name === auVoice)) vList.unshift({ name: auVoice, note: 'Current voice' });
+  const vOpts = vList.map((v) => `<option value="${esc(v.name)}" ${v.name === auVoice ? 'selected' : ''}>${esc(shortVoice(v.name))}${v.note ? ' — ' + esc(v.note) : ''}</option>`).join('');
+  const presAu = ['voice', 'photo', 'clip'].includes(au.presenter) ? au.presenter : 'voice';
+  const presCfg = pay.presenterConfig || {};
+  const presFiles = pay.presenterFiles || {};
+  let presHint = '';
+  if (presAu === 'photo') {
+    const f = presCfg.photo || '';
+    presHint = f && (presFiles.photos || []).includes(f) ? 'Using your photo: ' + f : 'No photo chosen yet. Add one in Settings → Presenter files.';
+  } else if (presAu === 'clip') {
+    const f = presCfg.clip || '';
+    presHint = f && (presFiles.clips || []).includes(f) ? 'Using your talking clip: ' + f : 'No talking clip chosen yet. Add one in Settings → Presenter files.';
+  }
+  const wm = (au.watermark && typeof au.watermark === 'object') ? au.watermark : {};
+  const wmOn = !!wm.enabled;
+  const wmPos = ['top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(wm.position) ? wm.position : 'top-right';
+  const wmSize = ['small', 'medium', 'large'].includes(wm.size) ? wm.size : 'medium';
+  const wmT = Number(wm.transparency != null ? wm.transparency : 0.25);
+  const wmTList = [0, 0.15, 0.25, 0.4, 0.55, 0.7];
+  if (!wmTList.some((x) => Math.abs(x - wmT) < 0.001)) wmTList.push(wmT);
+  const wmTLabel = (x) => x === 0 ? '0% — solid' : Math.round(x * 100) + '% see-through';
+  const wmTOpts = wmTList.slice().sort((a, b) => a - b).map((x) => `<option value="${x}" ${Math.abs(x - wmT) < 0.001 ? 'selected' : ''}>${esc(wmTLabel(x))}</option>`).join('');
+  const wmControls = wmOn ? `
+    <label class="audio-tone"><span>Watermark placement</span>
+      <select id="studio-wm-pos" aria-label="Watermark placement">${[['top-right', 'Top right'], ['top-left', 'Top left'], ['bottom-right', 'Bottom right'], ['bottom-left', 'Bottom left']].map(([v, l]) => `<option value="${v}" ${wmPos === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="audio-tone"><span>Watermark size</span>
+      <select id="studio-wm-size" aria-label="Watermark size">${[['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']].map(([v, l]) => `<option value="${v}" ${wmSize === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="audio-tone"><span>Watermark transparency</span>
+      <select id="studio-wm-trans" aria-label="Watermark transparency">${wmTOpts}</select></label>` : '';
+  const pTone = pay.scriptTone || ((p.topic && p.topic.tone === 'light') ? 'light' : 'standard');
+  const toneLocked = !!pay.toneLocked || (((p.topic || {}).category || p.category) === 'mind');
+  const tonePicker = toneLocked
+    ? '<span class="chip" title="Mental health videos always use a calm, serious tone.">Tone: calm (mental health)</span>'
+    : `<label class="audio-tone" title="Used when the AI writes or rewrites the script"><span>Script tone</span>
+        <select id="script-tone" aria-label="Script tone">
+          <option value="standard" ${pTone === 'standard' ? 'selected' : ''}>Standard</option>
+          <option value="light" ${pTone === 'light' ? 'selected' : ''}>Gentle humor</option>
+        </select></label>`;
   const toneInfo = tones.find((t) => t.id === au.musicTone) || { label: au.musicTone || 'Calm', note: '' };
+  const formatBar = `<div class="audio-bar">
+    <span class="audio-tag">Format</span>
+    <label class="audio-tone"><span>Orientation</span>
+      <select id="studio-orientation" aria-label="Video orientation">${orientOpts}</select></label>
+    <span class="hint audio-hint">Pick the shape and size for this video. Vertical is for YouTube Shorts.</span>
+  </div>`;
   const audioBar = `<div class="audio-bar">
-    <span class="audio-tag">Audio</span>
+    <span class="audio-tag">Voice</span>
     <button class="btn small ${au.narration !== false ? 'ghost' : 'primary'}" data-action="toggle-narration" title="Turn the spoken voice on or off for this video">${au.narration !== false ? 'Remove narration' : 'Add narration'}</button>
+    <label class="audio-tone"><span>Voice gender</span>
+      <select id="studio-voice-gender" aria-label="Voice gender">
+        <option value="female" ${vGender === 'female' ? 'selected' : ''}>Female voice</option>
+        <option value="male" ${vGender === 'male' ? 'selected' : ''}>Male voice</option>
+      </select></label>
+    <label class="audio-tone"><span>Narration voice</span>
+      <select id="studio-voice-name" aria-label="Narration voice">${vOpts}</select></label>
+    <label class="audio-tone"><span>Presenter</span>
+      <select id="studio-presenter" aria-label="Presenter">
+        <option value="voice" ${presAu === 'voice' ? 'selected' : ''}>Voice only — scene images</option>
+        <option value="photo" ${presAu === 'photo' ? 'selected' : ''}>Me — my photo</option>
+        <option value="clip" ${presAu === 'clip' ? 'selected' : ''}>Me — my talking clip</option>
+      </select></label>
+    ${presHint ? `<span class="hint audio-hint">${esc(presHint)}</span>` : ''}
+  </div>
+  <div class="audio-bar">
+    <span class="audio-tag">Video</span>
     <button class="btn small ${au.music ? 'ghost' : 'primary'}" data-action="toggle-music" title="Turn background music on or off for this video">${au.music ? 'Remove background music' : 'Add background music'}</button>
     <label class="audio-tone"><span>Music tone</span>
       <select id="music-tone" aria-label="Background music tone">${tones.map((t) => `<option value="${esc(t.id)}" ${t.id === au.musicTone ? 'selected' : ''}>${esc(t.label)}</option>`).join('')}</select>
     </label>
+    <button class="btn small ${wmOn ? 'ghost' : 'primary'}" data-action="toggle-watermark" title="Turn the watermark on or off for this video">${wmOn ? 'Remove watermark' : 'Add watermark'}</button>
+    ${wmControls}
     <span class="hint audio-hint">${au.music ? esc(toneInfo.note || '') : 'Background music is off for this video. Pick a tone to add it.'}</span>
   </div>`;
   const head = `<div class="card ws-head">
@@ -623,10 +696,11 @@ function workspaceHtml() {
       <span class="hint mono">${esc(p.id)}</span>
     </div>
     <h2 class="ws-title">${esc((d && d.title) || p.title || (p.topic && p.topic.title) || 'Untitled')}</h2>
-    ${audioBar}
+    <div class="studio-options">${formatBar}${audioBar}</div>
     <div class="ws-actions">
       <button class="btn primary" data-action="save-script" ${(!d || !state.dirty) ? 'disabled' : ''}>Save script</button>
       <button class="btn amber" data-action="produce" ${(busy || !p.script || !d) ? 'disabled' : ''}>${esc(produceLabel)}</button>
+      ${tonePicker}
       <button class="btn ghost" data-action="regenerate" ${busy ? 'disabled' : ''} title="Ask the AI writer for a fresh draft. Falls back to the built-in template draft when AI is not available.">${p.script ? 'Regenerate with AI' : 'Write script with AI'}</button>
       ${p.status !== 'uploaded' && p.status !== 'scheduled' && p.status !== 'published' ? `<button class="btn danger small right" data-action="delete-project" ${busy ? 'disabled' : ''}>Delete</button>` : ''}
     </div>
@@ -635,7 +709,7 @@ function workspaceHtml() {
     ${p.error ? `<div class="alert error"><strong>${esc(STAGE_NAMES[p.error.stage] || p.error.stage || 'Task')} failed.</strong> ${esc(p.error.message)} <button class="btn tiny ghost" data-action="retry" data-stage="${esc(p.error.stage || '')}">Retry</button></div>` : ''}
     ${(!running && p.status === 'producing' && !freshProducing) ? `<div class="alert warn"><strong>Production was interrupted.</strong> The server may have restarted while the video was rendering. Click "${esc(produceLabel)}" to run it again.</div>` : ''}
     ${(p.scriptMeta && p.scriptMeta.warning) ? `<div class="alert warn">${esc(p.scriptMeta.warning)} You can edit this draft freely, or add an AI key in Settings and regenerate it.</div>` : ''}
-    ${out.stale ? '<div class="alert warn"><strong>The script or audio options changed after the video was made.</strong> Produce the video again before you approve it.</div>' : ''}
+    ${out.stale ? '<div class="alert warn"><strong>The script or video options changed after the video was made.</strong> Produce the video again before you approve it.</div>' : ''}
     ${(p.status === 'rejected' && p.rejectionNote) ? `<div class="alert warn"><strong>Rejected:</strong> ${esc(p.rejectionNote)}</div>` : ''}
   </div>`;
 
@@ -767,16 +841,20 @@ function workspaceHtml() {
     const imgs = out.images || [];
     const aiN = imgs.filter((im) => im.source === 'pollinations').length;
     const cardN = imgs.filter((im) => im.source === 'local-card').length;
+    const outW = Number(out.width) || 1080, outH = Number(out.height) || 1920;
+    const aspectText = outW > outH ? 'horizontal (16:9) format' : (outW === outH ? 'square (1:1) format' : 'vertical Shorts (9:16) format');
     preview = `<div class="card preview-card">
       <div class="spread"><h3 style="margin:0">Preview · version ${out.version}</h3><span class="chip ok">${(out.duration || 0).toFixed(1)} seconds</span></div>
       <div class="preview-grid">
-        <div class="phone"><video controls playsinline preload="metadata" poster="${base}thumbnail.jpg${q}" src="${base}video.mp4${q}"></video></div>
+        <div class="phone" style="aspect-ratio: ${outW} / ${outH}"><video controls playsinline preload="metadata" poster="${base}thumbnail.jpg${q}" src="${base}video.mp4${q}"></video></div>
         <div class="stack" style="gap:12px">
           <ul class="facts">
-            <li>${out.width} × ${out.height}, vertical Shorts format</li>
+            <li>${out.width} × ${out.height}, ${aspectText}</li>
             <li>${out.captionsShown || 0} timed caption cards burned into the video</li>
             <li>${aiN} AI scene image(s), ${cardN} branded card(s), 1 outro card</li>
             <li>Narration: ${out.narrationOn === false ? 'off — viewers read the captions' : 'on (' + esc(((out.audio || {}).voice) || '') + ')'}</li>
+            <li>Presenter: ${out.presenter ? esc(out.presenter) : 'off — scene images'}</li>
+            <li>Watermark: ${out.watermark && out.watermark !== 'off' ? esc(out.watermark) : 'off'}</li>
             <li>Background music: ${out.music ? esc(out.music) : 'none'}</li>
             <li>Made ${esc(fmtLocal(out.renderedAt))}</li>
           </ul>
@@ -1055,10 +1133,24 @@ function renderSettings() {
   const ch = c.channel || {}, ai = c.ai || {}, ol = ai.ollama || {}, voice = c.voice || {}, video = c.video || {}, up = c.upload || {}, models = c.models || {};
   const health = data.health || {};
   const healthRefreshed = state.ov && state.ov.health ? state.ov.health : health;
-  const voices = data.voices || [];
+  const hai = healthRefreshed.ai || health.ai || {};
+  const hyt = healthRefreshed.youtube || {};
+  const connecting = ((state.ov && state.ov.activeJobs) || []).some((j) => j.kind === 'connect');
+  const ytc = ytConnectInfo(hyt, connecting);
+  state.settingsYtSig = [hyt.connected, hyt.clientSecret, hyt.libraries, connecting, state.connectError].join('|');
   const music = data.musicFiles || [];
-  const curVoice = voice.name || '';
-  if (!voices.some((v) => v.name === curVoice) && curVoice) voices.unshift({ name: curVoice, note: 'Current voice' });
+  const pr = video.presenter || {};
+  const pfiles = data.presenterFiles || {};
+  const onDiskPhotos = pfiles.photos || [];
+  const onDiskClips = pfiles.clips || [];
+  const presPhotoOpts = onDiskPhotos.slice();
+  if (pr.photo && !presPhotoOpts.includes(pr.photo)) presPhotoOpts.push(pr.photo);
+  const presClipOpts = onDiskClips.slice();
+  if (pr.clip && !presClipOpts.includes(pr.clip)) presClipOpts.push(pr.clip);
+  const presOpt = (list, cur, onDisk, emptyText) => {
+    if (!list.length) return `<option value="">${esc(emptyText)}</option>`;
+    return list.map((f) => `<option value="${esc(f)}" ${f === cur ? 'selected' : ''}>${esc(f)}${onDisk.includes(f) ? '' : ' (not found in youtube/presenter)'}</option>`).join('');
+  };
 
   el.innerHTML = `
     <form id="settings-form" class="stack" onsubmit="return false">
@@ -1072,6 +1164,17 @@ function renderSettings() {
         </div>
 
         <div class="card stack">
+          <div class="spread"><h3 style="margin:0">YouTube connection</h3><span class="chip ${ytc.chip.cls}" id="s-yt-chip">${esc(ytc.chip.text)}</span></div>
+          <p class="hint" id="s-yt-note">${esc(ytc.note)}</p>
+          <div class="alert ok" id="s-yt-ok" ${ytc.connected ? '' : 'hidden'}>Signed in. Open Schedule to upload or schedule your approved videos.</div>
+          <div class="alert error" id="s-yt-error" ${state.connectError ? '' : 'hidden'}>${state.connectError ? '<strong>Could not connect.</strong> ' + esc(state.connectError) : ''}</div>
+          <div class="row">
+            <button class="btn ${ytc.btnCls}" id="s-yt-connect" data-action="youtube-connect" type="button" ${ytc.btnDisabled ? 'disabled' : ''}>${ytc.btn}</button>
+            <button class="btn ghost small" data-view="schedule" type="button">Open Schedule</button>
+          </div>
+        </div>
+
+        <div class="card stack">
           <h3>AI writer</h3>
           <label class="field"><span>Provider</span>
             <select id="s-ai-provider">
@@ -1080,12 +1183,12 @@ function renderSettings() {
               <option value="ollama" ${ai.provider === 'ollama' ? 'selected' : ''}>Ollama only (local, on this computer)</option>
             </select>
           </label>
-          <div class="alert ${ai.active ? 'ok' : 'warn'}">${ai.active === 'gemini' ? '<strong>Gemini is ready.</strong> A key was found. The model list is tried in order until one answers.' : ai.active === 'ollama' ? '<strong>Ollama is ready.</strong> Local model: ' + esc(ol.model || '') : '<strong>No AI service is active right now.</strong> Scripts will use the built-in template draft. ' + esc(geminiFix(health.ai || ai))}</div>
-          <label class="field"><span>Gemini API key status</span><input type="text" value="${(health.ai && health.ai.gemini && health.ai.gemini.keyPresent) ? 'Key found (' + esc((health.ai.gemini.keyFile) || '') + ')' : 'Not found — save a free key in ' + esc((health.ai && health.ai.gemini && health.ai.gemini.keyFile) || 'keys/gemini-key.txt')}" disabled></label>
+          <div class="alert ${hai.active ? 'ok' : 'warn'}" id="s-ai-alert">${hai.active === 'gemini' ? '<strong>Gemini is ready.</strong> A key was found. The model list is tried in order until one answers.' : hai.active === 'ollama' ? '<strong>Ollama is ready.</strong> Local model: ' + esc(ol.model || '') : '<strong>No AI service is active right now.</strong> Scripts will use the built-in template draft. ' + esc(geminiFix(hai))}</div>
+          <label class="field"><span>Gemini API key status</span><input type="text" value="${(hai.gemini && hai.gemini.keyPresent) ? 'Key found (' + esc((hai.gemini.keyFile) || '') + ')' : 'Not found — save a free key in ' + esc((hai.gemini && hai.gemini.keyFile) || 'keys/gemini-key.txt')}" disabled></label>
           <p class="hint">The key is read from <span class="mono">keys/gemini-key.txt</span> or the <span class="mono">GEMINI_API_KEY</span> environment variable. It never appears on this page and is never committed.</p>
           <div class="form-grid">
             <label class="field"><span>Ollama URL</span><input type="text" id="s-ol-url" value="${esc(ol.url || 'http://127.0.0.1:11434')}"></label>
-            <label class="field"><span>Ollama model <em>— ${(health.ai && health.ai.ollama && health.ai.ollama.ok) ? 'Ollama is running' : 'Ollama is not answering'}</em></span><input type="text" id="s-ol-model" value="${esc(ol.model || 'qwen2.5:7b')}"></label>
+            <label class="field"><span>Ollama model <em>— ${(hai.ollama && hai.ollama.ok) ? 'Ollama is running' : 'Ollama is not answering'}</em></span><input type="text" id="s-ol-model" value="${esc(ol.model || 'qwen2.5:7b')}"></label>
           </div>
           <div class="form-grid">
             <label class="field"><span>Gemini models for scripts <em>— in order tried</em></span><input type="text" id="s-models-script" value="${esc((models.script || []).join(', '))}"></label>
@@ -1095,14 +1198,23 @@ function renderSettings() {
 
         <div class="card stack">
           <h3>Voice</h3>
-          <label class="field"><span>Narration voice <em>— free Microsoft Edge voice</em></span>
-            <select id="s-voice-name">${voices.map((v) => `<option value="${esc(v.name)}" ${v.name === curVoice ? 'selected' : ''}>${esc(v.name)}${v.note ? ' — ' + esc(v.note) : ''}</option>`).join('')}</select>
-          </label>
           <div class="form-grid">
             <label class="field"><span>Speed <em>— e.g. -4%</em></span><input type="text" id="s-voice-rate" value="${esc(voice.rate || '-4%')}"></label>
             <label class="field"><span>Pitch <em>— e.g. -2Hz</em></span><input type="text" id="s-voice-pitch" value="${esc(voice.pitch || '-2Hz')}"></label>
           </div>
+          <p class="hint">Pick the voice for each video at the top of Studio: choose <strong>Female voice</strong> or <strong>Male voice</strong>, then the narration voice. Speed and pitch apply to every video.</p>
           <p class="hint">edge-tts needs internet access. It has no API key and no cost, but it is a Microsoft online service, not an offline model.</p>
+        </div>
+
+        <div class="card stack">
+          <h3 style="margin-bottom:0">Presenter files <span class="hint">— you in the video, optional</span></h3>
+          <div class="form-grid">
+            <label class="field"><span>Presenter photo <em>— used with "Me — my photo"</em></span>
+              <select id="s-pres-photo">${presOpt(presPhotoOpts, pr.photo || '', onDiskPhotos, 'No photo in youtube/presenter yet')}</select></label>
+            <label class="field"><span>Talking clip <em>— used with "Me — my talking clip"</em></span>
+              <select id="s-pres-clip">${presOpt(presClipOpts, pr.clip || '', onDiskClips, 'No clip in youtube/presenter yet')}</select></label>
+          </div>
+          <p class="hint">Put a clear, front-facing photo (JPG, PNG, or WebP) and/or a talking clip (MP4, MOV, M4V, or WebM) in <span class="mono">youtube/presenter/</span>, then pick them here. Choose who is on screen for each video at the top of Studio (<strong>Presenter</strong>): <strong>Voice only</strong> uses scene images plus voice, no person on screen. <strong>Me — my photo</strong> puts your photo on a branded card with the same voice and captions. <strong>Me — my talking clip</strong> uses a lip-synced video of you (the outro card stays). Make the clip outside the studio from the project's <span class="mono">narration.mp3</span> and your photo, for example with SadTalker on Google Colab or a web talking-photo tool. This laptop cannot make a talking clip by itself.</p>
         </div>
 
         <div class="card stack">
@@ -1116,7 +1228,8 @@ function renderSettings() {
             <label class="field"><span>Outro length <em>— seconds</em></span><input type="number" id="s-v-outro-sec" step="0.5" min="1" max="8" value="${esc(video.outroSeconds != null ? video.outroSeconds : 3)}"></label>
           </div>
           <label class="check"><input type="checkbox" id="s-v-outro" ${video.outro !== false ? 'checked' : ''}><span>Add the Illinois Help Network outro card at the end</span></label>
-          <p class="hint">Put music you have the legal right to use in <span class="mono">youtube/music/</span> (for example tracks from the YouTube Audio Library or a Creative Commons source with attribution). No music is bundled. The free image service returns about 720×1280 images that are upscaled to ${esc(String(video.width || 1080))}×${esc(String(video.height || 1920))}, and its small corner mark is cropped off.</p>
+          <p class="hint">Turn the watermark on or off for each video at the top of Studio (Video): pick its placement, size, and transparency there. The watermark is a pill with your channel name, drawn into the video, so it also shows in the preview and on YouTube.</p>
+          <p class="hint">Pick the orientation and size for each video at the top of Studio (Format): Vertical 1080×1920 (9:16, Shorts), Horizontal 1920×1080 (16:9), or Square 1080×1080 (1:1). Put music you have the legal right to use in <span class="mono">youtube/music/</span> (for example tracks from the YouTube Audio Library or a Creative Commons source with attribution). No music is bundled. The free image service returns about 720×1280 images (or the matching shape for the video) that are upscaled to the chosen size, and its small corner mark is cropped off.</p>
         </div>
 
         <div class="card stack">
@@ -1254,23 +1367,32 @@ async function copyPost(platformId) {
   toast('Could not copy automatically. Select the text and copy it by hand.', true);
 }
 
-async function saveAudio(patch) {
-  const p = state.project; if (!p) return;
-  try {
-    const pay = await api('/api/projects/' + encodeURIComponent(p.id) + '/audio', { method: 'POST', body: patch });
-    state.projectPayload = pay; state.project = pay.project;
-    state.studioSig = sigOf(pay.project);
-    if (!state.dirty) {
-      const s = pay.project.script;
-      state.baseDraft = s ? cleanDraft(draftFromScript(s)) : null;
-      state.draft = s ? cleanDraft(draftFromScript(s)) : null;
-    }
-    renderStudio();
-    const a = pay.audio || {};
-    const tone = (pay.musicTones || []).find((t) => t.id === a.musicTone);
-    toast('Audio saved: narration ' + (a.narration === false ? 'off' : 'on') + ', background music ' + (a.music ? 'on (' + (tone ? tone.label : a.musicTone) + ')' : 'off') + '.');
-    refreshOverview();
-  } catch (e) { toast(e.message, true); }
+let audioSaveQueue = Promise.resolve();
+function saveAudio(patch) {
+  const p = state.project; if (!p) return Promise.resolve();
+  const pid = p.id;
+  audioSaveQueue = audioSaveQueue.catch(() => {}).then(async () => {
+    if (state.projectId !== pid) return;
+    try {
+      const pay = await api('/api/projects/' + encodeURIComponent(pid) + '/audio', { method: 'POST', body: patch });
+      if (state.projectId !== pid) return;
+      state.projectPayload = pay; state.project = pay.project;
+      state.studioSig = sigOf(pay.project);
+      if (!state.dirty) {
+        const s = pay.project.script;
+        state.baseDraft = s ? cleanDraft(draftFromScript(s)) : null;
+        state.draft = s ? cleanDraft(draftFromScript(s)) : null;
+      }
+      renderStudio();
+      const a = pay.audio || {};
+      const tone = (pay.musicTones || []).find((t) => t.id === a.musicTone);
+      const w = a.watermark || {};
+      const orient = (pay.orientations || []).find((o) => o.id === a.orientation);
+      toast('Video options saved: ' + (orient ? orient.label + ' ' + orient.width + '×' + orient.height + ', ' : '') + 'narration ' + (a.narration === false ? 'off' : 'on') + ', background music ' + (a.music ? 'on (' + (tone ? tone.label : a.musicTone) + ')' : 'off') + ', watermark ' + (w.enabled ? 'on' : 'off') + '.');
+      refreshOverview();
+    } catch (e) { if (state.projectId === pid) toast(e.message, true); }
+  });
+  return audioSaveQueue;
 }
 
 async function saveScript() {
@@ -1469,7 +1591,48 @@ async function connectYoutube() {
     state.connectJobId = res.job && res.job.id;
     toast('A browser window will open for Google sign-in. Finish there, then come back.');
     refreshOverview();
-  } catch (e) { state.connectError = e.message; renderSchedule(); }
+  } catch (e) { state.connectError = e.message; renderSchedule(); if (state.view === 'settings') settingsYtTick(state.ov); }
+}
+
+function ytConnectInfo(yt, connecting) {
+  const connected = !!yt.connected;
+  const chip = connected ? { text: 'Connected', cls: 'ok' }
+    : yt.clientSecret ? { text: 'Client file found, needs sign-in', cls: 'warn' }
+      : { text: 'Not set up', cls: 'warn' };
+  let note;
+  if (connected) note = 'YouTube is connected. Open Schedule to upload or schedule your approved videos.';
+  else if (!yt.libraries) note = 'The Google API libraries are missing from youtube/.venv.';
+  else if (!yt.clientSecret) note = 'Save your Desktop app OAuth client as keys/youtube-client.json, then click Connect YouTube.';
+  else note = 'Click Connect YouTube and sign in with the Google account that owns your channel. A browser window opens for the sign-in.';
+  return { connected, chip, note, btn: connected ? 'Reconnect YouTube' : 'Connect YouTube', btnCls: connected ? 'ghost' : 'primary', btnDisabled: !!connecting };
+}
+
+function settingsYtTick(ov) {
+  const yt = (ov && ov.health && ov.health.youtube) || {};
+  const connecting = ((ov && ov.activeJobs) || []).some((j) => j.kind === 'connect');
+  const sig = [yt.connected, yt.clientSecret, yt.libraries, connecting, state.connectError].join('|');
+  if (state.settingsYtSig === sig) return;
+  const chip = document.getElementById('s-yt-chip');
+  if (!chip) return;
+  state.settingsYtSig = sig;
+  const c = ytConnectInfo(yt, connecting);
+  chip.textContent = c.chip.text;
+  chip.className = 'chip ' + c.chip.cls;
+  const note = document.getElementById('s-yt-note');
+  if (note) note.textContent = c.note;
+  const ok = document.getElementById('s-yt-ok');
+  if (ok) ok.hidden = !c.connected;
+  const err = document.getElementById('s-yt-error');
+  if (err) { err.hidden = !state.connectError; err.innerHTML = state.connectError ? '<strong>Could not connect.</strong> ' + esc(state.connectError) : ''; }
+  const btn = document.getElementById('s-yt-connect');
+  if (btn) { btn.textContent = c.btn; btn.className = 'btn ' + c.btnCls; btn.disabled = c.btnDisabled; }
+  const aiAlert = document.getElementById('s-ai-alert');
+  const ai = (ov && ov.health && ov.health.ai) || {};
+  if (aiAlert) {
+    aiAlert.className = 'alert ' + (ai.active ? 'ok' : 'warn');
+    aiAlert.innerHTML = ai.active === 'gemini' ? '<strong>Gemini is ready.</strong> A key was found. The model list is tried in order until one answers.'
+      : ai.active === 'ollama' ? '<strong>Ollama is ready.</strong> Local model: ' + esc((ai.ollama && ai.ollama.model) || '') : aiAlert.innerHTML;
+  }
 }
 
 async function uploadProject(pid) {
@@ -1505,8 +1668,8 @@ async function saveSettings() {
     channel: { name: v('s-ch-name'), tagline: v('s-ch-tagline'), siteUrl: v('s-ch-site'), handle: v('s-ch-handle') },
     ai: { provider: v('s-ai-provider'), ollama: { url: v('s-ol-url'), model: v('s-ol-model') } },
     models: { script: v('s-models-script'), research: v('s-models-research') },
-    voice: { name: v('s-voice-name'), rate: v('s-voice-rate'), pitch: v('s-voice-pitch') },
-    video: { imageStyle: v('s-v-style'), musicFile: v('s-v-music'), musicVolume: Number(v('s-v-vol')), scenePause: Number(v('s-v-pause')), outro: !!(outroEl && outroEl.checked), outroSeconds: Number(v('s-v-outro-sec')) },
+    voice: { rate: v('s-voice-rate'), pitch: v('s-voice-pitch') },
+    video: { imageStyle: v('s-v-style'), musicFile: v('s-v-music'), musicVolume: Number(v('s-v-vol')), scenePause: Number(v('s-v-pause')), outro: !!(outroEl && outroEl.checked), outroSeconds: Number(v('s-v-outro-sec')), presenter: { photo: v('s-pres-photo'), clip: v('s-pres-clip') } },
     upload: { privacy: v('s-up-privacy'), categoryId: v('s-up-cat'), defaultTags: v('s-up-tags') },
   };
   try {
@@ -1537,6 +1700,7 @@ const ACTIONS = {
   'save-script': () => saveScript(),
   'toggle-narration': () => { const a = (state.projectPayload && state.projectPayload.audio) || {}; return saveAudio({ narration: a.narration === false }); },
   'toggle-music': () => { const a = (state.projectPayload && state.projectPayload.audio) || {}; return saveAudio({ music: !a.music }); },
+  'toggle-watermark': () => { const a = (state.projectPayload && state.projectPayload.audio) || {}; const w = a.watermark || {}; return saveAudio({ watermark: { enabled: !w.enabled } }); },
   'draft-posts': () => generatePosts(),
   'save-posts': () => savePosts(),
   'draft-description': () => draftDescription(),
@@ -1633,6 +1797,35 @@ function bindEvents() {
       if (el.value === state.projectId) return;
       if ((state.dirty || state.postsDirty) && !confirm('Discard unsaved changes to the current script or posts?')) { el.value = state.projectId; return; }
       try { await loadProject(el.value); } catch (err) { toast(err.message, true); }
+      return;
+    }
+    if (el.id === 'studio-voice-gender') {
+      const pay = state.projectPayload || {};
+      const voices = pay.voices || [];
+      const sel = document.getElementById('studio-voice-name');
+      if (!sel) return;
+      const pick = voices.filter((v) => !v.gender || v.gender === el.value);
+      const short = (n) => String(n || '').replace(/^en-US-/, '').replace(/MultilingualNeural$/, '').replace(/Neural$/, '');
+      sel.innerHTML = pick.map((v) => `<option value="${esc(v.name)}">${esc(short(v.name))}${v.note ? ' — ' + esc(v.note) : ''}</option>`).join('');
+      const first = pick.find((v) => v.gender === el.value) || pick[0];
+      if (first) saveAudio({ voice: first.name });
+      return;
+    }
+    if (el.id === 'studio-orientation') { saveAudio({ orientation: el.value }); return; }
+    if (el.id === 'studio-voice-name') { saveAudio({ voice: el.value }); return; }
+    if (el.id === 'studio-presenter') { saveAudio({ presenter: el.value }); return; }
+    if (el.id === 'studio-wm-pos') { saveAudio({ watermark: { position: el.value } }); return; }
+    if (el.id === 'studio-wm-size') { saveAudio({ watermark: { size: el.value } }); return; }
+    if (el.id === 'studio-wm-trans') { saveAudio({ watermark: { transparency: Number(el.value) } }); return; }
+    if (el.id === 'script-tone') {
+      const p = state.project; if (!p) return;
+      try {
+        const pay = await api('/api/projects/' + encodeURIComponent(p.id) + '/tone', { method: 'POST', body: { tone: el.value } });
+        state.projectPayload = pay; state.project = pay.project;
+        state.studioSig = sigOf(pay.project);
+        toast(el.value === 'light' ? 'Script tone saved: gentle humor. Click Regenerate with AI to rewrite the script in this tone.' : 'Script tone saved: standard. Click Regenerate with AI to rewrite the script.');
+        refreshOverview();
+      } catch (err) { toast(err.message, true); renderStudio(); }
       return;
     }
     if (el.id === 'idea-cat') { state.ideasCategory = el.value; return; }

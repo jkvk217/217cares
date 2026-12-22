@@ -433,14 +433,16 @@
     "housing",
     "mind",
     "rebuild",
-    "community"
+    "community",
+    "humor"
   ],
   "categoryLabels": {
     "money": "Money and daily survival",
     "housing": "Housing, rent and utilities",
     "mind": "Mental health and hard days",
     "rebuild": "Rebuilding after a setback",
-    "community": "Community, kindness and giving"
+    "community": "Community, kindness and giving",
+    "humor": "Inspirational humor"
   },
   "voice": {
     "name": "en-US-AvaMultilingualNeural",
@@ -448,13 +450,25 @@
     "pitch": "-2Hz"
   },
   "video": {
+    "orientation": "vertical",
     "width": 1080,
     "height": 1920,
     "fps": 30,
     "minScenes": 5,
     "maxScenes": 8,
+    "presenter": {
+      "mode": "off",
+      "photo": "",
+      "clip": ""
+    },
+    "watermark": {
+      "enabled": false,
+      "position": "top-right",
+      "size": "medium",
+      "transparency": 0.25
+    },
     "outro": true,
-    "outroSeconds": 3,
+    "outroSeconds": 3.0,
     "scenePause": 0.35,
     "imageProvider": "pollinations",
     "imageSourceWidth": 720,

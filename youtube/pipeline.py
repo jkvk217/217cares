@@ -69,10 +69,13 @@ def load_config():
     cfg = storage.load_json(CONFIG_PATH, {}) or {}
     cfg.setdefault("channel", {"name": "Illinois Help Network", "siteUrl": "", "tagline": "", "referenceChannels": []})
     cfg["channel"].setdefault("referenceChannels", [])
-    cfg.setdefault("categories", ["money", "housing", "mind", "rebuild", "community"])
+    cfg.setdefault("categories", ["money", "housing", "mind", "rebuild", "community", "humor"])
     cfg.setdefault("categoryLabels", {})
     cfg.setdefault("voice", {"name": "en-US-AvaMultilingualNeural", "rate": "-4%", "pitch": "-2Hz"})
     cfg.setdefault("video", {})
+    cfg["video"].setdefault("orientation", "vertical")
+    cfg["video"].setdefault("presenter", {"mode": "off", "photo": "", "clip": ""})
+    cfg["video"].setdefault("watermark", {"enabled": False, "position": "top-right", "size": "medium", "transparency": 0.25})
     cfg.setdefault("ai", {"provider": "auto", "ollama": {"url": "http://127.0.0.1:11434", "model": "qwen2.5:7b"}})
     cfg["ai"].setdefault("ollama", {"url": "http://127.0.0.1:11434", "model": "qwen2.5:7b"})
     cfg.setdefault("upload", {"privacy": "private", "categoryId": "22", "defaultTags": []})
@@ -328,11 +331,25 @@ def project_validation(p, cfg=None):
     return validate.validate_script(p["script"], p.get("topic") or {}, ideas_mod.resources_for(p.get("topic") or {}), cfg)
 
 
-AUDIO_DEFAULTS = {"narration": True, "music": False, "musicTone": musicgen.DEFAULT_TONE}
+AUDIO_DEFAULTS = {"narration": True, "music": False, "musicTone": musicgen.DEFAULT_TONE,
+                  "orientation": "vertical"}
+ORIENTATIONS = {
+    "vertical": {"label": "Vertical", "note": "1080 × 1920 (9:16, Shorts)",
+                 "width": 1080, "height": 1920, "srcWidth": 720, "srcHeight": 1280},
+    "horizontal": {"label": "Horizontal", "note": "1920 × 1080 (16:9)",
+                   "width": 1920, "height": 1080, "srcWidth": 1280, "srcHeight": 720},
+    "square": {"label": "Square", "note": "1080 × 1080 (1:1)",
+               "width": 1080, "height": 1080, "srcWidth": 1024, "srcHeight": 1024},
+}
+PRESENTER_MODES = ("voice", "photo", "clip")
+WATERMARK_POSITIONS = ("top-left", "top-right", "bottom-left", "bottom-right")
+WATERMARK_SIZES = ("small", "medium", "large")
+VOICE_RE = r"^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9]+Neural$"
 
 
 def project_audio(p, cfg=None):
-    """Audio choices for one video: narration on/off, background music on/off, music tone."""
+    """Per-video options: narration, music, voice, presenter style and watermark."""
+    cfg = cfg or load_config()
     a = p.get("audio") if isinstance(p.get("audio"), dict) else {}
     out = dict(AUDIO_DEFAULTS)
     if "narration" in a:
@@ -341,12 +358,89 @@ def project_audio(p, cfg=None):
         out["music"] = bool(a["music"])
     else:
         # A project that never saved audio choices keeps the old default: use a music file if one exists.
-        cfg = cfg or load_config()
         out["music"] = bool(render_mod.find_music(cfg))
     tone = str(a.get("musicTone") or "").strip().lower()
     if tone in musicgen.TONE_IDS:
         out["musicTone"] = tone
+
+    vcfg = cfg.get("video") or {}
+    g_or = str(vcfg.get("orientation") or "vertical").strip().lower()
+    if g_or not in ORIENTATIONS:
+        g_or = "vertical"
+    or_in = str(a.get("orientation") or "").strip().lower()
+    out["orientation"] = or_in if or_in in ORIENTATIONS else g_or
+    gvoice = (cfg.get("voice") or {}).get("name") or "en-US-AvaMultilingualNeural"
+    voice = str(a.get("voice") or "").strip()
+    out["voice"] = voice if re.match(VOICE_RE, voice) else gvoice
+
+    gmode = str((vcfg.get("presenter") or {}).get("mode") or "off").strip().lower()
+    pmode = str(a.get("presenter") or "").strip().lower()
+    if pmode in PRESENTER_MODES:
+        out["presenter"] = pmode
+    else:
+        out["presenter"] = gmode if gmode in ("photo", "clip") else "voice"
+
+    gwm = vcfg.get("watermark") if isinstance(vcfg.get("watermark"), dict) else {}
+    wm_in = a.get("watermark") if isinstance(a.get("watermark"), dict) else {}
+    pos = str(wm_in.get("position", gwm.get("position")) or "top-right").strip().lower()
+    size = str(wm_in.get("size", gwm.get("size")) or "medium").strip().lower()
+    try:
+        transparency = float(wm_in.get("transparency", gwm.get("transparency", 0.25)))
+    except (TypeError, ValueError):
+        transparency = 0.25
+    out["watermark"] = {
+        "enabled": bool(wm_in.get("enabled", gwm.get("enabled", False))),
+        "position": pos if pos in WATERMARK_POSITIONS else "top-right",
+        "size": size if size in WATERMARK_SIZES else "medium",
+        "transparency": round(max(0.0, min(0.8, transparency)), 2),
+    }
     return out
+
+
+TONE_IDS = ("standard", "light")
+
+
+def project_tone(p):
+    """Tone for the script writer: 'light' for gentle humor, else 'standard'."""
+    t = str(p.get("tone") or "").strip().lower()
+    if t in TONE_IDS:
+        return t
+    topic = p.get("topic") or {}
+    if str(topic.get("category") or "") == "mind":
+        return "standard"
+    if str(topic.get("tone") or "").strip().lower() == "light" or str(topic.get("category") or "") == "humor":
+        return "light"
+    return "standard"
+
+
+def tone_topic(p):
+    """A copy of the project topic with the chosen tone applied for the script writer."""
+    topic = dict(p.get("topic") or {})
+    if str(topic.get("category") or "") == "mind":
+        topic.pop("tone", None)
+    elif project_tone(p) == "light":
+        topic["tone"] = "light"
+    else:
+        topic.pop("tone", None)
+    return topic
+
+
+def set_project_tone(pid, tone):
+    """Save the script tone for one video: standard, or light (gentle humor)."""
+    p = load_project(pid)
+    if _active_for(pid):
+        raise PipelineError("A task is running for this project. Wait for it to finish.")
+    tone = str(tone or "").strip().lower()
+    if tone not in TONE_IDS:
+        raise PipelineError("Choose the script tone: standard or light (gentle humor).")
+    if tone == "light" and str((p.get("topic") or {}).get("category") or "") == "mind":
+        raise PipelineError("Gentle humor is not used for mental health ideas.")
+    old = project_tone(p)
+    p["tone"] = tone
+    if tone != old:
+        _proj_log(p, "Script tone set to %s." % ("gentle humor (light)" if tone == "light" else "standard"))
+    save_project(p)
+    return p
 
 
 def _refresh_output_state(p, cfg=None, reason=""):
@@ -361,7 +455,11 @@ def _refresh_output_state(p, cfg=None, reason=""):
         # Videos made before audio options existed: narration on, music only if a music file was used.
         past = {"narration": True, "music": bool(str(out.get("music") or "").strip()),
                 "musicTone": out.get("musicTone") or musicgen.DEFAULT_TONE}
-    if past != project_audio(p, cfg):
+    cur = project_audio(p, cfg)
+    # Older renders stored only narration, music, and musicTone. Fill the newer keys
+    # from the config defaults so they stay valid until an option really changes.
+    past_norm = project_audio({"audio": past}, cfg)
+    if past_norm != cur:
         stale = True
     was = bool(out.get("stale"))
     out["stale"] = stale
@@ -387,15 +485,16 @@ def update_script(pid, script):
 
 
 def set_project_audio(pid, patch):
-    """Save the audio choices for one video: narration on/off, music on/off, music tone."""
+    """Save the per-video options: narration, music, voice, presenter style, watermark."""
     cfg = load_config()
     p = load_project(pid)
     if _active_for(pid):
         raise PipelineError("A task is running for this project. Wait for it to finish first.")
     if not isinstance(patch, dict):
-        raise PipelineError("Send the audio options as a JSON object.")
+        raise PipelineError("Send the video options as a JSON object.")
     old = project_audio(p, cfg)
     cur = dict(old)
+    cur["watermark"] = dict(old["watermark"])
     if "narration" in patch:
         cur["narration"] = bool(patch["narration"])
     if "music" in patch:
@@ -405,13 +504,65 @@ def set_project_audio(pid, patch):
         if tone not in musicgen.TONE_IDS:
             raise PipelineError("Choose a music tone: " + ", ".join(musicgen.TONE_IDS) + ".")
         cur["musicTone"] = tone
+    if "orientation" in patch:
+        orient = str(patch["orientation"] or "").strip().lower()
+        if orient not in ORIENTATIONS:
+            raise PipelineError("Orientation must be vertical (1080 × 1920), horizontal (1920 × 1080), or square (1080 × 1080).")
+        cur["orientation"] = orient
+    if "voice" in patch:
+        name = str(patch["voice"] or "").strip()
+        if not re.match(VOICE_RE, name):
+            raise PipelineError("Choose a valid narration voice.")
+        cur["voice"] = name
+    if "presenter" in patch:
+        pm = str(patch["presenter"] or "").strip().lower()
+        if pm not in PRESENTER_MODES:
+            raise PipelineError("Presenter style must be voice (voice only), photo, or clip.")
+        cur["presenter"] = pm
+    if "watermark" in patch and isinstance(patch["watermark"], dict):
+        wsrc = patch["watermark"]
+        wm = cur["watermark"]
+        if "enabled" in wsrc:
+            wm["enabled"] = bool(wsrc["enabled"])
+        if "position" in wsrc:
+            pos = str(wsrc["position"] or "").strip().lower()
+            if pos not in WATERMARK_POSITIONS:
+                raise PipelineError("Watermark placement must be top-left, top-right, bottom-left, or bottom-right.")
+            wm["position"] = pos
+        if "size" in wsrc:
+            size = str(wsrc["size"] or "").strip().lower()
+            if size not in WATERMARK_SIZES:
+                raise PipelineError("Watermark size must be small, medium, or large.")
+            wm["size"] = size
+        if "transparency" in wsrc:
+            try:
+                tr = float(wsrc["transparency"])
+            except (TypeError, ValueError):
+                raise PipelineError("Watermark transparency must be a number from 0 to 0.8.") from None
+            if not (0.0 <= tr <= 0.8):
+                raise PipelineError("Watermark transparency must be between 0 and 0.8 (0 is solid).")
+            wm["transparency"] = round(tr, 2)
     p["audio"] = cur
-    _refresh_output_state(p, cfg, "Audio options changed after the video was made. Produce the video again before approval.")
+    _refresh_output_state(p, cfg, "Video options changed after the video was made. Produce the video again before approval.")
     if cur != old:
-        _proj_log(p, "Audio options: narration %s, background music %s%s." % (
-            "on" if cur["narration"] else "off",
-            "on" if cur["music"] else "off",
-            (" (tone: " + musicgen.tone_label(cur["musicTone"]).lower() + ")") if cur["music"] else ""))
+        parts = []
+        if cur["narration"] != old["narration"]:
+            parts.append("narration " + ("on" if cur["narration"] else "off"))
+        if cur["music"] != old["music"] or cur["musicTone"] != old["musicTone"]:
+            parts.append("background music " + (("on (tone: " + musicgen.tone_label(cur["musicTone"]).lower() + ")") if cur["music"] else "off"))
+        if cur["orientation"] != old["orientation"]:
+            ofmt = ORIENTATIONS[cur["orientation"]]
+            parts.append("format %s (%d × %d)" % (ofmt["label"].lower(), ofmt["width"], ofmt["height"]))
+        if cur["voice"] != old["voice"]:
+            parts.append("voice " + cur["voice"])
+        if cur["presenter"] != old["presenter"]:
+            parts.append("presenter " + ("voice only" if cur["presenter"] == "voice" else cur["presenter"]))
+        if cur["watermark"] != old["watermark"]:
+            w = cur["watermark"]
+            parts.append("watermark " + (("on (%s, %s, %d%% see-through)" % (
+                w["position"], w["size"], int(round(w["transparency"] * 100)))) if w["enabled"] else "off"))
+        if parts:
+            _proj_log(p, "Video options: " + "; ".join(parts) + ".")
     save_project(p)
     return p
 
@@ -682,7 +833,9 @@ def job_script(job, project_id):
     p["error"] = None
     save_project(p)
     _job_set(job, stage="script", percent=20, message="Asking the AI writer for a draft")
-    script, meta = script_writer.write_script(cfg, p["topic"], ideas_mod.resources_for(p["topic"]), log=log)
+    if project_tone(p) == "light":
+        _proj_log(p, "Script tone: gentle humor (light).")
+    script, meta = script_writer.write_script(cfg, tone_topic(p), ideas_mod.resources_for(p["topic"]), log=log)
     p = load_project(project_id)
     out = p.get("output")
     if out and p.get("scriptAtRender") != script:
@@ -721,10 +874,32 @@ def job_produce(job, project_id):
     pdir = project_dir(project_id)
     log = lambda m: _job_log(job, m)
     version = int((p.get("output") or {}).get("version") or 0) + 1
+    aopts = project_audio(p, cfg)
+    run_cfg = json.loads(json.dumps(cfg))
+    run_cfg.setdefault("voice", {})["name"] = aopts["voice"]
+    vrun = run_cfg.setdefault("video", {})
+    ofmt = ORIENTATIONS[aopts["orientation"]]
+    vrun["orientation"] = aopts["orientation"]
+    vrun["width"] = ofmt["width"]
+    vrun["height"] = ofmt["height"]
+    vrun["imageSourceWidth"] = ofmt["srcWidth"]
+    vrun["imageSourceHeight"] = ofmt["srcHeight"]
+    vrun.setdefault("presenter", {})["mode"] = "off" if aopts["presenter"] == "voice" else aopts["presenter"]
+    vrun["watermark"] = dict(aopts["watermark"])
+    try:
+        pres = render_mod.presenter_choice(run_cfg)
+    except render_mod.RenderError as e:
+        raise PipelineError(str(e)) from None
     p["status"] = "producing"
     p["error"] = None
     p["validationErrors"] = []
     _proj_log(p, "Production started (version %d)." % version)
+    _proj_log(p, "Video options: %s (%d × %d), voice %s, presenter %s, watermark %s." % (
+        ofmt["label"].lower(), ofmt["width"], ofmt["height"],
+        aopts["voice"],
+        "voice only" if aopts["presenter"] == "voice" else ("me (%s: %s)" % (pres["mode"], pres["name"])),
+        ("on (%s, %s, %d%% see-through)" % (aopts["watermark"]["position"], aopts["watermark"]["size"],
+                                            int(round(aopts["watermark"]["transparency"] * 100)))) if aopts["watermark"]["enabled"] else "off"))
     save_project(p)
 
     def prog(lo, hi):
@@ -733,39 +908,38 @@ def job_produce(job, project_id):
                      message=detail)
         return cb
 
-    aopts = project_audio(p, cfg)
     if aopts["narration"]:
         _job_set(job, stage="voice", percent=3, message="Narrating scenes")
-        audio = voice_mod.narrate(cfg, p["script"], pdir, log=log, progress=prog(3, 25))
+        audio = voice_mod.narrate(run_cfg, p["script"], pdir, log=log, progress=prog(3, 25))
         p = load_project(project_id)
         _proj_log(p, "Narration ready: %d scenes, %.1f seconds." % (len(audio.get("scenes") or []), audio.get("duration", 0)))
     else:
         _job_set(job, stage="voice", percent=20, message="Narration is off: timing the captions")
-        audio = voice_mod.fixed_timing(cfg, p["script"])
+        audio = voice_mod.fixed_timing(run_cfg, p["script"])
         p = load_project(project_id)
         _proj_log(p, "Narration is off for this video. Captions are timed for reading (%.1f seconds)." % audio["duration"])
     save_project(p)
 
     _job_set(job, stage="visuals", percent=26, message="Creating scene visuals")
-    images, _outro = visuals_mod.generate_images(cfg, p["script"], p["topic"], project_id, pdir, log=log, progress=prog(26, 60))
+    images, _outro = visuals_mod.generate_images(run_cfg, p["script"], p["topic"], project_id, pdir, log=log, progress=prog(26, 60))
 
     _job_set(job, stage="captions", percent=62, message="Timing the captions")
     chunks = captions_mod.build_chunks(audio)
     cap_dir = os.path.join(pdir, "captions")
-    vcfg = cfg.get("video") or {}
-    cap_pngs = captions_mod.render_caption_pngs(chunks, cap_dir, cfg, int(vcfg.get("width", 1080)), int(vcfg.get("height", 1920)))
+    vcfg = run_cfg.get("video") or {}
+    cap_pngs = captions_mod.render_caption_pngs(chunks, cap_dir, run_cfg, int(vcfg.get("width", 1080)), int(vcfg.get("height", 1920)))
     captions_mod.write_srt(chunks, os.path.join(pdir, "captions.srt"))
     log("    %d caption cards timed." % len(cap_pngs))
 
     _job_set(job, stage="render", percent=65, message="Rendering the video")
-    rinfo = render_mod.render_video(cfg, pdir, p["script"], images, audio, cap_pngs, cap_dir, log=log,
+    rinfo = render_mod.render_video(run_cfg, pdir, p["script"], images, audio, cap_pngs, cap_dir, log=log,
                                     progress=prog(65, 95), audio_opts=aopts)
 
     _job_set(job, stage="thumbnail", percent=96, message="Making the thumbnail")
     thumb = os.path.join(pdir, "thumbnail.jpg")
-    label = (cfg.get("categoryLabels") or {}).get(p["topic"].get("category"), "")
+    label = (run_cfg.get("categoryLabels") or {}).get(p["topic"].get("category"), "")
     first_img = os.path.join(pdir, images[0]["file"].replace("/", os.sep))
-    visuals_mod.make_thumbnail(first_img, p["script"]["title"], label, thumb, cfg)
+    visuals_mod.make_thumbnail(first_img, p["script"]["title"], label, thumb, run_cfg)
 
     p = load_project(project_id)
     p["output"] = {
@@ -775,6 +949,7 @@ def job_produce(job, project_id):
         "captions": "captions.srt",
         "narration": "narration.mp3" if aopts["narration"] else "",
         "audioOptions": dict(aopts),
+        "orientation": aopts["orientation"],
         "narrationOn": bool(rinfo.get("narrationOn", aopts["narration"])),
         "duration": rinfo["duration"],
         "width": rinfo["width"],
@@ -782,6 +957,8 @@ def job_produce(job, project_id):
         "music": rinfo["music"],
         "musicTone": rinfo.get("musicTone", ""),
         "captionsShown": rinfo["captionsShown"],
+        "presenter": rinfo.get("presenter", ""),
+        "watermark": rinfo.get("watermark", "off"),
         "images": [{"file": im["file"], "source": im["source"]} for im in images],
         "audio": audio,
         "renderedAt": now_iso(),

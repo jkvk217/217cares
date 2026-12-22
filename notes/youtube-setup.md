@@ -24,8 +24,8 @@ youtube\.venv\Scripts\python.exe youtube\server.py
 ```
 
 Open http://127.0.0.1:8765 in a browser. The dashboard has: Overview, Ideas, Studio
-(watch the preview, edit the script, approve or reject), Schedule (upload now or set a
-publish time), and Settings (voice, AI, music, YouTube connection).
+(watch the preview, edit the script, approve or reject), Schedule (YouTube connection,
+upload now or set a publish time), and Settings (channel, YouTube connection, voice, AI, music).
 
 The same steps work from the command line (useful for tests and automation):
 

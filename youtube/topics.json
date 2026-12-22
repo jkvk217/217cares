@@ -464,6 +464,241 @@
       ],
       "createdBy": "template",
       "createdAt": "2026-12-21T23:43:03Z"
+    },
+    {
+      "id": "money-how-to-read-your-pay-stub",
+      "category": "money",
+      "title": "How to read your pay stub",
+      "points": [
+        "Look at the top for your pay period, hours, and hourly rate.",
+        "Check the taxes and deductions taken out. Ask payroll if a number looks wrong.",
+        "Keep each pay stub where you can find it for taxes and benefit forms.",
+        "If you think you were paid too little, ask your employer in writing and keep a copy."
+      ],
+      "resources": [
+        "211",
+        "benefits",
+        "findhelp"
+      ],
+      "createdBy": "template",
+      "createdAt": "2026-12-22T09:06:25Z"
+    },
+    {
+      "id": "money-lower-one-bill-without-losing-the-service",
+      "category": "money",
+      "title": "Lower one bill without losing the service",
+      "points": [
+        "Call the company and ask for the current price and any lower-cost plan.",
+        "Ask about discounts for low income, seniors, veterans, or people with disabilities.",
+        "Ask what happens if you switch plans, and write down the answer.",
+        "Call 211 to ask about local help with utility bills."
+      ],
+      "resources": [
+        "211",
+        "findhelp",
+        "benefits"
+      ],
+      "createdBy": "template",
+      "createdAt": "2026-12-22T09:06:25Z"
+    },
+    {
+      "id": "money-grocery-store-scavenger-hunt-finding-what-you-ne",
+      "category": "money",
+      "title": "Grocery store scavenger hunt: finding what you need",
+      "points": [
+        "Empty fridge night can feel like a game show you didn't sign up for.",
+        "Use your zip code at Feeding America to spot local pantries nearby.",
+        "Check the Illinois Help Network site to see which food sites are open today.",
+        "Finding free, fresh food is just a smart way to stretch your hard-earned dollars."
+      ],
+      "resources": [
+        "feedingamerica",
+        "site"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:06Z",
+      "tone": "light"
+    },
+    {
+      "id": "money-government-benefits-a-quick-check-for-hidden-sup",
+      "category": "money",
+      "title": "Government benefits: a quick check for hidden support",
+      "points": [
+        "Many programs exist to help cover basic costs like utilities or food.",
+        "Use the USA.gov Benefits Finder to see if you qualify for any assistance.",
+        "Taking this step is a proactive way to manage your household budget.",
+        "Applying for support is not a sign of failure but a step toward stability."
+      ],
+      "resources": [
+        "benefits",
+        "findhelp"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:06Z"
+    },
+    {
+      "id": "money-when-your-mailbox-is-scarier-than-a-horror-movie",
+      "category": "money",
+      "title": "When your mailbox is scarier than a horror movie",
+      "points": [
+        "Ignoring a stack of envelopes doesn't make the bills vanish, unfortunately.",
+        "Dial 211 to talk with someone who can help you find local resources.",
+        "Use FindHelp to search for specific programs that assist with one-time utility costs.",
+        "Tackling one bill at a time helps turn that panic into a manageable task."
+      ],
+      "resources": [
+        "211",
+        "findhelp"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:06Z",
+      "tone": "light"
+    },
+    {
+      "id": "money-understanding-your-housing-rights-and-resources",
+      "category": "money",
+      "title": "Understanding your housing rights and resources",
+      "points": [
+        "Facing housing uncertainty is overwhelming and requires clear, actionable information.",
+        "Visit the official HUD website to understand your options and rights as a renter.",
+        "Connect with local experts through 211 to discuss your specific housing situation.",
+        "You deserve to feel secure, and finding the right resources is the first step."
+      ],
+      "resources": [
+        "hud",
+        "211"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:06Z"
+    },
+    {
+      "id": "money-managing-the-stress-behind-the-empty-wallet",
+      "category": "money",
+      "title": "Managing the stress behind the empty wallet",
+      "points": [
+        "Financial stress can take a real toll on your mental and physical health.",
+        "When the weight feels too heavy, please reach out to the 988 lifeline.",
+        "Talking to a professional helps you clear your head to make better choices.",
+        "Your worth is not tied to your bank balance, so take care of yourself."
+      ],
+      "resources": [
+        "988",
+        "crisistextline"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:06Z"
+    },
+    {
+      "id": "humor-when-your-paperwork-is-a-mystery-novel",
+      "category": "humor",
+      "title": "When your paperwork is a mystery novel",
+      "points": [
+        "Folders multiplying overnight is a real phenomenon.",
+        "Sorting bills feels like solving a puzzle with missing pieces.",
+        "FindHelp can clear the clutter and show you the way.",
+        "Take a breath and find a clear path forward today."
+      ],
+      "resources": [
+        "findhelp",
+        "211"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:39Z",
+      "tone": "light"
+    },
+    {
+      "id": "humor-the-laundry-pile-that-keeps-growing",
+      "category": "humor",
+      "title": "The laundry pile that keeps growing",
+      "points": [
+        "Is your laundry chair becoming a permanent resident?",
+        "It is okay to pause when life feels like a mountain.",
+        "Connect with local support to help carry the load.",
+        "One small bit of help makes the mountain easier."
+      ],
+      "resources": [
+        "211",
+        "findhelp"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:39Z",
+      "tone": "light"
+    },
+    {
+      "id": "humor-the-fridge-is-playing-hide-and-seek",
+      "category": "humor",
+      "title": "The fridge is playing hide and seek",
+      "points": [
+        "Trying to make a meal from three onions and a pickle.",
+        "Creative cooking is an art, but you deserve a full pantry.",
+        "Feeding America helps you find local food resources easily.",
+        "There is no shame in using a little extra help."
+      ],
+      "resources": [
+        "feedingamerica",
+        "site"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:39Z",
+      "tone": "light"
+    },
+    {
+      "id": "humor-when-your-car-makes-that-weird-noise",
+      "category": "humor",
+      "title": "When your car makes that weird noise",
+      "points": [
+        "Cars always pick the worst days to act mysterious.",
+        "Unexpected repairs can feel like a sudden comedy of errors.",
+        "Check FindHelp to see what local resources might assist you.",
+        "You are doing your best, and that is truly enough."
+      ],
+      "resources": [
+        "findhelp",
+        "211"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:39Z",
+      "tone": "light"
+    },
+    {
+      "id": "humor-adulting-deserves-a-participation-trophy",
+      "category": "humor",
+      "title": "Adulting deserves a participation trophy",
+      "points": [
+        "Some days just getting out of bed is an Olympic sport.",
+        "You deserve a medal for handling the ups and downs.",
+        "When the weight feels heavy, reach out to 988 for support.",
+        "Talking to a kind professional is a sign of strength."
+      ],
+      "resources": [
+        "988",
+        "crisistextline"
+      ],
+      "createdBy": "ai",
+      "createdAt": "2026-12-22T09:13:39Z",
+      "tone": "light"
+    },
+    {
+      "id": "own-illinois-help-network-grow-connecting-communitie",
+      "category": "money",
+      "title": "Illinois Help Network Grow — Connecting Communities to Resources",
+      "points": [
+        "Illinois Help Network is a free, unofficial directory of food pantries, hot meals, and community resources across Illinois.",
+        "We list them in 121 Illinois cities and sort them by what is open right now.",
+        "Find housing, recovery, mental health, rent and utility help, medical care, legal aid, veterans, seniors, and family resources. In a crisis, call 988.",
+        "Every listing shows its source and last check date, so you can call ahead with confidence. No account needed. Nothing is sold.",
+        "Our goal is simple: connect people who need help today with the nearest open door, quickly, privately, and without judgment."
+      ],
+      "resources": [
+        "211",
+        "988",
+        "crisistextline",
+        "samhsa",
+        "veterans"
+      ],
+      "createdBy": "owner",
+      "createdAt": "2026-12-22T11:26:18Z",
+      "tone": "light"
     }
   ]
 }

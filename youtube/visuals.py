@@ -184,6 +184,7 @@ def _wordmark(draw, x, y, colors, size=34):
 
 def make_scene_card(text, kicker, dst, width, height, colors):
     """A calm branded card used when an AI image cannot be fetched."""
+    ref = min(width, height)
     bg = _vertical_gradient((width, height), colors["green"], colors["ink"]).convert("RGBA")
     _glow(bg, (int(width * 0.45), int(height * 0.18), int(width * 1.15), int(height * 0.62)),
           colors["amber"], 46, 150)
@@ -194,13 +195,13 @@ def make_scene_card(text, kicker, dst, width, height, colors):
     # Top brand row
     x0, y0 = int(width * 0.09), int(height * 0.075)
     draw.rounded_rectangle((x0, y0, x0 + 74, y0 + 9), radius=4, fill=colors["amber"])
-    _wordmark(draw, x0, y0 + 30, colors, size=int(width * 0.032))
+    _wordmark(draw, x0, y0 + 30, colors, size=int(ref * 0.032))
 
     # Centered message
     msg = str(text or "").strip() or "Illinois Help Network"
-    size = int(width * 0.082)
+    size = int(ref * 0.082)
     fnt = font("black", size)
-    while size > int(width * 0.045):
+    while size > int(ref * 0.045):
         fnt = font("black", size)
         lines = wrap_text(draw, msg, fnt, int(width * 0.80))
         if len(lines) <= 4:
@@ -218,7 +219,7 @@ def make_scene_card(text, kicker, dst, width, height, colors):
     # Bottom accent + small kicker
     draw.rounded_rectangle((x0, int(height * 0.885), x0 + 56, int(height * 0.885) + 6),
                            radius=3, fill=colors["amber"])
-    kf = font("regular", int(width * 0.030))
+    kf = font("regular", int(ref * 0.030))
     draw.text((x0, int(height * 0.885) + 22), str(kicker or "Illinois Help Network"), font=kf,
               fill=colors["paper"] + (200,))
     _save_image(bg.convert("RGB"), dst)
@@ -232,6 +233,84 @@ def _save_image(im, dst, **kwargs):
         im.save(dst, "JPEG", quality=kwargs.get("quality", 92), optimize=True)
 
 
+def make_presenter_card(cfg, photo_path, dst, width, height, colors):
+    """Branded card with the channel owner's photo, used for presenter mode."""
+    ref = min(width, height)
+    bg = _vertical_gradient((width, height), colors["green"], colors["ink"]).convert("RGBA")
+    _glow(bg, (int(width * 0.45), int(height * 0.10), int(width * 1.15), int(height * 0.62)),
+          colors["amber"], 46, 150)
+    _glow(bg, (-int(width * 0.35), int(height * 0.62), int(width * 0.45), int(height * 1.1)),
+          colors["paper"], 20, 160)
+    draw = ImageDraw.Draw(bg)
+
+    # Top brand row, same as the branded scene card.
+    x0, y0 = int(width * 0.09), int(height * 0.075)
+    draw.rounded_rectangle((x0, y0, x0 + 74, y0 + 9), radius=4, fill=colors["amber"])
+    _wordmark(draw, x0, y0 + 30, colors, size=int(ref * 0.032))
+
+    # Rounded photo frame in the upper-middle area, clear of the caption band below.
+    bx0, by0 = int(width * 0.08), int(height * 0.16)
+    bx1, by1 = width - bx0, int(height * 0.635)
+    bw, bh = bx1 - bx0, by1 - by0
+    radius = int(width * 0.045)
+    photo = Image.open(photo_path).convert("RGB")
+    sc = max(bw / float(photo.width), bh / float(photo.height))
+    nw, nh = max(bw, int(photo.width * sc + 0.5)), max(bh, int(photo.height * sc + 0.5))
+    photo = photo.resize((nw, nh), Image.LANCZOS)
+    left = (nw - bw) // 2
+    top = int((nh - bh) * 0.40)  # favor the upper part of tall photos (the face)
+    photo = photo.crop((left, top, left + bw, top + bh))
+    mask = Image.new("L", (bw, bh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, bw - 1, bh - 1), radius=radius, fill=255)
+    bg.paste(photo, (bx0, by0), mask)
+    draw.rounded_rectangle((bx0, by0, bx1, by1), radius=radius, outline=colors["amber"], width=6)
+
+    # Footer accent + channel tagline.
+    draw.rounded_rectangle((x0, int(height * 0.885), x0 + 56, int(height * 0.885) + 6),
+                           radius=3, fill=colors["amber"])
+    kicker = (cfg.get("channel") or {}).get("tagline") or "Illinois Help Network"
+    draw.text((x0, int(height * 0.885) + 22), str(kicker), font=font("regular", int(ref * 0.030)),
+              fill=colors["paper"] + (200,))
+    _save_image(bg.convert("RGB"), dst)
+
+
+def make_watermark(cfg, dst, width=1080, height=1920):
+    """Small semi-transparent brand pill for the corner of the video. Returns (w, h)."""
+    colors = brand_colors(cfg)
+    name = str((cfg.get("channel") or {}).get("name") or "Illinois Help Network").strip()
+    wm = ((cfg.get("video") or {}).get("watermark")) if isinstance((cfg.get("video") or {}).get("watermark"), dict) else {}
+    size_key = str(wm.get("size") or "medium").strip().lower()
+    scale_mult = {"small": 0.8, "medium": 1.0, "large": 1.25}.get(size_key, 1.0)
+    try:
+        transparency = float(wm.get("transparency", 0.25))
+    except (TypeError, ValueError):
+        transparency = 0.25
+    opacity = max(0.2, min(1.0, 1.0 - transparency))
+    scale = 2
+    ref = min(width, height)
+    size = max(18, int(30 * ref / 1080.0 * scale_mult)) * scale
+    fnt = font("semibold", size)
+    probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    text_w = probe.textlength(name, font=fnt)
+    bar_w = max(4, int(6 * ref / 1080.0 * scale_mult) * scale)
+    bar_gap = int(14 * ref / 1080.0 * scale_mult) * scale
+    pad_x = int(20 * ref / 1080.0 * scale_mult) * scale
+    pad_y = int(12 * ref / 1080.0 * scale_mult) * scale
+    gap_above_desc = int(size * 0.22)
+    w = int(pad_x * 2 + bar_w + bar_gap + text_w)
+    h = int(pad_y * 2 + size * 1.25)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=h // 2, fill=colors["ink"] + (int(200 * opacity),))
+    d.rounded_rectangle((pad_x, pad_y, pad_x + bar_w, h - pad_y), radius=bar_w // 2,
+                        fill=colors["amber"] + (int(255 * opacity),))
+    d.text((pad_x + bar_w + bar_gap, pad_y - gap_above_desc), name, font=fnt,
+           fill=colors["paper"] + (int(255 * opacity),))
+    img = img.resize((max(1, w // scale), max(1, h // scale)), Image.LANCZOS)
+    img.save(dst, "PNG")
+    return img.size
+
+
 def make_outro(cfg, dst, width, height):
     colors = brand_colors(cfg)
     ch = cfg.get("channel") or {}
@@ -240,26 +319,42 @@ def make_outro(cfg, dst, width, height):
           colors["amber"], 52, 170)
     draw = ImageDraw.Draw(bg)
     cx = width // 2
+    ref = min(width, height)
+    compact = height < width * 1.2
 
     def centered(text, fnt, y, fill):
         tw = draw.textlength(text, font=fnt)
         draw.text((cx - tw / 2, y), text, font=fnt, fill=fill)
 
-    draw.rounded_rectangle((cx - 60, int(height * 0.335), cx + 60, int(height * 0.335) + 8),
+    # Fit the channel name inside the card, also on square and horizontal frames.
+    name = str(ch.get("name", "Illinois Help Network"))
+    name_size = int(ref * 0.15)
+    while name_size > 24:
+        nf = font("black", name_size)
+        if draw.textlength(name, font=nf) <= int(width * 0.86):
+            break
+        name_size -= 4
+    nf = font("black", name_size)
+    if compact:
+        accent_y, name_y, tag_y, site_y, note_y = 0.30, 0.34, 0.56, 0.68, 0.80
+    else:
+        accent_y, name_y, tag_y, site_y, note_y = 0.335, 0.375, 0.50, 0.585, 0.86
+
+    draw.rounded_rectangle((cx - 60, int(height * accent_y), cx + 60, int(height * accent_y) + 8),
                            radius=4, fill=colors["amber"])
-    centered(ch.get("name", "Illinois Help Network"), font("black", int(width * 0.15)), int(height * 0.375), colors["paper"])
-    centered(ch.get("tagline", ""), font("regular", int(width * 0.040)), int(height * 0.50),
+    centered(name, nf, int(height * name_y), colors["paper"])
+    centered(ch.get("tagline", ""), font("regular", int(ref * 0.040)), int(height * tag_y),
              colors["paper"] + (230,))
     site = str(ch.get("siteUrl", "")).replace("https://", "").replace("http://", "").rstrip("/")
     if site:
-        centered(site, font("semibold", int(width * 0.044)), int(height * 0.585), colors["amber"])
+        centered(site, font("semibold", int(ref * 0.044)), int(height * site_y), colors["amber"])
     note = "General information only. Not medical, legal, or financial advice."
-    fnt = font("regular", int(width * 0.028))
+    fnt = font("regular", int(ref * 0.028))
     lines = wrap_text(draw, note, fnt, int(width * 0.78))
-    y = int(height * 0.86)
+    y = int(height * note_y)
     for line in lines:
         centered(line, fnt, y, colors["paper"] + (170,))
-        y += int(width * 0.040)
+        y += int(ref * 0.040)
     _save_image(bg.convert("RGB"), dst)
 
 

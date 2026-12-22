@@ -142,6 +142,7 @@ Create original, useful, specific video ideas. Each idea must:
 Tone and humor:
 - Most ideas are warm and practical. Make about one in three ideas a little light-hearted, with gentle, kind humor: a playful title or a relatable everyday frustration that the viewer can smile about.
 - Humor must never mock the viewer, and never make light of homelessness, hunger, mental health, crisis, addiction, or trauma. Ideas in the "mind" category always stay gentle and serious.
+- Ideas in the "humor" category (Inspirational humor) must be uplifting and hopeful, with gentle, kind humor the viewer can smile about. Mark every one of them "tone": "light".
 - Mark each idea with "tone": "light" if it uses gentle humor, or "tone": "gentle" for a serious or warm idea.
 
 Return ONE JSON object only:
@@ -168,6 +169,12 @@ def ideas_prompt(cfg, category, count, existing_titles, resources, references=No
         if ref_lines:
             ref_block = ("\nReference channels (use ONLY for broad, general inspiration about themes, pacing and "
                          "structure; never copy their wording, titles, or ideas):\n" + "\n".join(ref_lines) + "\n")
+    extra = ""
+    if category == "humor":
+        extra = ("\nThis category is Inspirational humor. Every idea must lift the viewer up with hope and "
+                 "gentle, kind humor they can smile about. Never mock the viewer, and never joke about "
+                 "homelessness, hunger, mental health, crisis, addiction, or trauma. "
+                 "Set \"tone\": \"light\" on every idea.\n")
     prompt = """Category: {label} (id: {category})
 Number of ideas: {count}
 Maximum title length: {max_title_len} characters.
@@ -177,12 +184,12 @@ Existing topics to avoid repeating:
 
 Available resources (use only these ids):
 {resources}
-{references}
+{references}{extra}
 Return the JSON object with {count} original ideas now."""
     return IDEAS_SYSTEM, prompt.format(
         label=labels.get(category, category), category=category, count=count,
         max_title_len=75, existing="\n".join("- " + t for t in existing_titles) or "- (none)",
-        resources="\n".join(res_lines), references=ref_block)
+        resources="\n".join(res_lines), references=ref_block, extra=extra)
 
 
 REFERENCE_SYSTEM = """You analyze public YouTube channel pages for broad, general creative inspiration for "Illinois Help Network", a channel that makes original, compassionate, practical Shorts for people in hard situations.

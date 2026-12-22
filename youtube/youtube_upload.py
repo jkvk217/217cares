@@ -93,8 +93,10 @@ def connect(log=print):
     log("    Opening the browser for Google sign-in. Choose the channel's Google account and allow upload access.")
     flow = InstalledAppFlow.from_client_secrets_file(secret, SCOPES)
     try:
-        creds = flow.run_local_server(port=0, prompt="consent", access_type="offline", open_browser=True)
+        creds = flow.run_local_server(port=0, prompt="consent", access_type="offline", open_browser=True, timeout_seconds=300)
     except Exception as e:  # noqa: BLE001
+        if isinstance(e, TimeoutError) or "timed out" in str(e).lower():
+            raise UploadError("Google sign-in timed out after 5 minutes. Click Connect YouTube and finish the sign-in in the browser window.") from None
         raise UploadError("Google sign-in did not finish: %s" % e) from None
     with open(TOKEN_PATH, "w", encoding="utf-8") as fh:
         fh.write(creds.to_json())

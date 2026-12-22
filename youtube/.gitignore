@@ -9,3 +9,6 @@ __pycache__/
 # Generated projects and cached downloads (large, rebuildable)
 projects/
 cache/
+
+# Personal presenter photo and talking clip
+presenter/

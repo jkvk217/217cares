@@ -11,6 +11,7 @@ ROOT = os.path.dirname(BASE)
 PROJECTS = os.path.join(BASE, "projects")
 CACHE = os.path.join(BASE, "cache")
 MUSIC = os.path.join(BASE, "music")
+PRESENTER = os.path.join(BASE, "presenter")
 
 CONFIG_PATH = os.path.join(BASE, "config.json")
 TOPICS_PATH = os.path.join(BASE, "topics.json")

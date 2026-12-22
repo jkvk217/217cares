@@ -52,6 +52,16 @@ VOICE_NOTES = {
     "en-US-GuyNeural": "Plain, friendly male voice",
     "en-US-DavisNeural": "Low, relaxed male voice",
 }
+VOICE_GENDERS = {
+    "en-US-AvaMultilingualNeural": "female",
+    "en-US-AndrewMultilingualNeural": "male",
+    "en-US-EmmaMultilingualNeural": "female",
+    "en-US-BrianMultilingualNeural": "male",
+    "en-US-JennyNeural": "female",
+    "en-US-AriaNeural": "female",
+    "en-US-GuyNeural": "male",
+    "en-US-DavisNeural": "male",
+}
 
 MEDIA_RE = re.compile(r"^(video\.mp4|thumbnail\.jpg|captions\.srt|narration\.mp3|images/[A-Za-z0-9_.-]+\.(?:jpg|png))$")
 PROJECT_PATH_RE = re.compile(r"^/api/projects/([A-Za-z0-9][A-Za-z0-9._-]{0,80})(?:/([a-z/]+))?$")
@@ -98,7 +108,7 @@ def _clean_config_patch(patch):
         for key, pat in (("rate", r"^[+-]?\d{1,2}%$"), ("pitch", r"^[+-]?\d{1,2}Hz$")):
             if key in patch["voice"]:
                 val = str(patch["voice"][key] or "").strip()
-                if not pat.match(val):
+                if not re.match(pat, val):
                     raise ApiError("Voice %s must look like -4%% or -2Hz." % key)
                 if not val.startswith(("+", "-")):
                     val = "+" + val
@@ -119,6 +129,49 @@ def _clean_config_patch(patch):
             vc["outroSeconds"] = _num(src["outroSeconds"], "Outro length", 1, 8)
         if "outro" in src:
             vc["outro"] = bool(src["outro"])
+        if "presenter" in src and isinstance(src["presenter"], dict):
+            pr_in = src["presenter"]
+            pr = {}
+            if "mode" in pr_in:
+                mode = str(pr_in["mode"] or "off").strip().lower()
+                if mode not in ("off", "photo", "clip"):
+                    raise ApiError("Presenter style must be off, photo, or clip.")
+                pr["mode"] = mode
+            if "photo" in pr_in:
+                name = os.path.basename(str(pr_in["photo"] or "").strip())[:120]
+                if name and not name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                    raise ApiError("The presenter photo must be a JPG, PNG, or WebP file.")
+                pr["photo"] = name
+            if "clip" in pr_in:
+                name = os.path.basename(str(pr_in["clip"] or "").strip())[:120]
+                if name and not name.lower().endswith((".mp4", ".mov", ".m4v", ".webm")):
+                    raise ApiError("The presenter clip must be an MP4, MOV, M4V, or WebM file.")
+                pr["clip"] = name
+            vc["presenter"] = pr
+        if "watermark" in src and isinstance(src["watermark"], dict):
+            wm_in = src["watermark"]
+            wm = {}
+            if "enabled" in wm_in:
+                wm["enabled"] = bool(wm_in["enabled"])
+            if "position" in wm_in:
+                pos = str(wm_in["position"] or "").strip().lower()
+                if pos not in ("top-left", "top-right", "bottom-left", "bottom-right"):
+                    raise ApiError("Watermark placement must be top-left, top-right, bottom-left, or bottom-right.")
+                wm["position"] = pos
+            if "size" in wm_in:
+                size = str(wm_in["size"] or "").strip().lower()
+                if size not in ("small", "medium", "large"):
+                    raise ApiError("Watermark size must be small, medium, or large.")
+                wm["size"] = size
+            if "transparency" in wm_in:
+                try:
+                    tr = float(wm_in["transparency"])
+                except (TypeError, ValueError):
+                    raise ApiError("Watermark transparency must be a number from 0 to 0.8.")
+                if not (0.0 <= tr <= 0.8):
+                    raise ApiError("Watermark transparency must be between 0 and 0.8 (0 is solid).")
+                wm["transparency"] = round(tr, 2)
+            vc["watermark"] = wm
         if "imageProvider" in src and str(src["imageProvider"]) != "pollinations":
             raise ApiError("Only the 'pollinations' image provider is supported. Local brand cards are the automatic fallback.")
         out["video"] = vc
@@ -492,7 +545,17 @@ class Handler(BaseHTTPRequestHandler):
         names = list(CURATED_VOICES)
         if current and current not in names:
             names.insert(0, current)
-        return [{"name": n, "note": VOICE_NOTES.get(n, "Current voice" if n == current else "Edge TTS voice")} for n in names]
+        return [{"name": n, "note": VOICE_NOTES.get(n, "Current voice" if n == current else "Edge TTS voice"),
+                 "gender": VOICE_GENDERS.get(n, "")} for n in names]
+
+    def _presenter_files(self):
+        pres_dir = storage.PRESENTER
+        present = sorted(os.listdir(pres_dir)) if os.path.isdir(pres_dir) else []
+        photos = [f for f in present if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+                  and os.path.isfile(os.path.join(pres_dir, f))]
+        clips = [f for f in present if f.lower().endswith((".mp4", ".mov", ".m4v", ".webm"))
+                 and os.path.isfile(os.path.join(pres_dir, f))]
+        return {"photos": photos, "clips": clips}
 
     def _config_payload(self):
         cfg = pipeline.load_config()
@@ -501,7 +564,8 @@ class Handler(BaseHTTPRequestHandler):
                              and f.lower().endswith((".mp3", ".m4a", ".aac", ".wav", ".ogg", ".flac"))
                              ) if os.path.isdir(music_dir) else []
         return {"config": cfg, "health": pipeline.health(cfg), "voices": self._voices_payload(),
-                "musicFiles": music_files, "resources": pipeline.load_resources()}
+                "musicFiles": music_files, "presenterFiles": self._presenter_files(),
+                "resources": pipeline.load_resources()}
 
     def _topics_payload(self):
         cfg = pipeline.load_config()
@@ -547,6 +611,14 @@ class Handler(BaseHTTPRequestHandler):
         out = {"project": p, "topicResources": resources, "activeJob": running,
                "validationErrors": pipeline.project_validation(p, cfg) if p.get("script") else [],
                "audio": pipeline.project_audio(p, cfg), "musicTones": musicgen.TONES,
+               "orientations": [{"id": k, "label": v["label"], "note": v["note"],
+                                 "width": v["width"], "height": v["height"]}
+                                for k, v in pipeline.ORIENTATIONS.items()],
+               "voices": self._voices_payload(), "presenterFiles": self._presenter_files(),
+               "presenterConfig": {"photo": str(((cfg.get("video") or {}).get("presenter") or {}).get("photo") or ""),
+                                   "clip": str(((cfg.get("video") or {}).get("presenter") or {}).get("clip") or "")},
+               "scriptTone": pipeline.project_tone(p),
+               "toneLocked": ((p.get("topic") or {}).get("category") or p.get("category")) == "mind",
                "socialPlatforms": social_mod.PLATFORMS,
                "categoryLabel": (cfg.get("categoryLabels") or {}).get(p.get("category"), p.get("category", "")),
                "limits": cfg.get("limits") or {}, "video": {k: (cfg.get("video") or {}).get(k) for k in ("minScenes", "maxScenes", "width", "height")},
@@ -577,6 +649,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._project_payload(pid)
         if action == "audio":
             pipeline.set_project_audio(pid, body)
+            return self._project_payload(pid)
+        if action == "tone":
+            pipeline.set_project_tone(pid, body.get("tone"))
             return self._project_payload(pid)
         if action == "social/generate":
             pipeline.generate_social(pid)

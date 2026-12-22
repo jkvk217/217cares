@@ -281,6 +281,63 @@ TEMPLATE_IDEAS = {
             "resources": ["211", "site", "findhelp"],
         },
     ],
+    "humor": [
+        {
+            "title": "Good news: small wins still count",
+            "tone": "light",
+            "points": [
+                "Small wins count. A warm meal, clean clothes, and a full tank of gas are good days.",
+                "Keep a short list of things that went right, even silly ones like finding a parking spot.",
+                "Share one small win with a neighbor. Good news gets bigger when you pass it on.",
+                "If you want local help or a friendly voice, call 211. No problem is too small.",
+            ],
+            "resources": ["211", "site", "findhelp"],
+        },
+        {
+            "title": "A pep talk from your grocery list",
+            "tone": "light",
+            "points": [
+                "Your grocery list is not judging you. It is just happy to be invited.",
+                "Pick one cheap meal you already know how to make, and add the ingredients to the list.",
+                "Store brands and frozen vegetables do the job and cost less. Your list will not mind.",
+                "Call 211 or visit feedingamerica.org if the list looks longer than your budget.",
+            ],
+            "resources": ["211", "feedingamerica", "findhelp"],
+        },
+        {
+            "title": "Your bus is late. Your comeback is not.",
+            "tone": "light",
+            "points": [
+                "Waiting is not the same as standing still. You are still headed somewhere.",
+                "Use the wait to take one slow breath and notice one thing that is going right.",
+                "A late bus is not a lost day. You can still get where you are going.",
+                "If a ride or fare is a problem, call 211 to ask about local transportation help.",
+            ],
+            "resources": ["211", "findhelp", "site"],
+        },
+        {
+            "title": "The dirty dishes are not the boss of you",
+            "tone": "light",
+            "points": [
+                "You do not have to clean the whole kitchen. One plate counts as progress.",
+                "Set a timer for five minutes and do only what you can in that time.",
+                "When the timer rings, stop and feel good about it. The rest can wait.",
+                "If daily tasks feel too heavy for weeks, call or text 988 for free, private support.",
+            ],
+            "resources": ["988", "211", "crisistextline"],
+        },
+        {
+            "title": "You fixed something with tape. That counts.",
+            "tone": "light",
+            "points": [
+                "A wobbly chair, a button, or a ripped hem: a small fix saves money and feels good.",
+                "Look around for one thing you can mend or tighten today with what you already have.",
+                "Ask a neighbor for a tool or a hand. Borrowing builds good will, not debt.",
+                "Call 211 to find local repair programs, tool libraries, or help with a big repair.",
+            ],
+            "resources": ["211", "site", "findhelp"],
+        },
+    ],
 }
 
 
@@ -388,7 +445,7 @@ def generate_ideas(cfg, category, count, log=print):
             "createdBy": "ai",
             "createdAt": now_iso(),
         }
-        if category != "mind" and str(item.get("tone") or "").strip().lower() in ("light", "light-hearted", "humorous", "humor", "funny"):
+        if category != "mind" and (category == "humor" or str(item.get("tone") or "").strip().lower() in ("light", "light-hearted", "humorous", "humor", "funny")):
             topic["tone"] = "light"
         added.append(topic)
         known_titles.add(title.lower())

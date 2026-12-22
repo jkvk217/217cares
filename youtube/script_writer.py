@@ -60,6 +60,14 @@ CATEGORY_SCENES = {
         "hands packing a box of food on a long table",
         "a small group of volunteers smiling together outside a community center",
     ],
+    "humor": [
+        "a sunny kitchen table with a short grocery list and a mug of coffee",
+        "a person smiling while taping a wobbly chair leg in a bright room",
+        "a bus stop on a cheerful morning street with warm sunlight",
+        "a tidy stack of clean plates on a kitchen counter, soft daylight",
+        "two neighbors laughing together on a front porch in the afternoon",
+        "a person walking down a sunny sidewalk with a relaxed, hopeful smile",
+    ],
 }
 
 SUPPORT_LINE = "These services are free. You do not have to face this alone."

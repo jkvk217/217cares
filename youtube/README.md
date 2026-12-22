@@ -1,7 +1,8 @@
 # Illinois Help Network video studio
 
-A local tool that makes short vertical videos (YouTube Shorts) for Illinois Help Network and
-puts them in a review dashboard. A person checks each video and approves it.
+A local tool that makes short videos for Illinois Help Network and puts them in a review
+dashboard. Vertical 1080x1920 is the default for YouTube Shorts; each video can also be
+Horizontal 1920x1080 (16:9) or Square 1080x1080 (1:1). A person checks each video and approves it.
 Nothing goes to YouTube without approval.
 
 ## Is this feasible, and what does it cost?
@@ -12,8 +13,11 @@ Nothing goes to YouTube without approval.
 | Narration | Real, can be turned off per video | Free (Microsoft Edge text-to-speech, `edge-tts`) | Needs internet. About 10 s per scene. With narration off, captions are timed for reading instead. |
 | Background music | Real (simple generated loops) | Free (built with Python on this computer) | Four tones: calm, hopeful, warm, light. Turn music on or off and pick the tone at the top of Studio. These are simple loops, not finished songs. |
 | Scene images | Real, unreliable | Free (Pollinations, no key) | The free tier is often busy or rate limited (HTTP 402/503). When it fails, the scene gets a branded text card made with Pillow. |
+| Presenter (you in the video) | Real, optional | Free | Voice only by default (voice plus scene images). At the top of Studio, pick the presenter for each video: "Voice only", "Me — my photo", or "Me — my talking clip". Pick the photo and clip files in Settings → Presenter files (put them in `youtube/presenter/`). This laptop cannot make a lip-synced clip by itself; make it outside the studio (SadTalker on Colab or a web tool) from your photo and the project's `narration.mp3`. |
+| Watermark | Real, optional | Free | Off by default. At the top of Studio, add the watermark and pick its placement (top-right, top-left, bottom-right, bottom-left), size (small, medium, large), and transparency (0% solid to 70% see-through). A pill with the channel name is drawn into the video on the next production. |
 | Captions | Real | Free | Drawn as PNG overlays with Pillow plus a `captions.srt` file. Timed from the narration word boundaries. |
-| Video render | Real | Free (FFmpeg) | 1080x1920, H.264 + AAC, slow zoom per scene, caption overlays, outro card. |
+| Video render | Real | Free (FFmpeg) | H.264 + AAC, slow zoom per scene, caption overlays, outro card. Vertical 1080x1920 (9:16, Shorts) by default; pick Horizontal 1920x1080 (16:9) or Square 1080x1080 (1:1) per video at the top of Studio. |
+| Orientation and resolution | Real, optional | Free | At the top of Studio, pick the format for each video: Vertical 1080×1920 (9:16, Shorts), Horizontal 1920×1080 (16:9), or Square 1080×1080 (1:1). Scene images, cards, captions, watermark, and outro adapt to the chosen size. |
 | Thumbnail | Real | Free | First scene image plus title. |
 | YouTube upload | Real, not tested here | Free (YouTube Data API v3) | Needs a Google Cloud OAuth client and channel sign-in. Uploads go private or scheduled. The daily upload bucket is 100 per project. |
 | YouTube description and social posts | Real, drafts only | Free with Gemini free tier or Ollama; built-in template without AI | Drafts the YouTube description and posts for Instagram, Facebook, X, TikTok, LinkedIn, Threads, Bluesky, Pinterest, and Nextdoor. Nothing is posted automatically: copy each post and post it yourself. |
@@ -56,6 +60,16 @@ Files:
 - `topics.json`, `resources.json`, `config.json`, `state.json` – topics, verified help resources, settings, topic progress.
 - `projects/<id>/` – one folder per video (script, narration, images, captions, `video.mp4`, log).
 
+## Presenter (you in the video)
+
+At the top of Studio, the **Presenter** choice is part of the **Voice** options row and applies to each video:
+
+- **Voice only — scene images** (default): the current style, AI voice plus scene images and captions.
+- **Me — my photo**: your photo on a branded card, with the same voice, captions, music, and outro.
+- **Me — my talking clip**: a talking clip of you replaces the scene images (the outro card stays). The studio fits it to the chosen frame (blurred fill around clips that do not match its shape), loops it when it is shorter than the narration, and adds captions.
+
+The photo and clip files are picked in Settings → **Presenter files**. Put files in `youtube/presenter/` (not committed): a clear, front-facing photo (JPG, PNG, WebP) and/or a talking clip (MP4, MOV, M4V, WebM). To make a free talking clip, use your photo and the project's `narration.mp3` with SadTalker on Google Colab or a web talking-photo tool, then save the result in `youtube/presenter/`. The upload still sets YouTube's altered/synthetic content label.
+
 ## Run the dashboard
 
 Windows:
@@ -72,10 +86,10 @@ no login, so only do this on a network you trust).
 Views:
 
 - **Overview** – counts, health chips (FFmpeg, edge-tts, AI, Pollinations, YouTube, music), active jobs, recent projects.
-- **Ideas** – built-in topics with categories (some with gentle humor), add your own, and **Generate ideas**. The category field takes a built-in category or your own word (for example food or sleep); your own word needs AI to write ideas. With Gemini or Ollama set up, the AI writes fresh ideas (about one in three light-hearted). Without AI, the button adds unused ready-made ideas from a built-in list of 25 (5 per category, marked "Built-in idea"), and says so. The list is in `ideas.py` (`TEMPLATE_IDEAS`). Reference channels are checked with YouTube RSS/oEmbed.
-- **Studio** – at the top: buttons to add or remove narration and background music, and a music tone choice (calm, hopeful, warm, light). Then edit the script, run content checks, produce the video, watch the preview, then **Approve** or **Reject** (with a note). If the script or the audio choices change, the old video is marked out of date until you produce it again. A **Description and social posts** card drafts the YouTube description and all social posts from the script (AI when set up, else a clearly labeled built-in template). You can edit each post, see its character limit, and copy it. Drafts say where they came from (`social.source`), and content checks block invented numbers, links, or promises.
+- **Ideas** – built-in topics with categories (some with gentle humor), add your own, and **Generate ideas**. The category field takes a built-in category (money, housing, mind, rebuild, community, or Inspirational humor) or your own word (for example food or sleep); your own word needs AI to write ideas. With Gemini or Ollama set up, the AI writes fresh ideas (about one in three light-hearted; all Inspirational humor ideas are light and hopeful). Without AI, the button adds unused ready-made ideas from a built-in list of 30 (5 per category, marked "Built-in idea"), and says so. The list is in `ideas.py` (`TEMPLATE_IDEAS`). Reference channels are checked with YouTube RSS/oEmbed.
+- **Studio** – at the top, three option rows for this video. **Format**: pick the orientation and standard resolution (Vertical 1080×1920, Horizontal 1920×1080, or Square 1080×1080). **Voice**: add or remove narration, pick **Female voice** or **Male voice**, pick the narration voice, and pick the presenter (Voice only, Me — my photo, Me — my talking clip). **Video**: add or remove background music and its tone (calm, hopeful, warm, light), and add or remove the watermark with its placement, size, and transparency. Then edit the script, run content checks, produce the video, watch the preview, then **Approve** or **Reject** (with a note). A **Script tone** picker (Standard or Gentle humor) sits beside the script buttons; the AI uses it when it writes or rewrites the script (mental health videos stay calm). If the script or the video options change, the old video is marked out of date until you produce it again. A **Description and social posts** card drafts the YouTube description and all social posts from the script (AI when set up, else a clearly labeled built-in template). You can edit each post, see its character limit, and copy it. Drafts say where they came from (`social.source`), and content checks block invented numbers, links, or promises.
 - **Schedule** – approved videos, upload now or schedule (`publishAt`), YouTube connection state.
-- **Settings** – channel, voice, video size, AI provider/key, upload defaults.
+- **Settings** – channel, voice speed and pitch, presenter photo and clip files, video size, AI provider/key, upload defaults. The voice, presenter style, and watermark choices are per video and sit at the top of Studio.
 
 ## Command line
 

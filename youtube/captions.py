@@ -2,7 +2,7 @@
 
 Two outputs:
   captions.srt            standard subtitle file for the project folder
-  captions/cap_NNN.png    transparent 1080x1920 overlays burned into the video
+  captions/cap_NNN.png    transparent overlays burned into the video, sized to the video
 
 Drawn with Pillow so typography is exact on every machine (no font lookup in
 FFmpeg) and captions sit above the Shorts on-screen controls.
@@ -105,21 +105,22 @@ def render_caption_pngs(chunks, out_dir, cfg, width=1080, height=1920):
             except OSError:
                 pass
     out = []
+    ref = min(width, height)
     center_y = int(height * 0.715)
     for i, c in enumerate(chunks, 1):
         img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
         text = _display_text(c["text"])
-        size = int(width * 0.074)
+        size = int(ref * 0.074)
         fnt = visuals.font("black", size)
-        while size > int(width * 0.048):
+        while size > int(ref * 0.048):
             fnt = visuals.font("black", size)
             lines = visuals.wrap_text(draw, text, fnt, int(width * 0.84))
             if len(lines) <= 2:
                 break
             size -= 5
         line_h = int(size * 1.20)
-        pad_x, pad_y = int(width * 0.032), int(size * 0.28)
+        pad_x, pad_y = int(ref * 0.032), int(size * 0.28)
         widths = [draw.textlength(line, font=fnt) for line in lines]
         block_w = max(widths)
         block_h = line_h * len(lines)
