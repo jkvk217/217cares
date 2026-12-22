@@ -17,10 +17,33 @@
 
   var lang = "en";
   var data = null;
-  var state = { q: "", day: "all", chip: "all", view: "cards", sort: "schedule" };
+  var state = { q: "", day: "all", chip: "all", view: "cards", sort: "schedule", city: "Springfield" };
   var CACHE_KEY = "217cares.data";
   var VISIT_KEY = "217cares.visits";
   var geo = null;
+
+  var IL_CITIES = [
+    "Addison", "Algonquin", "Alton", "Arlington Heights", "Aurora", "Bartlett", "Batavia",
+    "Belleville", "Belvidere", "Berwyn", "Bloomingdale", "Bloomington", "Blue Island",
+    "Bolingbrook", "Buffalo Grove", "Burbank", "Calumet City", "Carbondale", "Carol Stream",
+    "Carpentersville", "Champaign", "Chicago", "Chicago Heights", "Cicero", "Collinsville",
+    "Crest Hill", "Crystal Lake", "Danville", "Darien", "DeKalb", "Decatur", "Des Plaines",
+    "Dolton", "Downers Grove", "East Moline", "East Peoria", "Edwardsville", "Elgin",
+    "Elk Grove Village", "Elmhurst", "Elmwood Park", "Evanston", "Frankfort", "Freeport",
+    "Galesburg", "Geneva", "Glen Ellyn", "Glendale Heights", "Glenview", "Granite City",
+    "Grayslake", "Gurnee", "Hanover Park", "Harvey", "Highland Park", "Hoffman Estates",
+    "Homer Glen", "Huntley", "Joliet", "Kankakee", "Lake in the Hills", "Lansing",
+    "Libertyville", "Lisle", "Lockport", "Lombard", "Loves Park", "Machesney Park",
+    "Maywood", "McHenry", "Melrose Park", "Moline", "Montgomery", "Morton Grove",
+    "Mount Prospect", "Mundelein", "Naperville", "New Lenox", "Niles", "Normal",
+    "North Chicago", "Northbrook", "O'Fallon", "Oak Forest", "Oak Lawn", "Oak Park",
+    "Orland Park", "Oswego", "Palatine", "Park Forest", "Park Ridge", "Pekin", "Peoria",
+    "Plainfield", "Quincy", "Rock Island", "Rockford", "Rolling Meadows", "Romeoville",
+    "Roselle", "Round Lake Beach", "Schaumburg", "Skokie", "South Elgin", "South Holland",
+    "Springfield", "St. Charles", "Streamwood", "Tinley Park", "Urbana", "Vernon Hills",
+    "Villa Park", "Waukegan", "West Chicago", "Westmont", "Wheaton", "Wheeling", "Wilmette",
+    "Woodridge", "Woodstock", "Yorkville", "Zion"
+  ];
 
   var CHIPS = [
     { id: "all", key: "chip.all" },
@@ -90,6 +113,16 @@
       "search.placeholder": "Search a pantry, street or neighborhood…",
       "search.open": "Search pantries",
       "search.close": "Close search",
+      "city.label": "Choose your city in Illinois (cities with 20,000+ residents)",
+      "city.springfield": "Springfield — food pantries listed below",
+      "city.hint": "217 Cares lists food pantries in Springfield only right now. Pick another city for free statewide food help.",
+      "city.resultTitle": "Food help in {city}",
+      "city.resultBody": "217 Cares does not list food pantries in {city} yet. These free statewide options can help you find food near you:",
+      "city.call211": "Call 211",
+      "city.call211Desc": "Free, confidential referral line, 24/7. Call 211 or text your ZIP code to 898211.",
+      "city.foodLink": "Search Community Resources for food help",
+      "city.suggest": "Know a pantry in {city}? Tell us",
+      "city.back": "Show Springfield pantries",
       "count.showing": "Showing {n} pantries",
       "count.open": " — {n} open right now",
       "count.week": "Showing {n} pantries over the next seven days",
@@ -167,6 +200,7 @@
       "contact.hint": "Know a pantry we're missing? Include the name, address and hours. Spot a wrong time? Tell us what changed.",
       "contact.prompt": "What can we help with?",
       "contact.subject": "Message from the 217 Cares site",
+      "contact.cityLine": "I know a food pantry in {city}:",
       "report.pantry": "Pantry: {name}",
       "report.address": "Address: {address}",
       "report.hours": "Listed hours: {title} — {schedule} · {time}",
@@ -274,6 +308,16 @@
       "search.placeholder": "Busca una despensa, calle o colonia…",
       "search.open": "Buscar despensas",
       "search.close": "Cerrar búsqueda",
+      "city.label": "Elige tu ciudad en Illinois (ciudades con 20,000+ residentes)",
+      "city.springfield": "Springfield — despensas de comida abajo",
+      "city.hint": "Por ahora, 217 Cares solo incluye despensas de comida en Springfield. Elige otra ciudad para ver ayuda con comida gratis en todo el estado.",
+      "city.resultTitle": "Ayuda con comida en {city}",
+      "city.resultBody": "217 Cares todavía no incluye despensas de comida en {city}. Estas opciones gratuitas de todo el estado pueden ayudarte a encontrar comida cerca de ti:",
+      "city.call211": "Llama al 211",
+      "city.call211Desc": "Línea de referencias gratuita y confidencial, las 24 horas. Llama al 211 o envía tu código postal por texto al 898211.",
+      "city.foodLink": "Buscar ayuda con comida en Recursos comunitarios",
+      "city.suggest": "¿Conoces una despensa en {city}? Cuéntanos",
+      "city.back": "Ver despensas de Springfield",
       "count.showing": "Mostrando {n} despensas",
       "count.open": " — {n} abiertas ahora",
       "count.week": "Mostrando {n} despensas en los próximos siete días",
@@ -351,6 +395,7 @@
       "contact.hint": "¿Conoces una despensa que falta? Incluye el nombre, la dirección y el horario. ¿Un horario está mal? Dinos qué cambió.",
       "contact.prompt": "¿En qué podemos ayudarte?",
       "contact.subject": "Mensaje desde el sitio de 217 Cares",
+      "contact.cityLine": "Conozco una despensa de comida en {city}:",
       "report.pantry": "Despensa: {name}",
       "report.address": "Dirección: {address}",
       "report.hours": "Horario listado: {title} — {schedule} · {time}",
@@ -1185,7 +1230,7 @@
   }
 
   /** Same dialog as "Report a problem", worded for suggesting a new resource. */
-  function openContact() {
+  function openContact(city) {
     if (!reportEls || !reportEls.dialog) return;
     rememberOpener();
     reportMode = "contact";
@@ -1194,7 +1239,7 @@
     reportEls.label.textContent = t("contact.label");
     reportEls.hint.textContent = t("contact.hint");
     reportEls.sub.textContent = t("contact.sub");
-    reportEls.text.value = contactBody();
+    reportEls.text.value = contactBody() + (city ? tf("contact.cityLine", { city: city }) + "\n\n" : "");
     reportEls.note.textContent = "";
     reportEls.copy.textContent = t("report.copy");
     reportEls.email.value = "";
@@ -2177,7 +2222,59 @@
     panel.hidden = false;
   }
 
+  /* ---------------- city picker ---------------- */
+
+  function renderCity() {
+    var select = document.getElementById("city-select");
+    var panel = document.getElementById("city-panel");
+    var title = document.getElementById("city-panel-title");
+    var body = document.getElementById("city-panel-body");
+    var suggest = document.getElementById("city-suggest");
+    if (select) select.value = state.city;
+    var other = state.city !== "Springfield";
+    document.body.classList.toggle("city-other", other);
+    if (!panel) return;
+    panel.hidden = !other;
+    if (!other) return;
+    if (title) title.textContent = tf("city.resultTitle", { city: state.city });
+    if (body) body.textContent = tf("city.resultBody", { city: state.city });
+    if (suggest) suggest.textContent = tf("city.suggest", { city: state.city });
+  }
+
+  function setCity(city) {
+    state.city = city || "Springfield";
+    renderCity();
+    if (state.city === "Springfield" && data) render();
+  }
+
+  function bindCity() {
+    var select = document.getElementById("city-select");
+    if (select && select.options.length <= 1) {
+      IL_CITIES.forEach(function (name) {
+        if (name === "Springfield") return;
+        var opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+    }
+    if (select) {
+      select.value = state.city;
+      select.addEventListener("change", function () { setCity(select.value); });
+    }
+    var suggest = document.getElementById("city-suggest");
+    if (suggest) suggest.addEventListener("click", function () {
+      if (state.city !== "Springfield") openContact(state.city);
+    });
+    var back = document.getElementById("city-back");
+    if (back) back.addEventListener("click", function () {
+      setCity("Springfield");
+      if (select) select.focus();
+    });
+  }
+
   function render() {
+    renderCity();
     var now = chicagoNow();
     renderLive(now);
     renderClock(now);
@@ -2441,6 +2538,8 @@
     window.addEventListener("offline", function () {
       if (data) showOffline(t("offline.off"));
     });
+
+    bindCity();
 
     fetchResources().then(function () {
       if (data) renderResourceMatches();

@@ -1631,6 +1631,73 @@ body.has-dialog { overflow: hidden; }
 .res-match-phone { display: inline-block; margin-top: .25rem; font-size: .84rem; font-weight: 600; color: var(--green); }
 .res-more { font-size: .88rem; font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
+/* City picker above the food listings */
+.city-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .6rem 1rem;
+  margin: 1.2rem 0 1rem;
+}
+.city-field {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  flex: 0 1 360px;
+  min-width: min(100%, 280px);
+}
+.city-field > span {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.city-field select {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .55rem .7rem;
+  min-height: 44px;
+  width: 100%;
+}
+.city-field select:focus-visible {
+  outline: none;
+  border-color: var(--green-2);
+  box-shadow: 0 0 0 3px rgba(47, 122, 86, .18);
+}
+.city-hint { flex: 1 1 260px; margin: 0 0 .35rem; font-size: .82rem; color: var(--muted); }
+.city-panel {
+  margin: 1.2rem 0 2.4rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green-2);
+  border-radius: 14px;
+}
+.city-panel[hidden] { display: none; }
+.city-panel h2 { margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.45rem; }
+.city-panel p { margin: 0 0 .7rem; font-size: .92rem; color: #45524a; }
+.city-options { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .55rem; font-size: .9rem; }
+.city-options a { font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.city-options span { display: block; margin-top: .1rem; font-size: .82rem; color: var(--muted); }
+.city-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+body.city-other .live-bar,
+body.city-other .geo-bar,
+body.city-other .stats,
+body.city-other .cal-updates,
+body.city-other .controls,
+body.city-other .result-count,
+body.city-other #cards,
+body.city-other #week,
+body.city-other #empty,
+body.city-other .res-matches { display: none !important; }
+
 @media (max-width: 760px) {
   .site-nav .wrap { flex-wrap: wrap; gap: .15rem .4rem; padding-block: .45rem; }
   .site-nav-social { margin-left: auto; }
