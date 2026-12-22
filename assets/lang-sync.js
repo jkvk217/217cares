@@ -9,8 +9,9 @@
  * the matching page instead. Choosing a language with the pill on a text page
  * records it, so the next page keeps the same language.
  *
- * Share pages (p/*.html) and the poster have no Spanish version, so they are
- * left alone; this script simply does nothing there.
+ * City pantry pages (/pantries/<city> and /es/pantries/<city>) use the same
+ * pair rule. Share pages (p/*.html) and the poster have no Spanish version, so
+ * they are left alone; this script simply does nothing there.
  */
 (function () {
   "use strict";
@@ -42,7 +43,15 @@
   var preference = chosen();
 
   if (preference && preference !== here) {
-    var target = PAIRS[pathKey()];
+    var key = pathKey();
+    var target = PAIRS[key];
+    if (!target) {
+      var city = /^\/(?:es\/)?pantries\/([a-z0-9-]+)$/.exec(key);
+      if (city) {
+        target = (preference === "es" ? "/es/pantries/" : "/pantries/") + city[1];
+        if (target === key) target = null;
+      }
+    }
     if (target) {
       location.replace(target + location.search + location.hash);
       return;
@@ -50,7 +59,7 @@
   }
 
   function recordLanguage() {
-    var links = document.querySelectorAll(".doc-lang .lang-switch a");
+    var links = document.querySelectorAll(".lang-switch a");
     Array.prototype.forEach.call(links, function (link) {
       link.addEventListener("click", function () {
         var lang = link.getAttribute("hreflang") || here;

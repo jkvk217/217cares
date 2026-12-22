@@ -1674,42 +1674,32 @@ body.has-dialog { overflow: hidden; }
 .city-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* City pantry pages (pantries/<city>.html and es/pantries/<city>.html) */
-.il-city .doc-inner { max-width: 860px; margin-inline: auto; }
-.il-city-callout {
-  margin: 0 0 1.6rem;
-  padding: 1rem 1.15rem;
-  background: var(--mint);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--green-2);
-  border-radius: 14px;
-}
-.doc .il-city-callout p { margin: 0; font-size: 1rem; }
-.doc .il-city-callout a { font-weight: 700; }
-.il-pantries { list-style: none; margin: 0 0 1.8rem; padding: 0; display: grid; gap: 1rem; }
-.il-pantry {
-  padding: 1.1rem 1.2rem;
-  background: var(--paper-2);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-}
-.il-pantry h3 { margin: 0 0 .3rem; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
-.doc .il-pantry p { margin: 0 0 .45rem; font-size: 1rem; }
-.il-pantry-addr { font-weight: 600; }
-.il-pantry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
-.il-tag {
-  display: inline-block;
-  padding: .15rem .55rem;
-  border-radius: 999px;
-  background: var(--mint);
-  color: var(--green);
-  font-size: .78rem;
+.live-none a {
+  color: #fff;
   font-weight: 700;
-  letter-spacing: .02em;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-.doc .il-phone { font-weight: 700; }
-.doc .il-pantry-hours { font-size: .92rem; color: var(--muted); }
-.doc .il-pantry-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .6rem 0 0; font-size: .9rem; font-weight: 700; }
+.cards .card[hidden] { display: none; }
+.card-addr {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.45;
+  color: var(--muted);
+  display: flex;
+  gap: .4rem;
+  align-items: flex-start;
+}
+.card-addr svg {
+  width: 14px;
+  height: 14px;
+  margin-top: .18rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.card-desc { margin: 0; font-size: .84rem; color: #4f5a52; }
 .il-city-empty, .il-city-note {
   margin: 0 0 1.6rem;
   padding: 1rem 1.2rem;
@@ -1717,6 +1707,14 @@ body.has-dialog { overflow: hidden; }
   border: 1px solid var(--line);
   border-radius: 14px;
 }
+.il-city-note h2 {
+  margin: 0 0 .5rem;
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  letter-spacing: -.01em;
+}
+.il-city-note p { margin: 0 0 .7rem; font-size: .92rem; color: var(--muted); }
+.il-city-note p a { color: var(--green); font-weight: 600; }
 .il-city-note .city-actions { margin-top: .8rem; }
 .doc .btn { text-decoration: none; }
 .doc .btn-primary { color: #fff; }

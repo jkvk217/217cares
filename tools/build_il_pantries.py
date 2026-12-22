@@ -1,11 +1,13 @@
 """Generate one food pantry page per Illinois city from data/il_pantries.json.
 
-Reads the 211 Illinois starter directory in data/il_pantries.json and writes:
+Reads the 211 Illinois directory in data/il_pantries.json and writes:
     pantries/<city>.html        English page
     es/pantries/<city>.html     Spanish page
 
-The city drop-down on the home page opens these pages. Run this after changing
-data/il_pantries.json, then run tools/build.py:
+Each page uses the same layout as the Springfield home page: hero, green help
+bar, city picker, stats row, search, service-type chips and pantry cards, with
+the city name in place of Springfield. The city drop-down on the home page opens
+these pages. Run this after changing data/il_pantries.json, then tools/build.py:
 
     py -3 tools/build_il_pantries.py
 """
@@ -33,6 +35,15 @@ YT_SVG = (
     'd="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 '
     '.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 '
     '9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>'
+)
+PIN_SVG = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z" />'
+    '<circle cx="12" cy="10" r="2.6" /></svg>'
+)
+SEARCH_SVG = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" />'
+    '<path d="M20 20l-4.2-4.2" /></svg>'
 )
 
 WARNING_EN = (
@@ -66,24 +77,44 @@ LANG = {
         "follow_aria": "Follow 217 Cares",
         "fb_aria": "Follow 217 Cares on Facebook",
         "yt_aria": "Follow 217 Cares on YouTube",
-        "eyebrow": "Illinois food pantry directory",
         "title": "Food pantries in {city}, Illinois — 217 Cares",
         "desc_one": "1 food pantry listing in {city}, Illinois, from the 211 Illinois directory: address, phone, website and services. Call ahead to confirm hours.",
         "desc_many": "{n} food pantry listings in {city}, Illinois, from the 211 Illinois directory: address, phone, website and services. Call ahead to confirm hours.",
         "desc_none": "Food pantry listings for {city}, Illinois. Call 211 for free food help, or see Springfield pantries open now from 217 Cares.",
-        "h1": "Food pantries in {city}, Illinois",
-        "lede_one": "217 Cares lists 1 food pantry record for {city}, Illinois, from the 211 Illinois directory. Call ahead to confirm hours and rules.",
-        "lede_many": "217 Cares lists {n} food pantry records for {city}, Illinois, from the 211 Illinois directory. Call ahead to confirm hours and rules.",
+        "eyebrow": "{city}, Illinois",
+        "h1_html": "Food pantries <em>&amp;</em> free meals",
+        "lede_one": "1 food pantry listing in {city}, Illinois, from the 211 Illinois directory. Search by name or street, and call ahead to confirm hours and rules.",
+        "lede_many": "{n} food pantry listings in {city}, Illinois, from the 211 Illinois directory. Search by name or street, and call ahead to confirm hours and rules.",
         "lede_none": "217 Cares has no food pantry listings for {city} yet. Call 211 for free help finding food near you, or tell us about a pantry in {city}.",
-        "callout_aria": "Food help now",
-        "callout": "Need food help now? Call <a href=\"tel:211\">211</a> or text your ZIP code to <a href=\"sms:898211\">898211</a>. It is free, confidential and open 24/7.",
-        "list_one": "1 pantry listing in {city}",
-        "list_many": "{n} pantry listings in {city}",
+        "live_title": "Need food help now?",
+        "live_note": "Call <a href=\"tel:211\">211</a> or text your ZIP code to <a href=\"sms:898211\">898211</a> for free food help in {city}. It is free, confidential and open 24/7.",
+        "clock_static": "Central time",
+        "contact_ask": "Know of additional resources?",
+        "contact_link": "Contact us",
+        "city_label": "Choose your city in Illinois (cities with 20,000+ residents)",
+        "city_current": "{city} — food pantries listed below",
+        "city_hint": "217 Cares lists food pantries in {city} on this page. Pick another city to open its food pantry page.",
+        "stat_pantries": "Pantries listed",
+        "stat_types": "Service types",
+        "stat_phone": "With phone",
+        "stat_hours": "With hours listed",
+        "filter_aria": "Filter the listings",
+        "search_label": "Search pantries",
+        "search_placeholder": "Search a pantry, street or neighborhood…",
+        "chips_aria": "Service type",
+        "chip_all": "Everything",
+        "count_all_one": "1 pantry listing in {city}.",
+        "count_all_many": "{n} pantry listings in {city}.",
+        "count_some": "Showing {n} of {total} pantry listings in {city}.",
+        "no_match": "No pantry listings match those filters.",
+        "cards_aria": "Pantries",
         "field_hours": "Hours",
         "hours_missing": "Not listed — call the pantry.",
+        "kind_pantry": "pantry",
+        "kind_meal": "meal",
+        "call": "Call {phone}",
         "directions": "Directions ↗",
         "website": "Website ↗",
-        "source": "Source: 211 Illinois ↗",
         "empty_title": "No pantry listings for {city} yet",
         "empty_body": "This page has no pantry records for {city} in our 211 Illinois extract yet. That does not mean there are no pantries in {city}. Call 211 or search Community Resources to find food help near you.",
         "about_title": "About these listings",
@@ -91,11 +122,10 @@ LANG = {
         "about_verify": "217 Cares has not checked hours or eligibility for these listings. Call the pantry before you go. A listing is not an endorsement.",
         "food_search": "Search Community Resources for food help",
         "suggest": "Know a pantry in {city}? Tell us",
-        "back": "Show Springfield pantries",
-        "footer_note1": "<strong>Hours and rules may change without notice — check with the pantry before you make the trip.</strong>",
-        "footer_note2": "<strong>This page is unofficial and not run by any of the organizations listed.</strong>",
+        "about_link": "About 217 Cares",
+        "footer_note": "Hours and rules may change without notice — check with the pantry before you make the trip.",
+        "footer_disclaimer": "This page is unofficial and not run by any of the organizations listed.",
         "footer_follow": "Follow us",
-        "footer_food": "Back to Food Resources",
         "footer_top": "Back to top",
         "copyright": "© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.",
     },
@@ -111,24 +141,44 @@ LANG = {
         "follow_aria": "Sigue a 217 Cares",
         "fb_aria": "Sigue a 217 Cares en Facebook",
         "yt_aria": "Sigue a 217 Cares en YouTube",
-        "eyebrow": "Directorio de despensas de comida de Illinois",
         "title": "Despensas de comida en {city}, Illinois — 217 Cares",
         "desc_one": "1 entrada de despensa de comida en {city}, Illinois, del directorio de 211 Illinois: dirección, teléfono, sitio web y servicios. Llama antes de ir para confirmar el horario.",
         "desc_many": "{n} entradas de despensas de comida en {city}, Illinois, del directorio de 211 Illinois: dirección, teléfono, sitio web y servicios. Llama antes de ir para confirmar el horario.",
         "desc_none": "Despensas de comida en {city}, Illinois. Llama al 211 para recibir ayuda gratis con comida, o mira las despensas de Springfield abiertas ahora en 217 Cares.",
-        "h1": "Despensas de comida en {city}, Illinois",
-        "lede_one": "217 Cares incluye 1 registro de despensa de comida en {city}, Illinois, del directorio de 211 Illinois. Llama antes de ir para confirmar horarios y reglas.",
-        "lede_many": "217 Cares incluye {n} registros de despensas de comida en {city}, Illinois, del directorio de 211 Illinois. Llama antes de ir para confirmar horarios y reglas.",
+        "eyebrow": "{city}, Illinois",
+        "h1_html": "Despensas de comida <em>y</em> comidas gratis",
+        "lede_one": "1 entrada de despensa de comida en {city}, Illinois, del directorio de 211 Illinois. Busca por nombre o calle y llama antes de ir para confirmar horarios y reglas.",
+        "lede_many": "{n} entradas de despensas de comida en {city}, Illinois, del directorio de 211 Illinois. Busca por nombre o calle y llama antes de ir para confirmar horarios y reglas.",
         "lede_none": "217 Cares todavía no incluye despensas de comida en {city}. Llama al 211 para recibir ayuda gratis y encontrar comida cerca de ti, o cuéntanos sobre una despensa en {city}.",
-        "callout_aria": "Ayuda con comida ahora",
-        "callout": "¿Necesitas ayuda con comida ahora? Llama al <a href=\"tel:211\">211</a> o envía tu código postal por texto al <a href=\"sms:898211\">898211</a>. Es gratis, confidencial y está disponible las 24 horas.",
-        "list_one": "1 entrada de despensa en {city}",
-        "list_many": "{n} entradas de despensas en {city}",
+        "live_title": "¿Necesitas ayuda con comida ahora?",
+        "live_note": "Llama al <a href=\"tel:211\">211</a> o envía tu código postal por texto al <a href=\"sms:898211\">898211</a> para recibir ayuda gratis con comida en {city}. Es gratis, confidencial y está disponible las 24 horas.",
+        "clock_static": "hora del centro",
+        "contact_ask": "¿Conoces otros recursos?",
+        "contact_link": "Contáctanos",
+        "city_label": "Elige tu ciudad en Illinois (ciudades con 20,000+ residentes)",
+        "city_current": "{city} — despensas de comida abajo",
+        "city_hint": "217 Cares incluye despensas de comida en {city} en esta página. Elige otra ciudad para abrir su página de despensas.",
+        "stat_pantries": "Despensas listadas",
+        "stat_types": "Tipos de servicio",
+        "stat_phone": "Con teléfono",
+        "stat_hours": "Con horario",
+        "filter_aria": "Filtrar las entradas",
+        "search_label": "Buscar despensas",
+        "search_placeholder": "Busca una despensa, calle o colonia…",
+        "chips_aria": "Tipo de servicio",
+        "chip_all": "Todo",
+        "count_all_one": "1 entrada de despensa en {city}.",
+        "count_all_many": "{n} entradas de despensas en {city}.",
+        "count_some": "Mostrando {n} de {total} entradas de despensas en {city}.",
+        "no_match": "Ninguna despensa coincide con esos filtros.",
+        "cards_aria": "Despensas",
         "field_hours": "Horario",
         "hours_missing": "No aparece — llama a la despensa.",
+        "kind_pantry": "despensa",
+        "kind_meal": "comida",
+        "call": "Llamar {phone}",
         "directions": "Direcciones ↗",
         "website": "Sitio web ↗",
-        "source": "Fuente: 211 Illinois ↗",
         "empty_title": "Todavía no hay despensas en {city}",
         "empty_body": "Esta página no tiene registros de despensas en {city} en nuestro extracto de 211 Illinois. Eso no significa que no haya despensas en {city}. Llama al 211 o busca en Recursos comunitarios para encontrar ayuda con comida cerca de ti.",
         "about_title": "Acerca de estas entradas",
@@ -136,11 +186,10 @@ LANG = {
         "about_verify": "217 Cares no ha verificado los horarios ni la elegibilidad de estas entradas. Llama a la despensa antes de ir. Una entrada no es un respaldo.",
         "food_search": "Buscar ayuda con comida en Recursos comunitarios",
         "suggest": "¿Conoces una despensa en {city}? Cuéntanos",
-        "back": "Ver despensas de Springfield",
-        "footer_note1": "<strong>Los horarios y las reglas pueden cambiar sin aviso — confirma con la despensa antes de ir.</strong>",
-        "footer_note2": "<strong>Esta página no es oficial y no es operada por las organizaciones listadas.</strong>",
+        "about_link": "Acerca de 217 Cares",
+        "footer_note": "Los horarios y las reglas pueden cambiar sin aviso — confirma con la despensa antes de ir.",
+        "footer_disclaimer": "Esta página no es oficial y no es operada por las organizaciones listadas.",
         "footer_follow": "Síguenos",
-        "footer_food": "Volver a Recursos de comida",
         "footer_top": "Volver arriba",
         "copyright": "© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.",
     },
@@ -166,9 +215,11 @@ SERVICE = {
     "food_distribution": ("Food distribution", "Distribución de comida"),
 }
 
+MEAL_TYPES = {"prepared_meal", "meal_program", "meal_site"}
+
 
 def city_slug(name):
-    """Same slug rule as citySlug() in assets/app.js."""
+    """Same slug rule as citySlug() in assets/app.js and city-page.js."""
     return re.sub(r"[^a-z0-9]+", "-", re.sub(r"['.]", "", str(name).lower())).strip("-")
 
 
@@ -185,7 +236,7 @@ def text_of(value):
 
 
 def tel_href(phone):
-    digits = re.sub(r"[^0-9+]", "", phone)
+    digits = re.sub(r"[^0-9+]+", "", phone)
     if not digits.startswith("+"):
         if len(digits) == 10:
             digits = "+1" + digits
@@ -213,51 +264,72 @@ def service_label(value, lang):
     return key.replace("_", " ").capitalize()
 
 
-def record_html(rec, lang):
+def card_html(rec, lang):
     t = LANG[lang]
-    parts = []
-    name = esc(text_of(rec.get("name")))
+    raw_name = text_of(rec.get("name"))
     address = text_of(rec.get("address"))
-    parts.append("<h3>%s</h3>" % name)
-    if address:
-        parts.append('<p class="il-pantry-addr">%s</p>' % esc(address))
-    meta = []
-    svc = service_label(text_of(rec.get("service_type")), lang)
-    if svc:
-        meta.append('<span class="il-tag">%s</span>' % esc(svc))
+    stype = text_of(rec.get("service_type")).lower()
+    svc = service_label(stype, lang)
+    kind = "meal" if stype in MEAL_TYPES else "pantry"
     phone = text_of(rec.get("phone"))
-    if phone:
-        meta.append('<a class="il-phone" href="%s">%s</a>' % (esc(tel_href(phone)), esc(phone)))
-    if meta:
-        parts.append('<p class="il-pantry-meta">%s</p>' % " ".join(meta))
     services = text_of(rec.get("services"))
-    if services:
-        parts.append('<p class="il-pantry-services">%s</p>' % esc(services))
-    hours = text_of(rec.get("hours")) or t["hours_missing"]
+    hours = text_of(rec.get("hours"))
+    website = text_of(rec.get("website"))
+    src = text_of(rec.get("source_url"))
+
+    hay = " ".join(
+        x for x in (raw_name, address, text_of(rec.get("city")), services, hours, svc, stype) if x
+    ).lower()
+
+    parts = ['<article class="card" data-type="%s" data-search="%s">' % (esc(stype), esc(hay))]
+    parts.append('  <div class="card-head">\n    <h3>%s</h3>\n  </div>' % esc(raw_name))
+    if address:
+        parts.append('  <p class="card-addr">%s<span>%s</span></p>' % (PIN_SVG, esc(address)))
     parts.append(
-        '<p class="il-pantry-hours"><strong>%s:</strong> %s</p>'
-        % (t["field_hours"], esc(hours))
+        '  <ul class="services">\n'
+        '    <li class="service">\n'
+        '      <span class="kind kind--%s">%s</span>\n'
+        '      <div>\n'
+        '        <span class="service-title">%s</span>\n'
+        '        <span class="service-when"><strong>%s:</strong> %s</span>\n'
+        '      </div>\n'
+        '    </li>\n'
+        '  </ul>'
+        % (
+            kind,
+            esc(t["kind_" + kind]),
+            esc(svc),
+            esc(t["field_hours"]),
+            esc(hours or t["hours_missing"]),
+        )
     )
+    if services:
+        parts.append('  <p class="card-desc">%s</p>' % esc(services))
+
     links = []
-    query = quote_plus(", ".join(x for x in (text_of(rec.get("name")), address) if x))
+    query = quote_plus(", ".join(x for x in (raw_name, address) if x))
     links.append(
-        '<a href="https://www.google.com/maps/search/?api=1&amp;query=%s" '
+        '<a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=%s" '
         'target="_blank" rel="noopener noreferrer">%s</a>' % (esc(query), t["directions"])
     )
-    site = text_of(rec.get("website"))
-    if re.match(r"^https?://", site):
+    if phone:
         links.append(
-            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
-            % (esc(site), t["website"])
+            '<a class="maps call-link" href="%s">%s</a>'
+            % (esc(tel_href(phone)), esc(t["call"].format(phone=phone)))
         )
-    src = text_of(rec.get("source_url"))
+    if re.match(r"^https?://", website):
+        links.append(
+            '<a class="maps" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
+            % (esc(website), t["website"])
+        )
     if re.match(r"^https?://", src):
         links.append(
-            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
+            '<a class="maps" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
             % (esc(src), esc(source_label(src, lang)))
         )
-    parts.append('<p class="il-pantry-links">%s</p>' % " ".join(links))
-    return '<li class="il-pantry">\n%s\n</li>' % "\n".join(parts)
+    parts.append('  <div class="card-foot">\n    %s\n  </div>' % "\n    ".join(links))
+    parts.append("</article>")
+    return "\n".join(parts)
 
 
 def page(m, dataset, lang):
@@ -286,25 +358,95 @@ def page(m, dataset, lang):
     if n == 1:
         desc = t["desc_one"].format(city=city)
         lede = t["lede_one"].format(city=city)
-        list_title = t["list_one"].format(city=city)
+        count_all = t["count_all_one"].format(city=city)
     elif n > 1:
         desc = t["desc_many"].format(city=city, n=n)
         lede = t["lede_many"].format(city=city, n=n)
-        list_title = t["list_many"].format(city=city, n=n)
+        count_all = t["count_all_many"].format(city=city, n=n)
     else:
         desc = t["desc_none"].format(city=city)
         lede = t["lede_none"].format(city=city)
-        list_title = ""
+        count_all = ""
+
+    types = []
+    type_counts = {}
+    with_phone = 0
+    with_hours = 0
+    for r in records:
+        st = text_of(r.get("service_type")).lower()
+        if st:
+            if st not in type_counts:
+                types.append(st)
+                type_counts[st] = 0
+            type_counts[st] += 1
+        if text_of(r.get("phone")):
+            with_phone += 1
+        if text_of(r.get("hours")):
+            with_hours += 1
+
+    stats = [
+        (n, t["stat_pantries"]),
+        (len(types), t["stat_types"]),
+        (with_phone, t["stat_phone"]),
+        (with_hours, t["stat_hours"]),
+    ]
+    stats_html = "\n".join(
+        '        <div class="stat"><b>%s</b><span>%s</span></div>' % (num, esc(label))
+        for num, label in stats
+    )
+
+    ordered_types = sorted(types, key=lambda s: (-type_counts[s], service_label(s, "en")))
+    chips = ['<button type="button" class="chip is-active" data-type="" aria-pressed="true">%s</button>'
+             % esc(t["chip_all"])]
+    for st in ordered_types:
+        chips.append(
+            '<button type="button" class="chip" data-type="%s" aria-pressed="false">%s</button>'
+            % (esc(st), esc(service_label(st, lang)))
+        )
+    chips_html = "\n        ".join(chips)
 
     if records:
-        records_html = '<h2>%s</h2>\n<ul class="il-pantries">\n%s\n</ul>' % (
-            esc(list_title),
-            "\n".join(record_html(r, lang) for r in records),
+        cards_html = "\n".join(card_html(r, lang) for r in records)
+        listings_html = """      <section class="controls" aria-label="{filter_aria}">
+        <div class="search-row">
+          <div class="search">
+            <label class="search-field" for="city-search">
+              <span class="visually-hidden">{search_label}</span>
+              {search_svg}
+              <input id="city-search" type="search" placeholder="{search_placeholder}" autocomplete="off" />
+            </label>
+          </div>
+        </div>
+        <div class="chips" id="city-chips" role="group" aria-label="{chips_aria}">
+        {chips_html}
+        </div>
+      </section>
+
+      <p class="result-count" id="city-count" aria-live="polite" data-all="{count_all}" data-some="{count_some}">{count_all}</p>
+
+      <section id="cards" class="cards" aria-label="{cards_aria}">
+{cards_html}
+      </section>
+      <p class="empty" id="city-none" hidden>{no_match}</p>""".format(
+            filter_aria=esc(t["filter_aria"]),
+            search_label=esc(t["search_label"]),
+            search_svg=SEARCH_SVG,
+            search_placeholder=esc(t["search_placeholder"]),
+            chips_aria=esc(t["chips_aria"]),
+            chips_html=chips_html,
+            count_all=esc(count_all),
+            count_some=esc(t["count_some"].format(city=city, n="{n}", total="{total}")),
+            cards_aria=esc(t["cards_aria"]),
+            cards_html=cards_html,
+            no_match=esc(t["no_match"]),
         )
     else:
-        records_html = (
-            '<section class="il-city-empty">\n<h2>%s</h2>\n<p>%s</p>\n</section>'
-            % (esc(t["empty_title"].format(city=city)), esc(t["empty_body"].format(city=city)))
+        listings_html = """      <section class="il-city-empty">
+        <h2>{empty_title}</h2>
+        <p>{empty_body}</p>
+      </section>""".format(
+            empty_title=esc(t["empty_title"].format(city=city)),
+            empty_body=esc(t["empty_body"].format(city=city)),
         )
 
     if lang == "en":
@@ -326,11 +468,12 @@ def page(m, dataset, lang):
   <link rel="icon" type="image/png" sizes="192x192" href="{assets}/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="{assets}/apple-touch-icon.png" />
   <link rel="manifest" href="{assets}/manifest.webmanifest" />
-  <meta name="theme-color" content="14503c" />
+  <meta name="theme-color" content="#14503c" />
   <link rel="canonical" href="{canonical}" />
   <link rel="alternate" hreflang="en" href="{site}pantries/{slug}" />
   <link rel="alternate" hreflang="es" href="{site}es/pantries/{slug}" />
   <link rel="stylesheet" href="{assets}/styles.css" />
+  <script src="{assets}/scroll-top.js"></script>
   <script src="{assets}/lang-sync.js"></script>
 </head>
 <body id="top">
@@ -352,44 +495,86 @@ def page(m, dataset, lang):
     </div>
   </nav>
 
-  <main class="doc il-city" id="main">
+  <header class="hero">
     <div class="wrap">
-      <div class="doc-inner">
-        <div class="doc-lang">
-          <span class="lang-switch" role="group" aria-label="{lang_label}">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">{eyebrow}</p>
+          <h1>{h1_html}</h1>
+          <p class="lede">{lede}</p>
+          <p class="hero-note">
+            <span>{footer_note}</span>
+            <span>{footer_disclaimer}</span>
+            <a class="hero-note-link" href="{about}">{about_link}</a>
+          </p>
+        </div>
+        <div class="hero-aside">
+          <div class="lang-switch" role="group" aria-label="{lang_label}">
             <a href="/pantries/{slug}" lang="en" hreflang="en"{en_active}>English</a>
             <a href="/es/pantries/{slug}" lang="es" hreflang="es"{es_active}>Español</a>
-          </span>
-        </div>
-        <p class="eyebrow">{eyebrow}</p>
-        <h1>{h1}</h1>
-        <p class="doc-lede">{lede}</p>
-
-        <aside class="il-city-callout" aria-label="{callout_aria}">
-          <p>{callout}</p>
-        </aside>
-
-        {records_html}
-
-        <section class="il-city-note">
-          <h2>{about_title}</h2>
-          <p>{about_w}</p>
-          <p>{about_verify}</p>
-          <p><a href="{resources}?q=food">{food_search}</a></p>
-          <div class="city-actions">
-            <a class="btn btn-primary" href="{contact}">{suggest}</a>
-            <a class="btn btn-ghost" href="{home}">{back}</a>
           </div>
-        </section>
+          <img class="hero-mark" src="{assets}/logo.png" alt="217 Cares" width="512" height="512" />
+        </div>
       </div>
+    </div>
+  </header>
+
+  <section class="live-bar" aria-labelledby="live-title">
+    <div class="wrap">
+      <div class="live-head">
+        <h2 id="live-title">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>{live_title}</span>
+        </h2>
+        <div class="live-meta">
+          <p class="clock" id="city-clock" data-city="{city_attr}" data-lang="{lang}">{clock_static}</p>
+          <p class="live-contact">
+            <span>{contact_ask}</span>
+            <a class="live-contact-link" href="{contact}">{contact_link}</a>
+          </p>
+        </div>
+      </div>
+      <ul class="live-list">
+        <li class="live-none">{live_note}</li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="main" data-city="{city_attr}" data-lang="{lang}">
+    <div class="wrap">
+      <section class="city-bar" aria-labelledby="city-label">
+        <label class="city-field" for="city-select">
+          <span id="city-label">{city_label}</span>
+          <select id="city-select" data-city="{city_attr}" data-lang="{lang}" data-home="{home}" data-current-label="{city_current}">
+            <option value="{city_attr}" selected>{city_current}</option>
+          </select>
+        </label>
+        <p class="city-hint">{city_hint}</p>
+      </section>
+
+      <div class="stats" id="stats">
+{stats_html}
+      </div>
+
+{listings_html}
+
+      <section class="il-city-note">
+        <h2>{about_title}</h2>
+        <p>{about_w}</p>
+        <p>{about_verify}</p>
+        <p><a href="{resources}?q=food">{food_search}</a></p>
+        <div class="city-actions">
+          <a class="btn btn-primary" href="{contact}">{suggest}</a>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <p>
-        <span>{footer_note1}</span>
-        <span>{footer_note2}</span>
+        <span>{footer_note}</span>
+        <span>{footer_disclaimer}</span>
       </p>
       <p class="footer-social-label">{footer_follow}</p>
       <ul class="social-links social-links--footer" aria-label="{follow_aria}">
@@ -397,14 +582,16 @@ def page(m, dataset, lang):
         <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="{yt_aria}">{yt}</a></li>
       </ul>
       <p class="footer-links">
-        <a href="{home}">{footer_food}</a>
         <a href="{resources}">{nav_res}</a>
+        <a href="{about}">{nav_about}</a>
         <a href="{privacy}">{nav_privacy}</a>
         <a href="#top">{footer_top}</a>
       </p>
       <p class="copyright">{copyright}</p>
     </div>
   </footer>
+
+  <script src="{assets}/city-page.js"></script>
 </body>
 </html>
 """.format(
@@ -437,23 +624,30 @@ def page(m, dataset, lang):
         contact=p["contact"],
         en_active=en_active,
         es_active=es_active,
-        eyebrow=t["eyebrow"],
-        h1=esc(t["h1"].format(city=city)),
+        eyebrow=esc(t["eyebrow"].format(city=city)),
+        h1_html=t["h1_html"],
         lede=esc(lede),
-        callout_aria=t["callout_aria"],
-        callout=t["callout"],
-        records_html=records_html,
-        about_title=t["about_title"],
+        live_title=esc(t["live_title"]),
+        city_attr=city,
+        clock_static=esc(t["clock_static"]),
+        contact_ask=esc(t["contact_ask"]),
+        contact_link=esc(t["contact_link"]),
+        live_note=t["live_note"].format(city=city),
+        city_label=esc(t["city_label"]),
+        city_current=esc(t["city_current"].format(city=city)),
+        city_hint=esc(t["city_hint"].format(city=city)),
+        stats_html=stats_html,
+        listings_html=listings_html,
+        about_title=esc(t["about_title"]),
         about_w=about_w,
         about_verify=esc(t["about_verify"]),
-        food_search=t["food_search"],
+        food_search=esc(t["food_search"]),
         suggest=esc(t["suggest"].format(city=city)),
-        back=t["back"],
-        footer_note1=t["footer_note1"],
-        footer_note2=t["footer_note2"],
-        footer_follow=t["footer_follow"],
-        footer_food=t["footer_food"],
-        footer_top=t["footer_top"],
+        about_link=esc(t["about_link"]),
+        footer_note=esc(t["footer_note"]),
+        footer_disclaimer=esc(t["footer_disclaimer"]),
+        footer_follow=esc(t["footer_follow"]),
+        footer_top=esc(t["footer_top"]),
         copyright=esc(t["copyright"]),
     )
 
