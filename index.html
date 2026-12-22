@@ -38,6 +38,20 @@
     </div>
   </nav>
 
+  <section class="city-band" aria-labelledby="city-label">
+    <div class="wrap">
+      <div class="city-bar">
+        <label class="city-field" for="city-select">
+          <span id="city-label" data-i18n="city.label">Choose your city in Illinois (cities with 20,000+ residents)</span>
+          <select id="city-select">
+            <option value="Springfield" data-i18n="city.springfield">Springfield — food pantries listed below</option>
+          </select>
+        </label>
+        <p class="city-hint" data-i18n="city.hint">217 Cares lists food pantries in Springfield on this page. Pick another city to open its food pantry page.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="offline-bar" id="offline-bar" role="status" hidden>
     <span id="offline-text"></span>
     <button type="button" class="offline-retry" id="offline-retry" data-i18n="offline.retry">Retry</button>
@@ -102,16 +116,6 @@
 
   <main id="main">
     <div class="wrap">
-      <section class="city-bar" aria-labelledby="city-label">
-        <label class="city-field" for="city-select">
-          <span id="city-label" data-i18n="city.label">Choose your city in Illinois (cities with 20,000+ residents)</span>
-          <select id="city-select">
-            <option value="Springfield" data-i18n="city.springfield">Springfield — food pantries listed below</option>
-          </select>
-        </label>
-        <p class="city-hint" data-i18n="city.hint">217 Cares lists food pantries in Springfield on this page. Pick another city to open its food pantry page.</p>
-      </section>
-
       <div class="stats" id="stats"></div>
 
       <section class="cal-updates" id="calendar-updates" aria-labelledby="cal-updates-title" hidden>
@@ -246,8 +250,8 @@
     <p class="wrap empty" data-i18n="noscript">This page needs JavaScript to sort hours by day and by what's open now.</p>
   </noscript>
 
-  <script src="assets/emailjs-config.js?v=118"></script>
-  <script src="assets/report-send.js?v=118"></script>
+  <script src="assets/emailjs-config.js?v=119"></script>
+  <script src="assets/report-send.js?v=119"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

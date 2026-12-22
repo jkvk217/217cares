@@ -1673,6 +1673,48 @@ body.has-dialog { overflow: hidden; }
 .city-hint { flex: 1 1 260px; margin: 0 0 .35rem; font-size: .82rem; color: var(--muted); }
 .city-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
+/* City picker band at the top of the page, centred under the header */
+.city-band {
+  background: var(--mint);
+  border-bottom: 1px solid var(--line);
+  padding: .95rem 0 1rem;
+}
+.city-band .city-bar {
+  margin: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  text-align: center;
+}
+.city-band .city-field {
+  flex: 0 0 auto;
+  width: min(100%, 460px);
+  min-width: 0;
+}
+.city-band .city-field > span { text-align: center; color: var(--green); }
+.city-band .city-field select {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  text-align-last: center;
+  text-overflow: ellipsis;
+  background: var(--paper);
+  border: 2px solid var(--green-2);
+  box-shadow: 0 10px 24px -18px rgba(9, 22, 38, .55);
+  cursor: pointer;
+}
+.city-band .city-hint {
+  flex: 0 1 auto;
+  margin: 0;
+  max-width: 64ch;
+  text-align: center;
+}
+@media (max-width: 620px) {
+  .city-band { padding: .75rem 0 .8rem; }
+  .city-band .city-field > span { font-size: .72rem; }
+  .city-band .city-field select { font-size: 1rem; }
+}
+
 /* City pantry pages (pantries/<city>.html and es/pantries/<city>.html) */
 .live-none a {
   color: #fff;

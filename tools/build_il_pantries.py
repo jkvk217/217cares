@@ -497,6 +497,20 @@ def page(m, dataset, lang):
     </div>
   </nav>
 
+  <section class="city-band" aria-labelledby="city-label">
+    <div class="wrap">
+      <div class="city-bar">
+        <label class="city-field" for="city-select">
+          <span id="city-label">{city_label}</span>
+          <select id="city-select" data-city="{city_attr}" data-lang="{lang}" data-home="{home}" data-current-label="{city_current}">
+            <option value="{city_attr}" selected>{city_current}</option>
+          </select>
+        </label>
+        <p class="city-hint">{city_hint}</p>
+      </div>
+    </div>
+  </section>
+
   <header class="hero">
     <div class="wrap">
       <div class="hero-grid">
@@ -544,16 +558,6 @@ def page(m, dataset, lang):
 
   <main id="main" data-city="{city_attr}" data-lang="{lang}">
     <div class="wrap">
-      <section class="city-bar" aria-labelledby="city-label">
-        <label class="city-field" for="city-select">
-          <span id="city-label">{city_label}</span>
-          <select id="city-select" data-city="{city_attr}" data-lang="{lang}" data-home="{home}" data-current-label="{city_current}">
-            <option value="{city_attr}" selected>{city_current}</option>
-          </select>
-        </label>
-        <p class="city-hint">{city_hint}</p>
-      </section>
-
       <div class="stats" id="stats">
 {stats_html}
       </div>
