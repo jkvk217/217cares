@@ -1,0 +1,638 @@
+{
+  "dataset_name": "Illinois food pantry starter directory",
+  "population_reference": {
+    "date": "2025-07-01",
+    "source": "https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html",
+    "definition": "Incorporated cities, towns and villages with at least 20,000 residents"
+  },
+  "directory_source": "https://search.211illinois.org/search?query=BD-1800.2000&query_label=Food+Pantries&query_type=taxonomy",
+  "coverage": {
+    "municipalities": 121,
+    "municipalities_with_retrieved_records": 1,
+    "records": 1,
+    "source_results_reported": null,
+    "source_pages_retrieved": [],
+    "comprehensive": false,
+    "warning": "Partial extract. No recorded services in a city means no records were captured in this extract, not that no pantries exist. Records include some referrals, meal programs and specialty programs. Hours and eligibility are not independently verified; null means unavailable in retrieved listing."
+  },
+  "municipalities": [
+    {
+      "name": "Addison",
+      "population": 35758,
+      "records": []
+    },
+    {
+      "name": "Algonquin",
+      "population": 30824,
+      "records": []
+    },
+    {
+      "name": "Alton",
+      "population": 25013,
+      "records": [
+        {
+          "name": "Food Pantries | Crisis Food Center, Inc.",
+          "address": "21 East 6th Street, Alton, IL 62002",
+          "city": "Alton",
+          "state": "IL",
+          "phone": "(618) 462-8201",
+          "website": "https://www.facebook.com/p/Crisis-Food-Center-61558465467705/",
+          "service_type": "food_pantry",
+          "services": "Drive-up collection; five days of food for individuals or families in need.",
+          "hours": null,
+          "source_url": "https://search.211illinois.org/search?page=3&query=BD-1800.2000&query_label=Food+Pantries&query_type=taxonomy"
+        }
+      ]
+    },
+    {
+      "name": "Arlington Heights",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Aurora",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Bartlett",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Batavia",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Belleville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Belvidere",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Berwyn",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Bloomingdale",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Bloomington",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Blue Island",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Bolingbrook",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Buffalo Grove",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Burbank",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Calumet City",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Carbondale",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Carol Stream",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Carpentersville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Champaign",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Chicago",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Chicago Heights",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Cicero",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Collinsville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Crest Hill",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Crystal Lake",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Danville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Darien",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Decatur",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "DeKalb",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Des Plaines",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Dolton",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Downers Grove",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "East Moline",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "East Peoria",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Edwardsville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Elgin",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Elk Grove Village",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Elmhurst",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Elmwood Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Evanston",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Frankfort",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Freeport",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Galesburg",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Geneva",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Glen Ellyn",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Glendale Heights",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Glenview",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Granite City",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Grayslake",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Gurnee",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Hanover Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Highland Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Hoffman Estates",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Homer Glen",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Huntley",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Joliet",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Kankakee",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Lake in the Hills",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Lansing",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Libertyville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Lisle",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Lockport",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Lombard",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Loves Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Machesney Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Maywood",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "McHenry",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Melrose Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Moline",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Montgomery",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Morton Grove",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Mount Prospect",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Mundelein",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Naperville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "New Lenox",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Niles",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Normal",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "North Chicago",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Northbrook",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "O'Fallon",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Oak Forest",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Oak Lawn",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Oak Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Orland Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Oswego",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Palatine",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Park Forest",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Park Ridge",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Pekin",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Peoria",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Plainfield",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Quincy",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Rock Island",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Rockford",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Rolling Meadows",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Romeoville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Roselle",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Round Lake Beach",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Schaumburg",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Skokie",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "South Elgin",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "South Holland",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Springfield",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "St. Charles",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Streamwood",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Tinley Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Urbana",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Vernon Hills",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Villa Park",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Waukegan",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "West Chicago",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Westmont",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Wheaton",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Wheeling",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Wilmette",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Woodridge",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Woodstock",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Yorkville",
+      "population": null,
+      "records": []
+    },
+    {
+      "name": "Zion",
+      "population": null,
+      "records": []
+    }
+  ]
+}

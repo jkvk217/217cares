@@ -302,6 +302,18 @@ def main():
                "  <url><loc>%ses/privacy</loc></url>" % SITE]
     for pantry in data["pantries"]:
         sitemap.append("  <url><loc>%sp/%s</loc></url>" % (SITE, pantry["id"]))
+    il_path = os.path.join(ROOT, "data", "il_pantries.json")
+    if os.path.exists(il_path):
+        with open(il_path, encoding="utf-8") as fh:
+            il_data = json.load(fh)
+        slugs = [
+            re.sub(r"[^a-z0-9]+", "-", re.sub(r"['.]", "", m["name"].lower())).strip("-")
+            for m in il_data.get("municipalities", [])
+        ]
+        for slug in slugs:
+            sitemap.append("  <url><loc>%spantries/%s</loc></url>" % (SITE, slug))
+        for slug in slugs:
+            sitemap.append("  <url><loc>%ses/pantries/%s</loc></url>" % (SITE, slug))
     sitemap.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(sitemap) + "\n")

@@ -1671,32 +1671,56 @@ body.has-dialog { overflow: hidden; }
   box-shadow: 0 0 0 3px rgba(47, 122, 86, .18);
 }
 .city-hint { flex: 1 1 260px; margin: 0 0 .35rem; font-size: .82rem; color: var(--muted); }
-.city-panel {
-  margin: 1.2rem 0 2.4rem;
-  padding: 1.1rem 1.2rem;
-  background: var(--paper-2);
+.city-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* City pantry pages (pantries/<city>.html and es/pantries/<city>.html) */
+.il-city .doc-inner { max-width: 860px; margin-inline: auto; }
+.il-city-callout {
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.15rem;
+  background: var(--mint);
   border: 1px solid var(--line);
   border-left: 4px solid var(--green-2);
   border-radius: 14px;
 }
-.city-panel[hidden] { display: none; }
-.city-panel h2 { margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.45rem; }
-.city-panel p { margin: 0 0 .7rem; font-size: .92rem; color: #45524a; }
-.city-options { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .55rem; font-size: .9rem; }
-.city-options a { font-weight: 700; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-.city-options span { display: block; margin-top: .1rem; font-size: .82rem; color: var(--muted); }
-.city-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-
-body.city-other .live-bar,
-body.city-other .geo-bar,
-body.city-other .stats,
-body.city-other .cal-updates,
-body.city-other .controls,
-body.city-other .result-count,
-body.city-other #cards,
-body.city-other #week,
-body.city-other #empty,
-body.city-other .res-matches { display: none !important; }
+.doc .il-city-callout p { margin: 0; font-size: 1rem; }
+.doc .il-city-callout a { font-weight: 700; }
+.il-pantries { list-style: none; margin: 0 0 1.8rem; padding: 0; display: grid; gap: 1rem; }
+.il-pantry {
+  padding: 1.1rem 1.2rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.il-pantry h3 { margin: 0 0 .3rem; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
+.doc .il-pantry p { margin: 0 0 .45rem; font-size: 1rem; }
+.il-pantry-addr { font-weight: 600; }
+.il-pantry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
+.il-tag {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.doc .il-phone { font-weight: 700; }
+.doc .il-pantry-hours { font-size: .92rem; color: var(--muted); }
+.doc .il-pantry-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .6rem 0 0; font-size: .9rem; font-weight: 700; }
+.il-city-empty, .il-city-note {
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.2rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.il-city-note .city-actions { margin-top: .8rem; }
+.doc .btn { text-decoration: none; }
+.doc .btn-primary { color: #fff; }
+.doc .btn-ghost { color: var(--ink); }
 
 @media (max-width: 760px) {
   .site-nav .wrap { flex-wrap: wrap; gap: .15rem .4rem; padding-block: .45rem; }
