@@ -1,8 +1,7 @@
 """Make a compact link-preview banner from assets/og-preview.png.
 
-The white 1200x630 image is cropped to its content and placed, centred, on a
-1200x450 white canvas. The content stays inside the centre 1.91:1 area that
-Facebook shows for link previews.
+The white 1200x630 image is cropped to its content and placed, centred and
+compact, on a 1200x630 white canvas (Facebook's 1.91:1 preview shape).
 
 Run:  py -3.15-64 tools/make_og_preview.py
 """
@@ -12,9 +11,9 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "assets", "og-preview.png")
-OUT = os.path.join(ROOT, "assets", "og-preview-wide.png")
+OUT = os.path.join(ROOT, "assets", "og-preview-card.png")
 
-WIDTH, HEIGHT = 1200, 450
+WIDTH, HEIGHT = 1200, 630
 CONTENT_WIDTH = 760
 BAR_COLOR = (20, 80, 60)
 BAR_HEIGHT = 14
@@ -51,7 +50,7 @@ def main():
     canvas.paste(block, (x, y))
     canvas.paste(Image.new("RGB", (WIDTH, BAR_HEIGHT), BAR_COLOR), (0, HEIGHT - BAR_HEIGHT))
     canvas.save(OUT)
-    print("og-preview-wide.png: %dx%d, content at x=%d..%d y=%d..%d" %
+    print("og-preview-card.png: %dx%d, content at x=%d..%d y=%d..%d" %
           (WIDTH, HEIGHT, x, x + block.width, y, y + block.height))
 
 
