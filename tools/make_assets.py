@@ -40,7 +40,12 @@ def make_icons():
     canvas = Image.new("RGB", (512, 512), CREAM)
     canvas.paste(safe, ((512 - 410) // 2, (512 - 410) // 2))
     canvas.save(os.path.join(ROOT, "assets", "icon-maskable-512.png"))
-    print("icons: icon-192.png, icon-512.png, icon-maskable-512.png")
+
+    # Browser favicons and the phone home-screen icon use the plain logo.
+    logo.resize((192, 192), Image.LANCZOS).save(os.path.join(ROOT, "assets", "favicon-192.png"))
+    logo.resize((32, 32), Image.LANCZOS).save(os.path.join(ROOT, "assets", "favicon-32.png"))
+    logo.resize((180, 180), Image.LANCZOS).save(os.path.join(ROOT, "assets", "apple-touch-icon.png"))
+    print("icons: icon-192.png, icon-512.png, icon-maskable-512.png, favicons, apple-touch-icon")
 
 
 def save_qr(url, path, scale=10):

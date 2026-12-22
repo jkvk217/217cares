@@ -3,8 +3,7 @@ import os
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", ".cloud-attachments",
-                   "3aed1d19814410f888600c49756433ad41eccfe5f7b5fb5ef72cc4c4dcec507a.webp")
+SRC = os.path.join(HERE, "..", "assets", "logo.png")
 
 DENSITIES = [("mdpi", 1.0), ("hdpi", 1.5), ("xhdpi", 2.0), ("xxhdpi", 3.0), ("xxxhdpi", 4.0)]
 
