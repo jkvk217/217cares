@@ -12,7 +12,7 @@ import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
-COPY = ["assets", "data", "cal", "qr", "p", "pantries", "es"]
+COPY = ["assets", "data", "cal", "qr", "p", "pantries", "resources", "es"]
 FILES = [
     "index.html",
     "about.html",

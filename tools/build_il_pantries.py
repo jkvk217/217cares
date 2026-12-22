@@ -342,14 +342,18 @@ def page(m, dataset, lang):
     co = dataset.get("coverage") or {}
 
     if lang == "en":
+        base = "../resources" if slug == "springfield" else "../resources/%s" % slug
         p = {
-            "assets": "../assets", "home": "../", "resources": "../resources",
+            "assets": "../assets", "home": "../", "resources": base,
+            "resources_q": base + "?q=food",
             "about": "../about", "privacy": "../privacy",
             "contact": "../?city=%s#contact" % quote(name, safe=""),
         }
     else:
+        base = "../../resources" if slug == "springfield" else "../../resources/%s" % slug
         p = {
-            "assets": "../../assets", "home": "../../", "resources": "../../resources",
+            "assets": "../../assets", "home": "../../", "resources": base + "?lang=es",
+            "resources_q": base + "?lang=es&q=food",
             "about": "../about", "privacy": "../privacy",
             "contact": "../../?city=%s#contact" % quote(name, safe=""),
         }
@@ -568,7 +572,7 @@ def page(m, dataset, lang):
         <h2>{about_title}</h2>
         <p>{about_w}</p>
         <p>{about_verify}</p>
-        <p><a href="{resources}?q=food">{food_search}</a></p>
+        <p><a href="{resources_q}">{food_search}</a></p>
         <div class="city-actions">
           <a class="btn btn-primary" href="{contact}">{suggest}</a>
         </div>
@@ -625,6 +629,7 @@ def page(m, dataset, lang):
         yt=YT_SVG,
         home=p["home"],
         resources=p["resources"],
+        resources_q=p["resources_q"],
         about=p["about"],
         privacy=p["privacy"],
         contact=p["contact"],

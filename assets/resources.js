@@ -10,6 +10,29 @@
 
   var LANG_KEY = "217cares.lang";
   var EMAIL = "217cares@gmail.com";
+  var IL_CITIES = [
+    "Addison", "Algonquin", "Alton", "Arlington Heights", "Aurora", "Bartlett", "Batavia",
+    "Belleville", "Belvidere", "Berwyn", "Bloomingdale", "Bloomington", "Blue Island",
+    "Bolingbrook", "Buffalo Grove", "Burbank", "Calumet City", "Carbondale", "Carol Stream",
+    "Carpentersville", "Champaign", "Chicago", "Chicago Heights", "Cicero", "Collinsville",
+    "Crest Hill", "Crystal Lake", "Danville", "Darien", "Decatur", "DeKalb", "Des Plaines",
+    "Dolton", "Downers Grove", "East Moline", "East Peoria", "Edwardsville", "Elgin",
+    "Elk Grove Village", "Elmhurst", "Elmwood Park", "Evanston", "Frankfort", "Freeport",
+    "Galesburg", "Geneva", "Glen Ellyn", "Glendale Heights", "Glenview", "Granite City",
+    "Grayslake", "Gurnee", "Hanover Park", "Highland Park", "Hoffman Estates",
+    "Homer Glen", "Huntley", "Joliet", "Kankakee", "Lake in the Hills", "Lansing",
+    "Libertyville", "Lisle", "Lockport", "Lombard", "Loves Park", "Machesney Park",
+    "Maywood", "McHenry", "Melrose Park", "Moline", "Montgomery", "Morton Grove",
+    "Mount Prospect", "Mundelein", "Naperville", "New Lenox", "Niles", "Normal",
+    "North Chicago", "Northbrook", "O'Fallon", "Oak Forest", "Oak Lawn", "Oak Park",
+    "Orland Park", "Oswego", "Palatine", "Park Forest", "Park Ridge", "Pekin", "Peoria",
+    "Plainfield", "Quincy", "Rock Island", "Rockford", "Rolling Meadows", "Romeoville",
+    "Roselle", "Round Lake Beach", "Schaumburg", "Skokie", "South Elgin", "South Holland",
+    "Springfield", "St. Charles", "Streamwood", "Tinley Park", "Urbana", "Vernon Hills",
+    "Villa Park", "Waukegan", "West Chicago", "Westmont", "Wheaton", "Wheeling", "Wilmette",
+    "Woodridge", "Woodstock", "Yorkville", "Zion"
+  ];
+  var currentCity = "Springfield";
 
   var T = {
     en: {
@@ -33,6 +56,9 @@
       "res.lede": "Practical help for hard moments — housing, recovery, health, legal aid, veterans, seniors, youth, and more. Search in your own words, filter by what you need, or call one of the emergency numbers below.",
       "res.disclaimer": "217 Cares is an independent informational resource directory. It is not an emergency service, healthcare provider, or legal advisor. A listing is not an endorsement and does not mean an organization is affiliated with 217 Cares.",
       "res.foodLink": "Looking for food? Open Food Resources",
+      "city.label": "Choose your city in Illinois (cities with 20,000+ residents)",
+      "city.hint": "217 Cares lists community resources for Springfield on this page. Pick another city to open its resources page.",
+      "city.current": "{city} — community resources listed below",
       "res.safetyNote": "If you are in immediate danger, call 911. If someone checks your phone or computer, use a safer device when you can. Quick exit leaves this site at once, but it does not erase your browsing history. Close this tab and clear your history if you need to.",
       "res.searchLabel": "Search community resources",
       "res.searchPlaceholder": "Try “I need rehab” or “help with rent”…",
@@ -64,6 +90,7 @@
       "chip.emergency": "Emergency help",
       "chip.affordable": "Free or low-cost",
       "chip.local": "Local",
+      "chip.regional": "Regional",
       "chip.statewide": "Statewide",
       "chip.national": "Nationwide",
       "chip.in-person": "In person",
@@ -81,6 +108,11 @@
       "card.access": "Walk-in or appointment",
       "card.accessibility": "Accessibility",
       "card.verified": "Last verified {date}",
+      "card.sourceDate": "Source checked {date}",
+      "scope.local": "Local",
+      "scope.regional": "Regional",
+      "scope.statewide": "Statewide",
+      "scope.national": "Nationwide",
       "card.source": "Source",
       "card.report": "Report incorrect information",
       "card.emergency": "Emergency help",
@@ -138,6 +170,9 @@
       "res.lede": "Ayuda práctica para momentos difíciles: vivienda, recuperación, salud, ayuda legal, veteranos, personas mayores, jóvenes y más. Busca con tus propias palabras, filtra según lo que necesitas o llama a uno de los números de emergencia.",
       "res.disclaimer": "217 Cares es un directorio informativo independiente de recursos. No es un servicio de emergencia, un proveedor de salud ni un asesor legal. Incluir una organización no es un respaldo ni significa que esté afiliada a 217 Cares.",
       "res.foodLink": "¿Buscas comida? Abre Recursos de comida",
+      "city.label": "Elige tu ciudad en Illinois (ciudades con 20,000+ residentes)",
+      "city.hint": "217 Cares incluye recursos comunitarios para Springfield en esta página. Elige otra ciudad para abrir su página de recursos.",
+      "city.current": "{city} — recursos comunitarios abajo",
       "res.safetyNote": "Si estás en peligro inmediato, llama al 911. Si alguien revisa tu teléfono o computadora, usa un dispositivo más seguro cuando puedas. La salida rápida abandona este sitio de inmediato, pero no borra tu historial de navegación. Cierra esta pestaña y borra tu historial si es necesario.",
       "res.searchLabel": "Buscar recursos comunitarios",
       "res.searchPlaceholder": "Prueba “necesito rehabilitación” o “ayuda con la renta”…",
@@ -169,6 +204,7 @@
       "chip.emergency": "Ayuda de emergencia",
       "chip.affordable": "Gratis o bajo costo",
       "chip.local": "Local",
+      "chip.regional": "Regional",
       "chip.statewide": "Estatal",
       "chip.national": "Nacional",
       "chip.in-person": "En persona",
@@ -186,6 +222,11 @@
       "card.access": "Sin cita o con cita",
       "card.accessibility": "Accesibilidad",
       "card.verified": "Última verificación: {date}",
+      "card.sourceDate": "Fuente consultada {date}",
+      "scope.local": "Local",
+      "scope.regional": "Regional",
+      "scope.statewide": "Estatal",
+      "scope.national": "Nacional",
       "card.source": "Fuente",
       "card.report": "Reportar información incorrecta",
       "card.emergency": "Ayuda de emergencia",
@@ -239,7 +280,8 @@
   var lastOpener = null;
 
   function t(key, vars) {
-    var s = (T[lang] && T[lang][key]) || T.en[key] || key;
+    var custom = DATA && DATA.strings && DATA.strings[lang] && DATA.strings[lang][key];
+    var s = custom != null ? custom : ((T[lang] && T[lang][key]) || T.en[key] || key);
     if (vars) {
       Object.keys(vars).forEach(function (k) {
         s = s.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]);
@@ -255,6 +297,69 @@
     return node;
   }
 
+  function unknownText() {
+    if (DATA && DATA.meta) {
+      var u = lang === "es" ? DATA.meta.unknownEs : DATA.meta.unknown;
+      if (u) return u;
+    }
+    return t("card.unknown");
+  }
+
+  /* ---------------- city picker ---------------- */
+
+  function citySlug(name) {
+    return String(name || "").toLowerCase()
+      .replace(/['.]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function resourcesPageUrl(name) {
+    var slug = citySlug(name || "Springfield");
+    return slug === "springfield" ? "/resources" : "/resources/" + slug;
+  }
+
+  function foodPageUrl(name) {
+    return (lang === "es" ? "/es/pantries/" : "/pantries/") + citySlug(name || "Springfield");
+  }
+
+  function labelCityOption() {
+    var select = document.getElementById("city-select");
+    if (!select || select.selectedIndex < 0) return;
+    select.options[select.selectedIndex].textContent = t("city.current", { city: currentCity });
+  }
+
+  function bindCity() {
+    var select = document.getElementById("city-select");
+    if (!select) return;
+    var main = document.getElementById("main");
+    currentCity = select.getAttribute("data-city") || (main && main.getAttribute("data-city")) || "Springfield";
+    var names = IL_CITIES.slice();
+    if (names.indexOf(currentCity) === -1) names.unshift(currentCity);
+    select.innerHTML = "";
+    names.forEach(function (name) {
+      var opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name === currentCity ? t("city.current", { city: name }) : name;
+      if (name === currentCity) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.value = currentCity;
+    select.addEventListener("change", function () {
+      var name = select.value;
+      if (!name || name === currentCity) return;
+      window.location.href = resourcesPageUrl(name);
+    });
+  }
+
+  function updateFoodLinks() {
+    if (!DATA || !DATA.city) return;
+    var href = foodPageUrl(DATA.city.name);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-food-link]"), function (a) {
+      a.setAttribute("href", href);
+    });
+  }
+
   function nrm(s) {
     return String(s || "").toLowerCase()
       .normalize ? String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -266,6 +371,10 @@
   function compact(s) { return nrm(s).replace(/'/g, ""); }
 
   function readLang() {
+    try {
+      var asked = new URLSearchParams(location.search).get("lang");
+      if (asked === "es" || asked === "en") { saveLang(asked); return asked; }
+    } catch (e) { /* ignore */ }
     try {
       var stored = localStorage.getItem(LANG_KEY);
       if (stored === "es" || stored === "en") return stored;
@@ -291,9 +400,12 @@
   }
 
   function costText(r) {
-    var base = r.cost === "free" || r.cost === "low-cost" ? t("cost." + r.cost) : t("card.unknown");
-    if (r.costNote) return base + " — " + r.costNote;
-    return base;
+    if (r.cost === "free" || r.cost === "low-cost") {
+      var base = t("cost." + r.cost);
+      return r.costNote ? base + " — " + r.costNote : base;
+    }
+    if (r.costNote) return r.costNote;
+    return unknownText();
   }
 
   function telHref(phone) {
@@ -302,6 +414,8 @@
 
   function applyStatic() {
     document.documentElement.lang = lang;
+    labelCityOption();
+    updateFoodLinks();
     document.title = t("res.pageTitle");
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (node) {
       var value = t(node.getAttribute("data-i18n"));
@@ -372,6 +486,7 @@
     { id: "emergency", key: "chip.emergency" },
     { id: "affordable", key: "chip.affordable" },
     { id: "local", key: "chip.local", group: "scopes", value: "local" },
+    { id: "regional", key: "chip.regional", group: "scopes", value: "regional" },
     { id: "statewide", key: "chip.statewide", group: "scopes", value: "statewide" },
     { id: "national", key: "chip.national", group: "scopes", value: "national" },
     { id: "in-person", key: "chip.in-person", group: "methods", value: "in-person" },
@@ -467,12 +582,16 @@
   function parseArea(value) {
     var z = String(value || "").trim();
     if (!z) return { kind: "" };
+    if (DATA && DATA.city) return { kind: "text", text: nrm(z) };
     if (/^\d{5}$/.test(z)) return { kind: "zip", zip: z };
     return { kind: "text", text: nrm(z) };
   }
 
   function matchArea(r, ai) {
     if (!ai.kind) return true;
+    if (DATA && DATA.city) {
+      return ai.text ? r._hay.indexOf(ai.text) !== -1 : true;
+    }
     if (ai.kind === "zip") {
       var list = DATA.areas[r.zipsKey] || [];
       if (list.indexOf("US") !== -1) return true;
@@ -488,7 +607,7 @@
   function renderAreaNote(ai) {
     var note = els.areaNote;
     if (!note) return;
-    if (ai.kind !== "zip") { note.hidden = true; return; }
+    if ((DATA && DATA.city) || ai.kind !== "zip") { note.hidden = true; return; }
     var inSangamon = (DATA.areas.sangamon || []).indexOf(ai.zip) !== -1;
     var inIL = ai.zip.charAt(0) === "6";
     if (inSangamon) { note.hidden = true; return; }
@@ -552,7 +671,7 @@
       if (value) {
         dd.textContent = value;
       } else {
-        dd.textContent = t("card.unknown");
+        dd.textContent = unknownText();
         dd.className = "is-unknown";
       }
     });
@@ -574,6 +693,10 @@
     card.appendChild(head);
 
     var tags = el("div", "tags res-tags");
+    var scopeLabel = t("scope." + r.scope);
+    if (scopeLabel && scopeLabel !== "scope." + r.scope) {
+      tags.appendChild(el("span", "tag tag--scope", scopeLabel));
+    }
     r.categories.forEach(function (id) {
       var b = el("button", "tag tag--cat", catName(id));
       b.type = "button";
@@ -587,7 +710,7 @@
     });
     card.appendChild(tags);
 
-    card.appendChild(el("p", "res-desc", lang === "es" ? r.descriptionEs : r.description));
+    card.appendChild(el("p", "res-desc", lang === "es" ? (r.descriptionEs || r.description) : r.description));
 
     var dl = el("dl", "res-facts");
     factRow(dl, "card.phone", function (dd) {
@@ -597,7 +720,7 @@
         dd.appendChild(a);
         if (r.phoneNote) dd.appendChild(el("span", "res-phone-note", " · " + r.phoneNote));
       } else {
-        dd.textContent = t("card.unknown");
+        dd.textContent = unknownText();
         dd.className = "is-unknown";
       }
     });
@@ -607,7 +730,7 @@
         a.href = "mailto:" + r.email;
         dd.appendChild(a);
       } else {
-        dd.textContent = t("card.unknown");
+        dd.textContent = unknownText();
         dd.className = "is-unknown";
       }
     });
@@ -615,7 +738,7 @@
       if (r.website) {
         dd.appendChild(extLink(r.website, t("card.visit")));
       } else {
-        dd.textContent = t("card.unknown");
+        dd.textContent = unknownText();
         dd.className = "is-unknown";
       }
     });
@@ -630,7 +753,9 @@
     card.appendChild(dl);
 
     var meta = el("div", "card-meta");
-    meta.appendChild(el("span", "checked", t("card.verified", { date: r.verified })));
+    var dateText = r.verified ? t("card.verified", { date: r.verified })
+      : (r.sourceChecked ? t("card.sourceDate", { date: r.sourceChecked }) : "");
+    if (dateText) meta.appendChild(el("span", "checked", dateText));
     var actions = el("span", "res-meta-actions");
     if (r.sourceUrl) actions.appendChild(extLink(r.sourceUrl, t("card.source"), "res-source"));
     var rep = el("button", "report-link", t("card.report"));
@@ -793,7 +918,7 @@
   /* ---------------- future content: articles, stories, videos ---------------- */
 
   function loadExtra() {
-    fetch("data/content.json", { cache: "no-store" }).then(function (r) {
+    fetch("/data/content.json", { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (content) {
@@ -868,6 +993,7 @@
   }
 
   function bind() {
+    bindCity();
     Array.prototype.forEach.call(document.querySelectorAll(".lang-switch button"), function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
     });
@@ -910,15 +1036,17 @@
     bindDialog();
     bind();
     applyStatic();
-    fetch("data/resources.json", { cache: "no-store" }).then(function (r) {
+    var mainEl = document.getElementById("main");
+    var dataUrl = (mainEl && mainEl.getAttribute("data-resources-src")) || "data/resources.json";
+    fetch(dataUrl, { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {
       DATA = data;
       DATA.resources.forEach(function (r) {
         r._hay = nrm([
-          r.name, r.description, r.descriptionEs, r.area, r.address,
-          costText(r), catNames(r, "en"), catNames(r, "es")
+          r.name, r.description, r.descriptionEs || "", r.area, r.address,
+          r.phone || "", costText(r), catNames(r, "en"), catNames(r, "es")
         ].join(" "));
       });
       readQuery();

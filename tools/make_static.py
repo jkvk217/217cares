@@ -314,6 +314,9 @@ def main():
             sitemap.append("  <url><loc>%spantries/%s</loc></url>" % (SITE, slug))
         for slug in slugs:
             sitemap.append("  <url><loc>%ses/pantries/%s</loc></url>" % (SITE, slug))
+        for slug in slugs:
+            if slug != "springfield":
+                sitemap.append("  <url><loc>%sresources/%s</loc></url>" % (SITE, slug))
     sitemap.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(sitemap) + "\n")
