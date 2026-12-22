@@ -1,0 +1,138 @@
+{
+  "updated": "2026-12-21",
+  "note": "National US help lines and sites. Each one was checked against its official site on the date in lastChecked. The script writer may only use these resources, and validate.py blocks any phone number or link that is not in this file.",
+  "resources": [
+    {
+      "id": "211",
+      "name": "211",
+      "how": ["Call 211"],
+      "phone": "211",
+      "text": "",
+      "url": "https://www.211.org",
+      "tags": ["food", "housing", "money", "utilities", "mental-health", "local"],
+      "note": "Free, private referral line for local help with food, housing, bills, and more. Available in many languages.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.211.org"
+    },
+    {
+      "id": "988",
+      "name": "988 Suicide & Crisis Lifeline",
+      "how": ["Call or text 988", "Chat at 988lifeline.org"],
+      "phone": "988",
+      "text": "Text 988",
+      "url": "https://988lifeline.org",
+      "tags": ["crisis", "mental-health"],
+      "note": "Free, private support 24 hours a day for emotional distress or a mental health crisis. For veterans, dial 988 then press 1.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.fcc.gov/consumers/guides/988-suicide-crisis-lifeline"
+    },
+    {
+      "id": "crisistextline",
+      "name": "Crisis Text Line",
+      "how": ["Text HOME to 741741"],
+      "phone": "",
+      "text": "Text HOME to 741741",
+      "url": "https://www.crisistextline.org",
+      "tags": ["crisis", "mental-health"],
+      "note": "Free, 24/7 text support with a trained crisis counselor.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.crisistextline.org"
+    },
+    {
+      "id": "samhsa",
+      "name": "SAMHSA National Helpline",
+      "how": ["Call 1-800-662-4357"],
+      "phone": "1-800-662-4357",
+      "text": "",
+      "url": "https://www.samhsa.gov/find-help/national-helpline",
+      "tags": ["mental-health", "substance-use"],
+      "note": "Free, private treatment referral and information service, 24 hours a day, in English and Spanish. Also findtreatment.gov.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.samhsa.gov/find-help/national-helpline"
+    },
+    {
+      "id": "veterans",
+      "name": "Veterans Crisis Line",
+      "how": ["Dial 988, then press 1", "Text 838255"],
+      "phone": "988",
+      "text": "Text 838255",
+      "url": "https://www.veteranscrisisline.net",
+      "tags": ["crisis", "mental-health", "veterans"],
+      "note": "Support for veterans, service members, and their families. Dial 988 and press 1, or text 838255.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.veteranscrisisline.net"
+    },
+    {
+      "id": "dvhotline",
+      "name": "National Domestic Violence Hotline",
+      "how": ["Call 1-800-799-7233", "Text START to 88788"],
+      "phone": "1-800-799-7233",
+      "text": "Text START to 88788",
+      "url": "https://www.thehotline.org",
+      "tags": ["safety", "crisis", "housing"],
+      "note": "Free, private help 24/7. Call 911 if you are in immediate danger.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.thehotline.org"
+    },
+    {
+      "id": "feedingamerica",
+      "name": "Feeding America",
+      "how": ["Visit feedingamerica.org"],
+      "phone": "",
+      "text": "",
+      "url": "https://www.feedingamerica.org/find-your-local-foodbank",
+      "tags": ["food"],
+      "note": "Find a local food pantry or food bank by ZIP code.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.feedingamerica.org/find-your-local-foodbank"
+    },
+    {
+      "id": "findhelp",
+      "name": "FindHelp",
+      "how": ["Visit findhelp.org"],
+      "phone": "",
+      "text": "",
+      "url": "https://www.findhelp.org",
+      "tags": ["food", "housing", "money", "utilities"],
+      "note": "Free, private search for local programs for food, rent, utilities, and more.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.findhelp.org"
+    },
+    {
+      "id": "hud",
+      "name": "HUD Homeless Assistance",
+      "how": ["Visit hud.gov/homeless"],
+      "phone": "",
+      "text": "",
+      "url": "https://www.hud.gov/homeless",
+      "tags": ["housing"],
+      "note": "Official HUD page for emergency shelter and housing help.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.hud.gov/homeless"
+    },
+    {
+      "id": "benefits",
+      "name": "USA.gov Benefits Finder",
+      "how": ["Visit usa.gov/benefits"],
+      "phone": "",
+      "text": "",
+      "url": "https://www.usa.gov/benefits",
+      "tags": ["money", "food", "utilities"],
+      "note": "Official finder for government benefits you may qualify for.",
+      "lastChecked": "2026-12-21",
+      "source": "https://www.usa.gov/benefits"
+    },
+    {
+      "id": "site",
+      "name": "Illinois Help Network",
+      "how": ["Visit 217cares.freebuff.site"],
+      "phone": "",
+      "text": "",
+      "url": "https://217cares.freebuff.site",
+      "tags": ["food", "local"],
+      "note": "Food pantry and free meal list for Springfield, Illinois, sorted by what is open now.",
+      "lastChecked": "2026-12-21",
+      "source": "https://217cares.freebuff.site"
+    }
+  ]
+}

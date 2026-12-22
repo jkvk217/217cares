@@ -1,0 +1,76 @@
+name: YouTube Shorts build
+
+# Builds one short film from the next unused topic in youtube/topics.json.
+# It does NOT upload: upload needs the channel owner's approval and browser
+# sign-in in the local studio (youtube/server.py). The finished files are kept
+# as a workflow artifact for manual upload or review.
+# See notes/youtube-setup.md.
+
+on:
+  schedule:
+    - cron: "0 15 * * 2,4,6"   # Tue, Thu, Sat at 9:00 Central (15:00 UTC)
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic id (blank = next unused topic in rotation)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-shorts
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install tools
+        run: pip install --quiet edge-tts pillow google-api-python-client google-auth-oauthlib
+
+      - name: Write scripts
+        id: make
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          if [ -n "$TOPIC" ]; then
+            OUT=$(python youtube/pipeline.py new "$TOPIC")
+          else
+            OUT=$(python youtube/pipeline.py new)
+          fi
+          echo "$OUT"
+          PID=$(printf '%s\n' "$OUT" | sed -n 's/^Project id: //p' | tail -1)
+          if [ -z "$PID" ]; then echo "No project id was printed."; exit 1; fi
+          echo "pid=$PID" >> "$GITHUB_OUTPUT"
+          python youtube/pipeline.py produce "$PID"
+
+      - name: Save topic progress
+        run: |
+          if git diff --quiet -- youtube/state.json; then exit 0; fi
+          git config user.name "Illinois Help Network bot"
+          git config user.email "217cares@gmail.com"
+          git add youtube/state.json
+          git commit -m "Update YouTube topic progress"
+          git push
+
+      - name: Keep the finished video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-video
+          path: |
+            youtube/projects/${{ steps.make.outputs.pid }}/video.mp4
+            youtube/projects/${{ steps.make.outputs.pid }}/thumbnail.jpg
+          if-no-files-found: warning
+          retention-days: 14
