@@ -14,7 +14,7 @@ import json
 import os
 import re
 import sys
-from urllib.parse import quote, quote_plus
+from urllib.parse import quote, quote_plus, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "il_pantries.json")
@@ -42,10 +42,15 @@ WARNING_EN = (
     "unavailable in retrieved listing."
 )
 WARNING_ES = (
-    "Extracto parcial. Si una ciudad no tiene registros, no significa que no haya despensas: "
-    "solo quiere decir que no aparecieron en esta consulta. Los registros incluyen algunas "
-    "referencias, programas de comidas y programas especiales. 217 Cares no verifica los "
-    "horarios ni la elegibilidad; «sin datos» significa que no aparecía en la lista consultada."
+    "Combinación del extracto inicial y un suplemento investigado. Todas las ciudades "
+    "incluidas tienen al menos una opción publicada de ayuda con comida, pero esto no es un "
+    "censo completo de despensas. 217 Cares no ha confirmado de forma independiente ningún "
+    "registro. Verifica los horarios, la elegibilidad y la dirección física antes de viajar. "
+    "Algunos programas están en ciudades cercanas y sirven específicamente a la ciudad de "
+    "esta página; record.city es la ciudad donde se reparte la comida. Los programas que "
+    "aparecen en varias ciudades pueden repetirse en más de una página. «Sin datos» significa "
+    "que la información no estaba disponible o era contradictoria. Algunas entradas son "
+    "programas de alimentos especiales, comidas, referencias o microdespensas."
 )
 
 LANG = {
@@ -143,9 +148,20 @@ LANG = {
 
 SERVICE = {
     "food_pantry": ("Food pantry", "Despensa de alimentos"),
+    "senior_food_program": ("Senior food program", "Programa de alimentos para personas mayores"),
+    "specialized_food_program": ("Specialized food program", "Programa de alimentos especializado"),
+    "free_store": ("Free store", "Tienda gratis"),
+    "prepared_meal": ("Prepared meals", "Comidas preparadas"),
     "meal_program": ("Meal program", "Programa de comidas"),
     "meal_site": ("Meal site", "Sitio de comidas"),
+    "outdoor_grocery_distribution": ("Outdoor grocery distribution", "Distribución de comestibles al aire libre"),
+    "wellness_center_food_access": ("Food access at a wellness center", "Acceso a alimentos en un centro de bienestar"),
+    "community_services_food_access": ("Food access at community services", "Acceso a alimentos en servicios comunitarios"),
+    "support_services_food_access": ("Food access at support services", "Acceso a alimentos en servicios de apoyo"),
+    "veteran_food_program": ("Veteran food program", "Programa de alimentos para veteranos"),
+    "supplemental_goods": ("Supplemental goods", "Productos suplementarios"),
     "referral": ("Referral", "Referencia"),
+    "directory": ("Directory", "Directorio"),
     "specialty_program": ("Specialty program", "Programa especial"),
     "food_distribution": ("Food distribution", "Distribución de comida"),
 }
@@ -176,6 +192,16 @@ def tel_href(phone):
         elif len(digits) == 11 and digits.startswith("1"):
             digits = "+" + digits
     return "tel:" + digits
+
+
+def source_label(url, lang):
+    host = urlparse(url).netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if host.endswith("211illinois.org"):
+        host = "211 Illinois"
+    label = "Source" if lang == "en" else "Fuente"
+    return "%s: %s ↗" % (label, host) if host else "%s ↗" % label
 
 
 def service_label(value, lang):
@@ -228,7 +254,7 @@ def record_html(rec, lang):
     if re.match(r"^https?://", src):
         links.append(
             '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
-            % (esc(src), t["source"])
+            % (esc(src), esc(source_label(src, lang)))
         )
     parts.append('<p class="il-pantry-links">%s</p>' % " ".join(links))
     return '<li class="il-pantry">\n%s\n</li>' % "\n".join(parts)
