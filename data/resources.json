@@ -1,0 +1,2829 @@
+{
+  "meta": {
+    "title": "Community Resources & Support",
+    "titleEs": "Recursos y apoyo comunitario",
+    "region": "Springfield & Sangamon County, Illinois",
+    "regionEs": "Springfield y el condado de Sangamon, Illinois",
+    "lastUpdated": "2026-12-21",
+    "reportEmail": "217cares@gmail.com",
+    "message": "Whatever you're going through, you don't have to navigate it alone. 217 Cares is here to help you find resources, direction, and hope.",
+    "messageEs": "Pase lo que pase, no tienes que enfrentarlo solo. 217 Cares está aquí para ayudarte a encontrar recursos, dirección y esperanza.",
+    "disclaimer": "217 Cares is an independent informational resource directory. It is not an emergency service, healthcare provider, or legal advisor. A listing is not an endorsement and does not mean an organization is affiliated with 217 Cares.",
+    "disclaimerEs": "217 Cares es un directorio informativo independiente de recursos. No es un servicio de emergencia, un proveedor de salud ni un asesor legal. Incluir una organización no es un respaldo ni significa que esté afiliada a 217 Cares.",
+    "safetyNote": "If you are in immediate danger, call 911. If someone checks your phone or computer, use a safer device when you can. Quick exit leaves this site at once, but it does not erase your browsing history. Close this tab and clear your history if you need to.",
+    "safetyNoteEs": "Si estás en peligro inmediato, llama al 911. Si alguien revisa tu teléfono o computadora, usa un dispositivo más seguro cuando puedas. La salida rápida abandona este sitio de inmediato, pero no borra tu historial de navegación. Cierra esta pestaña y borra tu historial si es necesario.",
+    "verificationNote": "Each listing shows the date it was last checked against its source. Visitor reports go to 217cares@gmail.com and are reviewed by a volunteer before anything is published.",
+    "verificationNoteEs": "Cada entrada muestra la fecha en que se revisó por última vez con su fuente. Los reportes de visitantes llegan a 217cares@gmail.com y un voluntario los revisa antes de publicar cualquier cambio.",
+    "unknown": "Contact provider for details",
+    "unknownEs": "Comuníquese con el proveedor para más detalles"
+  },
+  "areas": {
+    "sangamon": [
+      "62701",
+      "62702",
+      "62703",
+      "62704",
+      "62707",
+      "62711",
+      "62712",
+      "62530",
+      "62545",
+      "62561",
+      "62563",
+      "62615",
+      "62670",
+      "62677",
+      "62684",
+      "62693"
+    ],
+    "illinois": [
+      "IL"
+    ],
+    "us": [
+      "US"
+    ]
+  },
+  "categories": [
+    {
+      "id": "addiction",
+      "en": "Substance Abuse & Addiction Recovery",
+      "es": "Abuso de sustancias y recuperación de adicciones"
+    },
+    {
+      "id": "mental-health",
+      "en": "Mental Health & Suicide Prevention",
+      "es": "Salud mental y prevención del suicidio"
+    },
+    {
+      "id": "housing",
+      "en": "Housing & Homelessness",
+      "es": "Vivienda y personas sin hogar"
+    },
+    {
+      "id": "domestic-violence",
+      "en": "Domestic Violence & Sexual Assault",
+      "es": "Violencia doméstica y agresión sexual"
+    },
+    {
+      "id": "rent-utility",
+      "en": "Rent & Utility Assistance",
+      "es": "Ayuda con alquiler y servicios"
+    },
+    {
+      "id": "financial",
+      "en": "Financial Hardship & Government Benefits",
+      "es": "Dificultades económicas y beneficios del gobierno"
+    },
+    {
+      "id": "medical",
+      "en": "Medical, Dental & Prescription Assistance",
+      "es": "Ayuda médica, dental y de medicamentos"
+    },
+    {
+      "id": "employment",
+      "en": "Employment & Job Training",
+      "es": "Empleo y capacitación laboral"
+    },
+    {
+      "id": "legal",
+      "en": "Legal Aid & Civil Rights",
+      "es": "Ayuda legal y derechos civiles"
+    },
+    {
+      "id": "reentry",
+      "en": "Criminal Justice, Reentry & Expungement",
+      "es": "Justicia penal, reingreso y eliminación de antecedentes"
+    },
+    {
+      "id": "transportation",
+      "en": "Transportation Assistance",
+      "es": "Ayuda con el transporte"
+    },
+    {
+      "id": "disability",
+      "en": "Disability & Accessibility Services",
+      "es": "Servicios para personas con discapacidad y accesibilidad"
+    },
+    {
+      "id": "veterans",
+      "en": "Veterans Assistance",
+      "es": "Ayuda para veteranos"
+    },
+    {
+      "id": "senior",
+      "en": "Senior Services",
+      "es": "Servicios para personas mayores"
+    },
+    {
+      "id": "youth-family",
+      "en": "Youth & Family Services",
+      "es": "Servicios para jóvenes y familias"
+    },
+    {
+      "id": "childcare",
+      "en": "Childcare & Parenting Support",
+      "es": "Cuidado infantil y apoyo para padres"
+    },
+    {
+      "id": "clothing-hygiene",
+      "en": "Clothing, Hygiene & Household Essentials",
+      "es": "Ropa, higiene y artículos básicos del hogar"
+    },
+    {
+      "id": "lgbtq",
+      "en": "LGBTQ+ Support",
+      "es": "Apoyo LGBTQ+"
+    },
+    {
+      "id": "grief",
+      "en": "Grief & Emotional Support",
+      "es": "Duelo y apoyo emocional"
+    },
+    {
+      "id": "gambling",
+      "en": "Gambling Addiction",
+      "es": "Adicción al juego"
+    },
+    {
+      "id": "trafficking",
+      "en": "Human Trafficking Support",
+      "es": "Apoyo para víctimas de trata de personas"
+    },
+    {
+      "id": "pet-food",
+      "en": "Pet Food & Emergency Veterinary Assistance",
+      "es": "Alimento para mascotas y ayuda veterinaria de emergencia"
+    },
+    {
+      "id": "education",
+      "en": "Education, GED & Digital Literacy",
+      "es": "Educación, GED y alfabetización digital"
+    },
+    {
+      "id": "immigration",
+      "en": "Immigration & Refugee Assistance",
+      "es": "Ayuda para inmigrantes y refugiados"
+    },
+    {
+      "id": "disaster",
+      "en": "Disaster & Emergency Assistance",
+      "es": "Ayuda por desastres y emergencias"
+    }
+  ],
+  "emergency": [
+    {
+      "id": "911",
+      "label": "911",
+      "name": "Emergency services",
+      "nameEs": "Servicios de emergencia",
+      "desc": "Immediate danger or medical emergencies.",
+      "descEs": "Peligro inmediato o emergencias médicas.",
+      "tel": "911"
+    },
+    {
+      "id": "988",
+      "label": "988",
+      "name": "988 Suicide & Crisis Lifeline",
+      "nameEs": "988 Línea de Prevención del Suicidio y Crisis",
+      "desc": "Suicide and mental health crisis support. Call or text, 24/7.",
+      "descEs": "Apoyo en crisis de salud mental y suicidio. Llama o envía un texto, 24/7.",
+      "tel": "988"
+    },
+    {
+      "id": "211",
+      "label": "211",
+      "name": "211 Illinois",
+      "nameEs": "211 Illinois",
+      "desc": "Community resource referrals. Call 211 or text your ZIP code to 898211, 24/7.",
+      "descEs": "Referencias a recursos comunitarios. Llama al 211 o envía tu código postal por texto al 898211, 24/7.",
+      "tel": "211"
+    },
+    {
+      "id": "samhsa",
+      "label": "1-800-662-4357",
+      "name": "SAMHSA National Helpline",
+      "nameEs": "Línea Nacional de SAMHSA",
+      "desc": "Substance use treatment referrals, 24/7. Free and confidential.",
+      "descEs": "Referencias a tratamiento por uso de sustancias, 24/7. Gratis y confidencial.",
+      "tel": "18006624357"
+    },
+    {
+      "id": "ndvh",
+      "label": "1-800-799-7233",
+      "name": "National Domestic Violence Hotline",
+      "nameEs": "Línea Nacional de Violencia Doméstica",
+      "desc": "Confidential support and safety planning, 24/7. Text START to 88788.",
+      "descEs": "Apoyo confidencial y plan de seguridad, 24/7. Envía START por texto al 88788.",
+      "tel": "18007997233"
+    },
+    {
+      "id": "sojourn",
+      "label": "217-726-5200",
+      "name": "Sojourn local domestic violence crisis hotline",
+      "nameEs": "Línea local de crisis de Sojourn",
+      "desc": "24/7 crisis line and shelter for survivors in Central Illinois.",
+      "descEs": "Línea de crisis y refugio 24/7 para sobrevivientes en el centro de Illinois.",
+      "tel": "2177265200"
+    },
+    {
+      "id": "mcr",
+      "label": "217-788-7070",
+      "name": "Memorial Mobile Crisis Response",
+      "nameEs": "Respuesta Móvil de Crisis de Memorial",
+      "desc": "24/7 mental health crisis support in Sangamon and nearby counties. No fee.",
+      "descEs": "Apoyo en crisis de salud mental 24/7 en Sangamon y condados cercanos. Sin costo.",
+      "tel": "2177887070"
+    },
+    {
+      "id": "heartland",
+      "label": "217-803-5235",
+      "name": "Heartland Housing Helpline",
+      "nameEs": "Línea de Vivienda de Heartland",
+      "desc": "Housing help and Coordinated Entry for Sangamon County. Mon–Fri 9 am–4 pm.",
+      "descEs": "Ayuda de vivienda y Entrada Coordinada para el condado de Sangamon. Lun–Vie 9 a. m.–4 p. m.",
+      "tel": "2178035235"
+    }
+  ],
+  "phrases": [
+    {
+      "phrases": [
+        "i'm homeless",
+        "i am homeless",
+        "homeless",
+        "need shelter",
+        "a shelter",
+        "sleeping in my car",
+        "sleeping outside",
+        "no place to stay",
+        "couch surfing"
+      ],
+      "categories": [
+        "housing"
+      ],
+      "ids": [
+        "heartland-housed",
+        "helping-hands",
+        "contact-ministries",
+        "inner-city-mission",
+        "youth-service-bureau"
+      ]
+    },
+    {
+      "phrases": [
+        "i need rehab",
+        "need rehab",
+        "rehab",
+        "addiction",
+        "addicted",
+        "drugs",
+        "alcohol",
+        "drinking",
+        "opioid",
+        "withdrawal",
+        "sober",
+        "overdose"
+      ],
+      "categories": [
+        "addiction"
+      ],
+      "ids": [
+        "siu-start",
+        "illinois-helpline",
+        "samhsa-helpline"
+      ]
+    },
+    {
+      "phrases": [
+        "i can't pay rent",
+        "i cant pay rent",
+        "can't pay rent",
+        "cant pay rent",
+        "behind on rent",
+        "rent help",
+        "eviction",
+        "evicted",
+        "utility bill",
+        "shut off",
+        "shutoff",
+        "light bill"
+      ],
+      "categories": [
+        "rent-utility"
+      ],
+      "ids": [
+        "heartland-housed",
+        "sangamon-community-resources",
+        "cwlp-project-relief",
+        "salvation-army",
+        "land-of-lincoln"
+      ]
+    },
+    {
+      "phrases": [
+        "i need someone to talk to",
+        "someone to talk to",
+        "need to talk",
+        "feel alone",
+        "so lonely",
+        "lonely",
+        "depressed",
+        "anxious",
+        "panic attack",
+        "hopeless",
+        "suicidal",
+        "want to die",
+        "end my life",
+        "hurt myself"
+      ],
+      "categories": [
+        "mental-health",
+        "grief"
+      ],
+      "ids": [
+        "988-lifeline",
+        "memorial-behavioral-health",
+        "memorial-mobile-crisis",
+        "nami"
+      ]
+    },
+    {
+      "phrases": [
+        "i'm being abused",
+        "im being abused",
+        "being abused",
+        "abused",
+        "abuse",
+        "domestic violence",
+        "violent partner",
+        "scared of my partner",
+        "sexual assault",
+        "raped",
+        "assaulted",
+        "sexually abused"
+      ],
+      "categories": [
+        "domestic-violence"
+      ],
+      "ids": [
+        "sojourn",
+        "prairie-casa",
+        "thehotline",
+        "rainn"
+      ]
+    },
+    {
+      "phrases": [
+        "i'm pregnant",
+        "im pregnant",
+        "pregnant",
+        "new baby",
+        "child care",
+        "childcare",
+        "daycare",
+        "day care"
+      ],
+      "categories": [
+        "childcare"
+      ],
+      "ids": [
+        "cccc-childcare",
+        "idhs-sangamon"
+      ]
+    },
+    {
+      "phrases": [
+        "i lost my job",
+        "lost my job",
+        "unemployed",
+        "fired",
+        "need a job",
+        "find a job",
+        "job training",
+        "resume"
+      ],
+      "categories": [
+        "employment"
+      ],
+      "ids": [
+        "worknet-springfield",
+        "llcc-adult-ed"
+      ]
+    },
+    {
+      "phrases": [
+        "no health insurance",
+        "uninsured",
+        "can't afford a doctor",
+        "doctor",
+        "dentist",
+        "toothache",
+        "prescription",
+        "medicine",
+        "medication"
+      ],
+      "categories": [
+        "medical"
+      ],
+      "ids": [
+        "central-counties",
+        "siu-salvation-army-clinic",
+        "healthcare-gov",
+        "medicaid-gov"
+      ]
+    },
+    {
+      "phrases": [
+        "can't afford food",
+        "cant afford food",
+        "need food",
+        "hungry",
+        "groceries",
+        "food pantry",
+        "free meal"
+      ],
+      "directory": true,
+      "categories": [],
+      "ids": []
+    },
+    {
+      "phrases": [
+        "veteran",
+        "veterans",
+        "va benefits",
+        "military"
+      ],
+      "categories": [
+        "veterans"
+      ],
+      "ids": [
+        "vac-sangamon",
+        "springfield-va-clinic",
+        "veterans-crisis-line",
+        "va-benefits"
+      ]
+    },
+    {
+      "phrases": [
+        "senior",
+        "seniors",
+        "older adult",
+        "older adults",
+        "medicare",
+        "grandparent",
+        "aging"
+      ],
+      "categories": [
+        "senior"
+      ],
+      "ids": [
+        "senior-services",
+        "agelinc",
+        "medicare",
+        "ssa"
+      ]
+    },
+    {
+      "phrases": [
+        "disability",
+        "disabled",
+        "wheelchair",
+        "blind",
+        "deaf",
+        "home ramp",
+        "accessibility"
+      ],
+      "categories": [
+        "disability"
+      ],
+      "ids": [
+        "scil",
+        "ada-network",
+        "ssa",
+        "agelinc"
+      ]
+    },
+    {
+      "phrases": [
+        "i need a ride",
+        "need a ride",
+        "bus pass",
+        "bus",
+        "transportation",
+        "paratransit",
+        "ride to"
+      ],
+      "categories": [
+        "transportation"
+      ],
+      "ids": [
+        "smtd",
+        "senior-services",
+        "vac-sangamon"
+      ]
+    },
+    {
+      "phrases": [
+        "lost my id",
+        "state id",
+        "birth certificate",
+        "eviction notice",
+        "court date",
+        "need a lawyer",
+        "legal help",
+        "sued",
+        "custody"
+      ],
+      "categories": [
+        "legal"
+      ],
+      "ids": [
+        "land-of-lincoln",
+        "lincoln-library-legal",
+        "ilao-new-leaf"
+      ]
+    },
+    {
+      "phrases": [
+        "expunge",
+        "expungement",
+        "clear my record",
+        "seal my record",
+        "felony",
+        "probation",
+        "reentry",
+        "prison",
+        "jail"
+      ],
+      "categories": [
+        "reentry"
+      ],
+      "ids": [
+        "ilao-new-leaf",
+        "land-of-lincoln"
+      ]
+    },
+    {
+      "phrases": [
+        "gambling",
+        "gambler",
+        "betting",
+        "casino",
+        "sports betting"
+      ],
+      "categories": [
+        "gambling"
+      ],
+      "ids": [
+        "illinois-helpline",
+        "problem-gambling",
+        "gamblers-anonymous",
+        "siu-start"
+      ]
+    },
+    {
+      "phrases": [
+        "trafficking",
+        "trafficked",
+        "forced labor",
+        "being sold"
+      ],
+      "categories": [
+        "trafficking"
+      ],
+      "ids": [
+        "trafficking-hotline"
+      ]
+    },
+    {
+      "phrases": [
+        "immigration",
+        "immigrant",
+        "refugee",
+        "ice",
+        "deportation",
+        "green card",
+        "daca",
+        "english classes",
+        "esl"
+      ],
+      "categories": [
+        "immigration"
+      ],
+      "ids": [
+        "icirr-fsn",
+        "llcc-adult-ed"
+      ]
+    },
+    {
+      "phrases": [
+        "disaster",
+        "house fire",
+        "flood",
+        "tornado",
+        "storm damage",
+        "evacuated"
+      ],
+      "categories": [
+        "disaster"
+      ],
+      "ids": [
+        "red-cross",
+        "fema"
+      ]
+    },
+    {
+      "phrases": [
+        "my pet",
+        "dog food",
+        "cat food",
+        "pet food",
+        "vet",
+        "veterinary",
+        "my dog",
+        "my cat"
+      ],
+      "categories": [
+        "pet-food"
+      ],
+      "ids": [
+        "apl-pet-food",
+        "animal-emergency-clinic"
+      ]
+    },
+    {
+      "phrases": [
+        "grief",
+        "grieving",
+        "someone died",
+        "passed away",
+        "loss",
+        "funeral",
+        "mourning"
+      ],
+      "categories": [
+        "grief"
+      ],
+      "ids": [
+        "griefshare",
+        "memorial-behavioral-health",
+        "nami",
+        "988-lifeline"
+      ]
+    },
+    {
+      "phrases": [
+        "lgbtq",
+        "lgbt",
+        "gay",
+        "lesbian",
+        "bisexual",
+        "trans",
+        "transgender",
+        "queer",
+        "coming out"
+      ],
+      "categories": [
+        "lgbtq"
+      ],
+      "ids": [
+        "phoenix-center",
+        "trevor",
+        "trans-lifeline"
+      ]
+    },
+    {
+      "phrases": [
+        "need clothes",
+        "clothing",
+        "clothes",
+        "shower",
+        "hygiene",
+        "toiletries",
+        "laundry",
+        "household items"
+      ],
+      "categories": [
+        "clothing-hygiene"
+      ],
+      "ids": [
+        "contact-ministries",
+        "helping-hands",
+        "phoenix-center"
+      ]
+    },
+    {
+      "phrases": [
+        "ged",
+        "high school diploma",
+        "esl",
+        "english class",
+        "computer class",
+        "internet access",
+        "digital literacy"
+      ],
+      "categories": [
+        "education"
+      ],
+      "ids": [
+        "llcc-adult-ed",
+        "lincoln-library"
+      ]
+    },
+    {
+      "phrases": [
+        "runaway",
+        "teenager",
+        "my teen",
+        "youth shelter",
+        "young adult"
+      ],
+      "categories": [
+        "youth-family"
+      ],
+      "ids": [
+        "youth-service-bureau",
+        "runaway-safeline",
+        "childhelp",
+        "trevor"
+      ]
+    },
+    {
+      "phrases": [
+        "snap",
+        "food stamps",
+        "medicaid",
+        "cash assistance",
+        "social security",
+        "ssi",
+        "benefits",
+        "apply for benefits"
+      ],
+      "categories": [
+        "financial"
+      ],
+      "ids": [
+        "idhs-sangamon",
+        "ssa",
+        "211-illinois"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "agelinc",
+      "name": "AgeLinc — Area Agency on Aging for Lincolnland",
+      "categories": [
+        "senior",
+        "disability"
+      ],
+      "description": "Area agency on aging that helps older adults, people with disabilities, and family caregivers find services, benefits, and support.",
+      "descriptionEs": "Agencia regional sobre el envejecimiento que ayuda a personas mayores, personas con discapacidades y cuidadores familiares a encontrar servicios, beneficios y apoyo.",
+      "phone": "217-787-9234",
+      "phoneNote": "Toll-free: 1-800-252-2918",
+      "email": null,
+      "website": "https://agelinc.org/",
+      "address": "2731 S MacArthur Blvd, Springfield, IL 62704",
+      "area": "Cass, Christian, Greene, Jersey, Logan, Macoupin, Mason, Menard, Montgomery, Morgan, Sangamon, and Scott counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Monday–Friday, 8 am–12 pm and 1–4 pm. Summer Fridays close at noon.",
+      "eligibility": "Older adults, people with disabilities, and family caregivers in the region.",
+      "access": "Call for information, caregiver support, and referrals.",
+      "accessibility": null,
+      "sourceUrl": "https://agelinc.org/contact-us",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "animal-emergency-clinic",
+      "name": "Animal Emergency Clinic of Springfield",
+      "categories": [
+        "pet-food"
+      ],
+      "description": "24-hour emergency veterinary hospital for pets with sudden illness or injury.",
+      "descriptionEs": "Hospital veterinario de emergencia 24 horas para mascotas con enfermedades o lesiones repentinas.",
+      "phone": "217-698-0870",
+      "email": "aecltd@comcast.net",
+      "website": "https://aecspringfield.com/",
+      "address": "821 S Durkin Dr, Springfield, IL 62704",
+      "area": "Springfield and Central Illinois",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "unknown",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Open 24/7",
+      "eligibility": "Pets with sudden illness or injury.",
+      "access": "Call ahead or go directly for emergency care.",
+      "accessibility": null,
+      "sourceUrl": "https://aecspringfield.com/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "apl-pet-food",
+      "name": "Animal Protective League — Pet Food Bank",
+      "categories": [
+        "pet-food"
+      ],
+      "description": "Temporary pet food assistance for families in financial hardship so they can keep their cats and dogs at home.",
+      "descriptionEs": "Ayuda temporal con alimento para mascotas para familias con dificultades económicas, para que puedan mantener a sus perros y gatos en casa.",
+      "phone": "217-544-7387",
+      "email": "info@apl-shelter.org",
+      "website": "https://www.apl-shelter.org/programs",
+      "address": "1001 Taintor Rd, Springfield, IL 62702",
+      "area": "Springfield and Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Call for pet food pickup hours. Donation hours are daily 8:30–11 am and 12–5 pm.",
+      "eligibility": "Families in financial hardship who need temporary help feeding cats and dogs. Call for rules.",
+      "access": "Call before visiting to confirm availability.",
+      "accessibility": null,
+      "sourceUrl": "https://www.apl-shelter.org/programs",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "central-counties",
+      "name": "Central Counties Health Centers",
+      "categories": [
+        "medical",
+        "addiction",
+        "mental-health",
+        "grief"
+      ],
+      "description": "Community health center with medical, dental, behavioral health, lab, and pharmacy services. Medication-assisted treatment and counseling are available.",
+      "descriptionEs": "Centro de salud comunitario con servicios médicos, dentales, de salud conductual, laboratorio y farmacia. Hay tratamiento asistido con medicamentos y consejería.",
+      "phone": "217-788-2300",
+      "phoneNote": "Dental clinic: 217-788-2380",
+      "email": "info@centralcounties.org",
+      "website": "https://centralcounties.org/",
+      "address": "2239 E Cook St, Springfield, IL 62703. Dental: 700 N 7th St, Suite C, Springfield, IL 62702.",
+      "area": "Sangamon and Christian counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "low-cost",
+      "costNote": "Sliding fee scale for qualifying patients; accepts Medicaid, Medicare, and private insurance.",
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone",
+        "online"
+      ],
+      "hours": "Main clinic: Mon, Tue, Thu, Fri 8 am–5 pm; Wed 10 am–7 pm; Sat 9 am–1 pm. Dental: Mon–Thu 8 am–5 pm.",
+      "eligibility": "Open to anyone, regardless of insurance status or ability to pay.",
+      "access": "Call for an appointment or visit. The dental clinic accepts walk-ins.",
+      "accessibility": null,
+      "sourceUrl": "https://centralcounties.org/locations",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "cccc-childcare",
+      "name": "Community Child Care Connection",
+      "categories": [
+        "childcare",
+        "youth-family"
+      ],
+      "description": "Free referrals to licensed child care and help applying for the Illinois Child Care Assistance Program for families in nine counties.",
+      "descriptionEs": "Referencias gratuitas a cuidado infantil con licencia y ayuda para solicitar el Programa de Asistencia para el Cuidado Infantil de Illinois para familias en nueve condados.",
+      "phone": "217-525-2805",
+      "phoneNote": "Toll-free: 1-800-676-2805",
+      "email": "info@4childcare.org",
+      "website": "https://4childcare.org/",
+      "address": "2801 W Lawrence Ave, Springfield, IL 62704",
+      "area": "Christian, Logan, Macoupin, Mason, Menard, Montgomery, Morgan, Sangamon, and Scott counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "Phone: Mon, Tue, Thu, Fri 8 am–4 pm; Wed 8 am–1:30 pm. Walk-in: Mon, Tue, Thu, Fri 8 am–4 pm; Wed 8–11 am.",
+      "eligibility": "Families seeking licensed child care or help applying for the Child Care Assistance Program.",
+      "access": "Call or walk in. Referrals are free.",
+      "accessibility": null,
+      "sourceUrl": "https://4childcare.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "contact-ministries",
+      "name": "Contact Ministries",
+      "categories": [
+        "housing",
+        "clothing-hygiene",
+        "youth-family",
+        "financial"
+      ],
+      "description": "Emergency shelter for single women and women with children, a longer transitional shelter, and walk-in help with food, clothing, financial assistance, and referrals.",
+      "descriptionEs": "Refugio de emergencia para mujeres solas y mujeres con hijos, un refugio de transición más largo y ayuda sin cita con comida, ropa, asistencia financiera y referencias.",
+      "phone": "217-753-3939",
+      "phoneNote": "Shelter line: extension 22, 4 pm–8 am",
+      "email": "info@contactministries.com",
+      "website": "https://contactministries.com/",
+      "address": "1100 E Adams St, Springfield, IL 62703",
+      "area": "Greater Springfield",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Emergency shelter: 5 pm–8 am daily. Office: Monday–Thursday, 9 am–1 pm.",
+      "eligibility": "Single women and women with children (boys up to age 17) for emergency shelter. Transitional shelter for women with children.",
+      "access": "Call the shelter line or office. Call ahead to ask what documents you need to bring.",
+      "accessibility": null,
+      "sourceUrl": "https://contactministries.com/shelters",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "cwlp-project-relief",
+      "name": "CWLP Project RELIEF",
+      "categories": [
+        "rent-utility"
+      ],
+      "description": "Bill assistance for City Water, Light and Power customers who need help paying electric bills.",
+      "descriptionEs": "Ayuda con la factura para clientes de City Water, Light and Power que necesitan ayuda para pagar la electricidad.",
+      "phone": "217-789-2414",
+      "email": null,
+      "website": "https://www.cwlp.com/serviceshome/servicesinformation/billassistance.aspx",
+      "address": null,
+      "area": "CWLP service area in Springfield",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": null,
+      "eligibility": "CWLP customers. Apply through Sangamon County LIHEAP first.",
+      "access": "Apply through LIHEAP, then call 217-789-2414 for screening and an appointment.",
+      "accessibility": null,
+      "sourceUrl": "https://www.ilcapitolgroup.com/SPI-Resources",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "fifth-street-renaissance",
+      "name": "Fifth Street Renaissance",
+      "categories": [
+        "housing",
+        "veterans",
+        "employment"
+      ],
+      "description": "Housing programs, veterans services, outreach, and classes for adults and families in Springfield, including transitional and permanent supportive housing.",
+      "descriptionEs": "Programas de vivienda, servicios para veteranos, alcance comunitario y clases para adultos y familias en Springfield, incluyendo vivienda de transición y de apoyo permanente.",
+      "phone": "217-544-5040",
+      "email": null,
+      "website": "https://www.fsr-sara.org/",
+      "address": "1315 N 5th St, Springfield, IL 62702",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": null,
+      "eligibility": "Adults, veterans, youth, and people affected by HIV/AIDS. Housing programs use the Coordinated Entry System.",
+      "access": "Call for intake. For housing, start with the Heartland Housing Helpline.",
+      "accessibility": null,
+      "sourceUrl": "https://www.fsr-sara.org/housing-programs",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "heartland-housed",
+      "name": "Heartland HOUSED — Housing Helpline & Coordinated Entry",
+      "categories": [
+        "housing",
+        "rent-utility",
+        "financial"
+      ],
+      "description": "The front door to shelter, rent and utility help, and housing programs in Sangamon County. Staff also connect people to Coordinated Entry for permanent housing.",
+      "descriptionEs": "La puerta de entrada a refugio, ayuda con alquiler y servicios, y programas de vivienda en el condado de Sangamon. El personal también conecta a las personas con la Entrada Coordinada para vivienda permanente.",
+      "phone": "217-803-5235",
+      "email": null,
+      "website": "https://www.heartlandhoused.org/resources/",
+      "address": null,
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "Helpline: Monday–Friday, 9 am–4 pm",
+      "eligibility": "People in Sangamon County who are homeless, about to lose housing, or fleeing domestic violence.",
+      "access": "Call the helpline. Coordinated Entry access points are listed on the Heartland HOUSED website.",
+      "accessibility": null,
+      "sourceUrl": "https://www.heartlandhoused.org/resources/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "helping-hands",
+      "name": "Helping Hands of Springfield",
+      "categories": [
+        "housing",
+        "clothing-hygiene"
+      ],
+      "description": "Housing-focused emergency shelter for single adults, with case management, showers, an evening meal, and on-site health and mental health services.",
+      "descriptionEs": "Refugio de emergencia enfocado en vivienda para adultos solos, con manejo de casos, duchas, una comida por la noche y servicios de salud y salud mental en el sitio.",
+      "phone": "217-522-0048",
+      "email": null,
+      "website": "https://helpinghandsofspringfield.org/",
+      "address": "2200 Shale St, Springfield, IL 62703",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Shelter open 24/7. Office hours: contact provider for details.",
+      "eligibility": "Single adults 18 and older who are experiencing homelessness.",
+      "access": "Call for shelter intake and availability.",
+      "accessibility": null,
+      "sourceUrl": "https://helpinghandsofspringfield.org/programs",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "idhs-sangamon",
+      "name": "IDHS Family Community Resource Center — Sangamon County",
+      "categories": [
+        "financial",
+        "medical",
+        "childcare"
+      ],
+      "description": "State office where residents apply for SNAP food benefits, cash assistance, Medicaid, and the Child Care Assistance Program.",
+      "descriptionEs": "Oficina estatal donde los residentes solicitan beneficios de alimentos SNAP, asistencia en efectivo, Medicaid y el Programa de Asistencia para el Cuidado Infantil.",
+      "phone": "217-782-0400",
+      "phoneNote": "Statewide help line: 1-800-843-6154",
+      "email": null,
+      "website": "https://dhs.state.il.us/page.aspx?module=12",
+      "address": "600 E Ash St, Building 500, 1st Floor, Springfield, IL 62703",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone",
+        "online"
+      ],
+      "hours": "Monday–Friday, 8:30 am–5 pm",
+      "eligibility": "Illinois residents who meet program income and eligibility rules.",
+      "access": "Apply online at abe.illinois.gov, call the help line, or visit the office.",
+      "accessibility": null,
+      "sourceUrl": "https://dhs.state.il.us/page.aspx?module=12",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "worknet-springfield",
+      "name": "Illinois workNet Center — Springfield (Land of Lincoln Workforce Alliance)",
+      "categories": [
+        "employment",
+        "education",
+        "youth-family"
+      ],
+      "description": "Free job search help, career counseling, resume and interview support, training funding, and youth employment programs.",
+      "descriptionEs": "Ayuda gratuita para buscar empleo, orientación profesional, apoyo con currículum y entrevistas, fondos de capacitación y programas de empleo para jóvenes.",
+      "phone": "217-524-5996",
+      "email": "worknet20@worknet20.org",
+      "website": "https://worknet20.org/",
+      "address": "1300 S 9th St, Springfield, IL 62703",
+      "area": "Sangamon and surrounding counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone",
+        "online"
+      ],
+      "hours": "Monday–Thursday 8:30 am–4 pm; Friday 8:30 am–12 pm",
+      "eligibility": "Adults, veterans, dislocated workers, and youth ages 14–21.",
+      "access": "Walk in or call. Staff meet with job seekers one on one.",
+      "accessibility": null,
+      "sourceUrl": "https://worknet20.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "inner-city-mission",
+      "name": "Inner City Mission",
+      "categories": [
+        "housing",
+        "youth-family"
+      ],
+      "description": "Emergency shelter and transitional housing for families, single women, women with children, and single men with children.",
+      "descriptionEs": "Refugio de emergencia y vivienda de transición para familias, mujeres solas, mujeres con hijos y hombres solos con hijos.",
+      "phone": "217-525-3940",
+      "email": null,
+      "website": "https://innercitymission.net/",
+      "address": null,
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "Open 24/7 (listed in the Sangamon County ROSC resource guide).",
+      "eligibility": "Families, single women, women with children, and single men with children.",
+      "access": "Call for intake and to confirm the current address and location.",
+      "accessibility": null,
+      "sourceUrl": "https://www.heartlandhoused.org/resources/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "land-of-lincoln",
+      "name": "Land of Lincoln Legal Aid — Springfield",
+      "categories": [
+        "legal",
+        "reentry",
+        "housing",
+        "financial"
+      ],
+      "description": "Free civil legal help for low-income residents, including eviction defense, benefits, family safety, and record-clearing questions.",
+      "descriptionEs": "Ayuda legal civil gratuita para residentes de bajos ingresos, incluyendo defensa en desalojos, beneficios, seguridad familiar y preguntas sobre eliminación de antecedentes.",
+      "phone": "217-529-8400",
+      "phoneNote": "Toll-free: 1-800-252-8629",
+      "email": null,
+      "website": "https://lincolnlegal.org/",
+      "address": "1010 S Second St, Springfield, IL 62704",
+      "area": "Cass, Christian, Logan, Mason, Menard, Morgan, Sangamon, Scott, and Shelby counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": null,
+      "eligibility": "Low-income residents in the service area. Eligibility is checked when you apply.",
+      "access": "Call to apply for legal help. Office visits are by appointment.",
+      "accessibility": null,
+      "sourceUrl": "https://lincolnlegal.org/locations",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "llcc-adult-ed",
+      "name": "Lincoln Land Community College — Adult Education & Literacy",
+      "categories": [
+        "education",
+        "employment",
+        "immigration"
+      ],
+      "description": "Free GED preparation, English language learning, and tutoring classes in Springfield and online, with registration open year-round.",
+      "descriptionEs": "Clases gratuitas de preparación para el GED, aprendizaje del inglés y tutoría en Springfield y en línea, con inscripción abierta todo el año.",
+      "phone": "217-786-2349",
+      "phoneNote": "English as a Second Language: 217-786-4945",
+      "email": null,
+      "website": "https://www.llcc.edu/adult-education-literacy",
+      "address": "5250 Shepherd Rd, Millennium Center, Springfield, IL 62703",
+      "area": "Sangamon and surrounding counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "online"
+      ],
+      "hours": "Call for orientation dates. Classes are offered year-round.",
+      "eligibility": "Adults seeking GED preparation, English language learning, or tutoring.",
+      "access": "Apply online, then attend an in-person orientation session.",
+      "accessibility": null,
+      "sourceUrl": "https://www.llcc.edu/adult-education-literacy",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "lincoln-library",
+      "name": "Lincoln Library — Springfield Public Library",
+      "categories": [
+        "education",
+        "youth-family"
+      ],
+      "description": "Public library with free computers, Wi-Fi, printers, and help finding information online, including job and benefit applications.",
+      "descriptionEs": "Biblioteca pública con computadoras gratis, Wi-Fi, impresoras y ayuda para buscar información en línea, incluidas solicitudes de empleo y beneficios.",
+      "phone": "217-753-4900",
+      "email": null,
+      "website": "https://lincolnlibrary.info/",
+      "address": "326 S 7th St, Springfield, IL 62701",
+      "area": "Springfield",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "online"
+      ],
+      "hours": "Monday–Wednesday 10 am–8 pm; Thursday–Saturday 10 am–5 pm",
+      "eligibility": "Open to the public. A library card is needed to borrow items.",
+      "access": "Walk in. Ask at the desk for help with computers and online forms.",
+      "accessibility": null,
+      "sourceUrl": "https://illinoislegalaid.org/organizations/location/lincoln-library",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "memorial-behavioral-health",
+      "name": "Memorial Behavioral Health",
+      "categories": [
+        "mental-health",
+        "grief"
+      ],
+      "description": "Mental health counseling, therapy, case management, and same-day walk-in intake for adults, children, and families. Telehealth visits are available.",
+      "descriptionEs": "Consejería de salud mental, terapia, manejo de casos y admisión sin cita el mismo día para adultos, niños y familias. Hay citas por telesalud.",
+      "phone": "217-525-1064",
+      "email": null,
+      "website": "https://memorial.health/medical-services/behavioral-health/",
+      "address": "710 N 8th St, Springfield, IL 62702",
+      "area": "Central Illinois",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "unknown",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone",
+        "online"
+      ],
+      "hours": "Walk-in intake: Monday–Friday, 8:30 am–4 pm. Telehealth by appointment.",
+      "eligibility": "Anyone with a mental health concern. Serves all ages.",
+      "access": "Walk in during office hours or call for an intake appointment.",
+      "accessibility": null,
+      "sourceUrl": "https://memorial.health/medical-services/behavioral-health/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "memorial-mobile-crisis",
+      "name": "Memorial Mobile Crisis Response",
+      "categories": [
+        "mental-health",
+        "youth-family"
+      ],
+      "description": "A mobile team of clinicians and peers that responds in the community to mental health crises, 24 hours a day, at no fee.",
+      "descriptionEs": "Un equipo móvil de clínicos y pares que responde en la comunidad a crisis de salud mental, las 24 horas, sin costo.",
+      "phone": "217-788-7070",
+      "email": null,
+      "website": "https://memorial.health/medical-services/behavioral-health/",
+      "address": null,
+      "area": "Sangamon, Menard, Morgan, Scott, Logan, Mason, Christian, and Cass counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": "No fee.",
+      "emergency": true,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "24/7",
+      "eligibility": "Anyone in the service area who needs crisis de-escalation or intervention, including children and adults.",
+      "access": "Call the crisis line; the team comes to the person in the community.",
+      "accessibility": null,
+      "sourceUrl": "https://memorial.health/medical-services/behavioral-health/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "mercy-communities",
+      "name": "MERCY Communities",
+      "categories": [
+        "housing",
+        "youth-family"
+      ],
+      "description": "Transitional and permanent supportive housing for women with children or who are pregnant, with case management and life-skills support.",
+      "descriptionEs": "Vivienda de transición y de apoyo permanente para mujeres con hijos o embarazadas, con manejo de casos y apoyo de habilidades para la vida.",
+      "phone": "217-744-1126",
+      "email": null,
+      "website": "https://www.mercycommunities.org/",
+      "address": "1344 N 5th St, Springfield, IL 62702",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "unknown",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "Call for intake hours.",
+      "eligibility": "Women with children under 18 or who are pregnant; households experiencing homelessness; willing to work or continue education.",
+      "access": "Call the intake line to schedule an interview.",
+      "accessibility": null,
+      "sourceUrl": "https://www.heartlandhoused.org/resources/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "prairie-casa",
+      "name": "Prairie Center Against Sexual Assault",
+      "categories": [
+        "domestic-violence",
+        "mental-health"
+      ],
+      "description": "Free, confidential 24-hour hotline, hospital and court advocacy, counseling, and prevention services for survivors of sexual violence across Central Illinois.",
+      "descriptionEs": "Línea gratuita y confidencial 24 horas, ayuda en hospitales y cortes, consejería y prevención para sobrevivientes de violencia sexual en el centro de Illinois.",
+      "phone": "217-753-8081",
+      "phoneNote": "24-hour hotline. Office: 217-744-2560",
+      "email": "hello@pcasa.org",
+      "website": "https://prairiecasa.org/",
+      "address": "3 W Old State Capitol Plaza, Springfield, IL 62701",
+      "area": "11 Central Illinois counties, including Sangamon",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "sensitive": true,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "Hotline: 24/7. Office hours: call for details.",
+      "eligibility": "Anyone affected by sexual violence, including friends and family. No documentation required.",
+      "access": "Call the hotline or office. Advocates can meet survivors at the hospital.",
+      "accessibility": null,
+      "sourceUrl": "https://prairiecasa.org/services",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "sangamon-community-resources",
+      "name": "Sangamon County Community Resources",
+      "categories": [
+        "rent-utility",
+        "financial"
+      ],
+      "description": "County office that runs energy and utility help, weatherization, and community action programs, including LIHEAP applications.",
+      "descriptionEs": "Oficina del condado que administra ayuda con energía y servicios, climatización y programas de acción comunitaria, incluidas las solicitudes de LIHEAP.",
+      "phone": "217-535-3120",
+      "email": null,
+      "website": "https://sangamonil.gov/departments/a-c/community-resources",
+      "address": "2833 S Grand Ave E, Suite C100, Springfield, IL 62703",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Monday–Friday, 8 am–4:30 pm",
+      "eligibility": "Income-eligible Sangamon County households. LIHEAP is open to all income-eligible households as of November 1, 2026.",
+      "access": "Call or visit. Ask what documents you need for your application.",
+      "accessibility": null,
+      "sourceUrl": "https://sangamonil.gov/departments/a-c/community-resources",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "lincoln-library-legal",
+      "name": "Sangamon County Legal Self-Help Center at Lincoln Library",
+      "categories": [
+        "legal",
+        "reentry",
+        "education"
+      ],
+      "description": "Library-based self-help center with free computers, online court forms, legal information, and referrals. Staff do not give legal advice.",
+      "descriptionEs": "Centro de autoayuda en la biblioteca con computadoras gratis, formularios de la corte en línea, información legal y referencias. El personal no da asesoría legal.",
+      "phone": "217-753-4900",
+      "email": null,
+      "website": "https://illinoislegalaid.org/counties/Sangamon",
+      "address": "326 S 7th St, Springfield, IL 62701",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "online"
+      ],
+      "hours": "Monday–Wednesday 10 am–8 pm; Thursday–Saturday 10 am–5 pm",
+      "eligibility": "Open to the public. The center does not provide legal advice.",
+      "access": "Walk in during library hours. Computers, Wi-Fi, printers, and scanners are available.",
+      "accessibility": null,
+      "sourceUrl": "https://www.illinoislegalaid.org/springfield",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "smtd",
+      "name": "Sangamon Mass Transit District (SMTD) & Access Sangamon",
+      "categories": [
+        "transportation",
+        "disability"
+      ],
+      "description": "Public bus service in Springfield and paratransit for riders with disabilities. Staff help plan trips and transfers.",
+      "descriptionEs": "Servicio público de autobuses en Springfield y transporte especial para pasajeros con discapacidades. El personal ayuda a planificar viajes y transbordos.",
+      "phone": "217-522-5531",
+      "phoneNote": "Paratransit: 217-522-8594. Customer service: 217-522-8069",
+      "email": null,
+      "website": "https://www.smtd.org/",
+      "address": "928 S 9th St, Springfield, IL 62703",
+      "area": "Springfield",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "low-cost",
+      "costNote": "Fixed-route and paratransit fares apply. Call for current fares and passes.",
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Customer service: Mon–Fri 8 am–4:30 pm. Bus dispatch: Mon–Fri 6 am–10:45 pm; Sat 6 am–5:45 pm.",
+      "eligibility": "Open to the public. Access Sangamon paratransit requires eligibility approval.",
+      "access": "Call dispatch to plan a trip. Call 217-522-8594 to apply for paratransit.",
+      "accessibility": "Access Sangamon paratransit serves eligible riders with disabilities.",
+      "sourceUrl": "https://www.smtd.org/contact",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "senior-services",
+      "name": "Senior Services of Central Illinois",
+      "categories": [
+        "senior",
+        "transportation",
+        "medical"
+      ],
+      "description": "Information and assistance, care coordination, Medicare and Medicaid counseling, and senior transport for older adults and adults with disabilities.",
+      "descriptionEs": "Información y asistencia, coordinación de cuidados, orientación sobre Medicare y Medicaid y transporte para personas mayores y adultos con discapacidades.",
+      "phone": "217-528-4035",
+      "email": null,
+      "website": "https://centralilseniors.org/",
+      "address": "701 W Mason St, Springfield, IL 62702",
+      "area": "Sangamon, Logan, Mason, and Menard counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "low-cost",
+      "costNote": "Call for costs. Senior transport asks a suggested $2.50 one-way donation for riders 60+ and a $2.50 fee for riders under 60 with a disability.",
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Monday–Friday, 8 am–5 pm",
+      "eligibility": "Adults 60+ and adults 18+ with a disability for some programs. Call about the program you need.",
+      "access": "Call for information and assistance. Transport requires a reservation.",
+      "accessibility": "Senior transport vehicles are wheelchair accessible.",
+      "sourceUrl": "https://www.centralilseniors.org/transportation.htm",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "siu-salvation-army-clinic",
+      "name": "SIU Family Medicine — Salvation Army Clinic",
+      "categories": [
+        "medical"
+      ],
+      "description": "Weekly primary medical care clinic at the Salvation Army for anyone who needs medical care.",
+      "descriptionEs": "Clínica semanal de atención médica primaria en el Salvation Army para cualquier persona que necesite atención médica.",
+      "phone": "217-525-2196",
+      "phoneNote": "Ask for extension 1600",
+      "email": null,
+      "website": "https://www.siumed.org/buildings/salvation-army",
+      "address": "1600 E Clear Lake Ave, Springfield, IL 62703",
+      "area": "Springfield",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "unknown",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person"
+      ],
+      "hours": "Wednesdays, 8–11:30 am",
+      "eligibility": "Anyone in need of medical care.",
+      "access": null,
+      "accessibility": null,
+      "sourceUrl": "https://www.heartlandhoused.org/resources/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "siu-start",
+      "name": "SIU Medicine — START (Addiction Recovery Treatment)",
+      "categories": [
+        "addiction",
+        "mental-health",
+        "gambling"
+      ],
+      "description": "Outpatient addiction treatment for adults and adolescents, including medication for opioid and alcohol use disorder, counseling, and help with gambling.",
+      "descriptionEs": "Tratamiento ambulatorio de adicciones para adultos y adolescentes, con medicamentos para el trastorno por uso de opioides y alcohol, consejería y ayuda con el juego.",
+      "phone": "217-545-4781",
+      "email": null,
+      "website": "https://www.siumed.org/treatment/support-team-addiction-recovery-treatment-start",
+      "address": "319 E Madison St, Springfield, IL 62702",
+      "area": "Springfield and Central Illinois",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "low-cost",
+      "costNote": "Sliding fee scale; accepts most insurance plans.",
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Call for appointment times.",
+      "eligibility": "Adults and adolescents with substance use or behavioral addictions, including alcohol, opioids, stimulants, and gambling.",
+      "access": "Call or walk in to start intake.",
+      "accessibility": null,
+      "sourceUrl": "https://www.siumed.org/treatment/support-team-addiction-recovery-treatment-start",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "sojourn",
+      "name": "Sojourn Shelter & Services",
+      "categories": [
+        "domestic-violence",
+        "housing"
+      ],
+      "description": "Free, confidential domestic violence shelter, 24-hour crisis hotline, court advocacy, counseling, and safety planning for survivors and their children.",
+      "descriptionEs": "Refugio gratuito y confidencial para violencia doméstica, línea de crisis 24 horas, ayuda en la corte, consejería y planificación de seguridad para sobrevivientes y sus hijos.",
+      "phone": "217-726-5200",
+      "phoneNote": "Toll-free: 866-435-7438",
+      "email": null,
+      "website": "https://www.help4dv.org/",
+      "address": "1800 Westchester Blvd, Springfield, IL 62704",
+      "area": "Sangamon, Christian, Logan, Menard, and Montgomery counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "sensitive": true,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "24/7 crisis hotline and shelter, 365 days a year.",
+      "eligibility": "Survivors of domestic violence and their children.",
+      "access": "Call the 24-hour hotline for shelter and services. In immediate danger, call 911.",
+      "accessibility": null,
+      "sourceUrl": "https://www.help4dv.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "scil",
+      "name": "Springfield Center for Independent Living (SCIL)",
+      "categories": [
+        "disability",
+        "housing",
+        "financial"
+      ],
+      "description": "Free advocacy, independent living skills, peer counseling, benefits help, housing assistance, and home ramp programs for people with disabilities.",
+      "descriptionEs": "Defensa gratuita, habilidades para la vida independiente, consejería entre pares, ayuda con beneficios, ayuda de vivienda y programas de rampas para personas con discapacidades.",
+      "phone": "217-523-2587",
+      "phoneNote": "Voice/TTY. Toll-free: 1-800-447-4221",
+      "email": "scil@scil.org",
+      "website": "https://www.scil.org/",
+      "address": "330 S Grand Ave W, Springfield, IL 62704",
+      "area": "Sangamon, Christian, Logan, Menard, and Montgomery counties",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Monday–Friday, 8:30 am–5 pm",
+      "eligibility": "People with disabilities of all types, their families, and communities.",
+      "access": "Call or visit. SCIL is a fragrance-free workplace.",
+      "accessibility": null,
+      "sourceUrl": "https://www.scil.org/contact-us-2/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "springfield-va-clinic",
+      "name": "Springfield VA Clinic (VA Illiana Health Care)",
+      "categories": [
+        "veterans",
+        "medical",
+        "mental-health"
+      ],
+      "description": "Outpatient VA clinic with primary care, mental health care, lab services, pharmacy, and smoking cessation programs for enrolled veterans.",
+      "descriptionEs": "Clínica ambulatoria de VA con atención primaria, salud mental, laboratorio, farmacia y programas para dejar de fumar para veteranos inscritos.",
+      "phone": "217-529-5046",
+      "phoneNote": "Toll-free: 1-800-320-8387",
+      "email": null,
+      "website": "https://www.va.gov/illiana-health-care/locations/springfield-va-clinic/",
+      "address": "5850 S 6th St, Suite A, Springfield, IL 62703",
+      "area": "Springfield and Central Illinois",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": "Free for enrolled veterans. Ask VA about cost rules for specific services.",
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Monday–Friday, 7:30 am–4 pm. Some services have different hours.",
+      "eligibility": "Veterans enrolled in VA health care.",
+      "access": "Call for an appointment and ask about enrollment.",
+      "accessibility": null,
+      "sourceUrl": "https://www.va.gov/illiana-health-care/locations/springfield-va-clinic/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "phoenix-center",
+      "name": "The Phoenix Center",
+      "categories": [
+        "housing",
+        "lgbtq",
+        "addiction",
+        "clothing-hygiene"
+      ],
+      "description": "Harm reduction and health testing, plus housing programs for adults who have HIV or identify as LGBTQ. Offers naloxone training and free supplies.",
+      "descriptionEs": "Reducción de daños y pruebas de salud, además de programas de vivienda para adultos con VIH o que se identifican como LGBTQ. Ofrece capacitación en naloxona y suministros gratis.",
+      "phone": "217-528-5253",
+      "email": null,
+      "website": "https://phoenixcenterspringfield.org/",
+      "address": "109 E Lawrence Ave, Springfield, IL 62704",
+      "area": "Central Illinois",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Monday–Thursday, 9 am–4 pm. Housing intake by appointment only.",
+      "eligibility": "Testing and harm reduction are open to everyone. Housing programs serve adults experiencing homelessness who have HIV or identify as LGBTQ.",
+      "access": "Walk in for testing and harm reduction; call for housing intake.",
+      "accessibility": null,
+      "sourceUrl": "https://phoenixcenterspringfield.org/contact",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "salvation-army",
+      "name": "The Salvation Army — Springfield",
+      "categories": [
+        "rent-utility",
+        "housing"
+      ],
+      "description": "Emergency rent and utility assistance for people at risk of losing housing or having utilities disconnected. Referrals come through the Heartland Housing Helpline.",
+      "descriptionEs": "Ayuda de emergencia con alquiler y servicios para personas en riesgo de perder su vivienda o de que les corten los servicios. Las referencias llegan por la Línea de Vivienda de Heartland.",
+      "phone": "217-525-2196",
+      "email": null,
+      "website": "https://www.heartlandhoused.org/resources/",
+      "address": "1600 E Clear Lake Ave, Springfield, IL 62703",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": null,
+      "eligibility": "People at imminent risk of homelessness or utility disconnection.",
+      "access": "Call the Heartland Housing Helpline for rent or utility referrals; call the Salvation Army for other services.",
+      "accessibility": null,
+      "sourceUrl": "https://www.heartlandhoused.org/resources/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "vac-sangamon",
+      "name": "Veterans Assistance Commission of Sangamon County",
+      "categories": [
+        "veterans",
+        "financial",
+        "disability",
+        "transportation"
+      ],
+      "description": "County agency that helps veterans and families with VA claims, one-time emergency financial help, and rides to VA medical centers.",
+      "descriptionEs": "Agencia del condado que ayuda a veteranos y familias con reclamos de VA, ayuda financiera de emergencia por única vez y transporte a centros médicos de VA.",
+      "phone": "217-753-6680",
+      "email": "veterans@sangamonil.gov",
+      "website": "https://vacsangamon.org/",
+      "address": "300 S 9th St, Springfield, IL 62701",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "phone"
+      ],
+      "hours": "Monday–Friday, 8:30 am–4:30 pm",
+      "eligibility": "Veterans and qualifying dependents with honorable or general under honorable discharges, per program rules.",
+      "access": "Call, email, or visit. Enter from the north side of the Sangamon South building.",
+      "accessibility": null,
+      "sourceUrl": "https://sangamonil.gov/departments/s-z/veterans-assistance-commission",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "youth-service-bureau",
+      "name": "Youth Service Bureau",
+      "categories": [
+        "youth-family",
+        "housing",
+        "mental-health"
+      ],
+      "description": "Emergency youth shelter and services for young people who lack safe, stable housing, plus programs for at-risk youth and families.",
+      "descriptionEs": "Refugio de emergencia y servicios para jóvenes que no tienen vivienda segura y estable, además de programas para jóvenes y familias en riesgo.",
+      "phone": "217-529-8300",
+      "phoneNote": "Crisis line: 1-877-870-2663",
+      "email": null,
+      "website": null,
+      "address": "2901 Normandy Rd, Springfield, IL 62703",
+      "area": "Sangamon County",
+      "scope": "local",
+      "zipsKey": "sangamon",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "in-person"
+      ],
+      "hours": "Emergency youth shelter: 5 pm–8 am, 365 days a year.",
+      "eligibility": "Youth ages 14–23 who lack safe and stable housing. Other programs serve youth ages 11–17 at risk.",
+      "access": "Call the Youth Service Bureau or the crisis line (1-877-870-2663).",
+      "accessibility": null,
+      "sourceUrl": "https://www.heartlandhoused.org/resources/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "211-illinois",
+      "name": "211 Illinois",
+      "categories": [
+        "housing",
+        "rent-utility",
+        "financial",
+        "medical",
+        "mental-health",
+        "addiction",
+        "employment",
+        "legal",
+        "transportation",
+        "disability",
+        "veterans",
+        "senior",
+        "youth-family",
+        "childcare",
+        "clothing-hygiene",
+        "domestic-violence",
+        "education",
+        "immigration",
+        "disaster"
+      ],
+      "description": "Statewide referral line and online directory for housing, utilities, food, health care, mental health, and other non-emergency needs. Free, confidential, and available in many languages.",
+      "descriptionEs": "Línea estatal de referencias y directorio en línea para vivienda, servicios, comida, salud, salud mental y otras necesidades que no son emergencias. Gratis, confidencial y disponible en muchos idiomas.",
+      "phone": "211",
+      "phoneNote": "Or text your ZIP code to 898211",
+      "email": null,
+      "website": "https://211illinois.org/",
+      "address": null,
+      "area": "Illinois",
+      "scope": "statewide",
+      "zipsKey": "illinois",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7 by phone, text, and online search",
+      "eligibility": "Anyone in Illinois.",
+      "access": "Call 211, text your ZIP code to 898211, or search the online directory.",
+      "accessibility": null,
+      "sourceUrl": "https://211illinois.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "icirr-fsn",
+      "name": "ICIRR Family Support Hotline",
+      "categories": [
+        "immigration",
+        "legal",
+        "financial"
+      ],
+      "description": "Multilingual statewide hotline for immigrants and refugees, with help reporting ICE activity, finding immigration legal providers, and getting referrals for benefits and other needs.",
+      "descriptionEs": "Línea estatal multilingüe para inmigrantes y refugiados, con ayuda para reportar actividad de ICE, encontrar proveedores legales de inmigración y obtener referencias sobre beneficios y otras necesidades.",
+      "phone": "855-435-7693",
+      "email": "info@icirr.org",
+      "website": "https://www.icirr.org/fsn",
+      "address": "228 S Wabash Ave, Suite 800, Chicago, IL 60604",
+      "area": "Illinois",
+      "scope": "statewide",
+      "zipsKey": "illinois",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone"
+      ],
+      "hours": null,
+      "eligibility": "Immigrants and refugees in Illinois, regardless of status. Interpretation is offered in many languages.",
+      "access": "Call the Family Support Hotline.",
+      "accessibility": null,
+      "sourceUrl": "https://www.icirr.org/fsn",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "illinois-helpline",
+      "name": "Illinois Helpline for Substance Use & Problem Gambling",
+      "categories": [
+        "addiction",
+        "gambling",
+        "mental-health"
+      ],
+      "description": "Statewide, confidential helpline that connects callers to substance use and problem gambling treatment and recovery services across Illinois.",
+      "descriptionEs": "Línea estatal y confidencial que conecta a quienes llaman con servicios de tratamiento y recuperación por uso de sustancias y juego problemático en Illinois.",
+      "phone": "833-234-6343",
+      "phoneNote": "Text HELP or GAMB to 833234",
+      "email": null,
+      "website": "https://helplineil.org/",
+      "address": null,
+      "area": "Illinois",
+      "scope": "statewide",
+      "zipsKey": "illinois",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7, 365 days a year. Spanish-speaking staff and interpreter services are available.",
+      "eligibility": "Anyone in Illinois who needs help with substance use or gambling, or who cares about someone who does.",
+      "access": "Call, text, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://www.helplineil.org/app/aboutus",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "ilao-new-leaf",
+      "name": "Illinois Legal Aid Online — New Leaf Portal",
+      "categories": [
+        "reentry",
+        "legal"
+      ],
+      "description": "Free online tools to check whether old arrests or convictions can be sealed or expunged and to prepare the paperwork for court.",
+      "descriptionEs": "Herramientas gratuitas en línea para verificar si arrestos o condenas antiguas se pueden sellar o eliminar y preparar los documentos para la corte.",
+      "phone": null,
+      "email": null,
+      "website": "https://www.illinoislegalaid.org/new-leaf",
+      "address": null,
+      "area": "Illinois",
+      "scope": "statewide",
+      "zipsKey": "illinois",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "online"
+      ],
+      "hours": "Online, 24/7",
+      "eligibility": "Anyone in Illinois with a criminal record who wants to check eligibility for sealing or expungement.",
+      "access": "Use the online portal. For help finding a lawyer, use Get Legal Help on the same site.",
+      "accessibility": null,
+      "sourceUrl": "https://www.illinoislegalaid.org/new-leaf",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "988-lifeline",
+      "name": "988 Suicide & Crisis Lifeline",
+      "categories": [
+        "mental-health",
+        "addiction"
+      ],
+      "description": "Free, confidential support for people in suicidal crisis or emotional distress, and for people worried about someone else. Call or text 988, or chat online.",
+      "descriptionEs": "Apoyo gratuito y confidencial para personas en crisis suicida o angustia emocional, y para quienes se preocupan por alguien más. Llama o envía un texto al 988, o chatea en línea.",
+      "phone": "988",
+      "email": null,
+      "website": "https://988lifeline.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Anyone in the United States who needs crisis support.",
+      "access": "Call or text 988, or chat online at 988lifeline.org.",
+      "accessibility": null,
+      "sourceUrl": "https://988lifeline.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "ada-network",
+      "name": "ADA National Network",
+      "categories": [
+        "disability",
+        "legal",
+        "employment"
+      ],
+      "description": "Free information and guidance about the Americans with Disabilities Act, including employment, housing, and public access questions.",
+      "descriptionEs": "Información y orientación gratuitas sobre la Ley de Estadounidenses con Discapacidades, incluidas preguntas de empleo, vivienda y acceso público.",
+      "phone": "1-800-949-4232",
+      "email": null,
+      "website": "https://adata.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": null,
+      "eligibility": "Anyone with questions about disability rights and accessibility.",
+      "access": "Call or visit adata.org.",
+      "accessibility": null,
+      "sourceUrl": "https://adata.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "aa",
+      "name": "Alcoholics Anonymous (AA)",
+      "categories": [
+        "addiction"
+      ],
+      "description": "Free peer support meetings for anyone who wants to stop drinking, with in-person and online meeting finders.",
+      "descriptionEs": "Reuniones gratuitas de apoyo entre pares para cualquier persona que quiera dejar de beber, con buscadores de reuniones en persona y en línea.",
+      "phone": null,
+      "email": null,
+      "website": "https://www.aa.org/",
+      "address": null,
+      "area": "United States and worldwide",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "online"
+      ],
+      "hours": null,
+      "eligibility": "Anyone with a desire to stop drinking.",
+      "access": "Find a local or online meeting at aa.org.",
+      "accessibility": null,
+      "sourceUrl": "https://www.aa.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "red-cross",
+      "name": "American Red Cross",
+      "categories": [
+        "disaster",
+        "housing",
+        "clothing-hygiene"
+      ],
+      "description": "Emergency help after home fires, floods, and other disasters, including shelter, food, clothing, and recovery support.",
+      "descriptionEs": "Ayuda de emergencia después de incendios de casas, inundaciones y otros desastres, incluidos refugio, comida, ropa y apoyo para la recuperación.",
+      "phone": "1-800-733-2767",
+      "email": null,
+      "website": "https://www.redcross.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online",
+        "in-person"
+      ],
+      "hours": "24/7",
+      "eligibility": "People affected by a disaster or emergency.",
+      "access": "Call the hotline or visit redcross.org for local help.",
+      "accessibility": null,
+      "sourceUrl": "https://www.redcross.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "childhelp",
+      "name": "Childhelp National Child Abuse Hotline",
+      "categories": [
+        "youth-family",
+        "domestic-violence"
+      ],
+      "description": "24/7 crisis support, information, and referrals for children and adults concerned about child abuse or neglect.",
+      "descriptionEs": "Apoyo en crisis, información y referencias 24/7 para niños y adultos preocupados por abuso o negligencia infantil.",
+      "phone": "1-800-422-4453",
+      "email": null,
+      "website": "https://www.childhelphotline.org/",
+      "address": null,
+      "area": "United States and Canada",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Children, youth, and adults seeking help or reporting suspected abuse.",
+      "access": "Call or text the hotline, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://www.childhelphotline.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "fema",
+      "name": "FEMA — Disaster Assistance",
+      "categories": [
+        "disaster",
+        "housing",
+        "financial"
+      ],
+      "description": "Federal help after a declared disaster, including temporary housing, home repairs, and other disaster assistance.",
+      "descriptionEs": "Ayuda federal después de un desastre declarado, incluida vivienda temporal, reparaciones del hogar y otra asistencia por desastre.",
+      "phone": "1-800-621-3362",
+      "email": null,
+      "website": "https://www.disasterassistance.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "People affected by a federally declared disaster in an eligible area.",
+      "access": "Call or apply online at disasterassistance.gov.",
+      "accessibility": null,
+      "sourceUrl": "https://www.disasterassistance.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "findhelp",
+      "name": "FindHelp.org",
+      "categories": [
+        "housing",
+        "rent-utility",
+        "financial",
+        "medical",
+        "employment",
+        "education"
+      ],
+      "description": "Free online search tool for local social services, including food, housing, financial help, health care, and job programs, by ZIP code.",
+      "descriptionEs": "Buscador gratuito en línea de servicios sociales locales, incluidos comida, vivienda, ayuda financiera, salud y programas de empleo, por código postal.",
+      "phone": null,
+      "email": null,
+      "website": "https://www.findhelp.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "online"
+      ],
+      "hours": "Online, 24/7",
+      "eligibility": "Anyone looking for local services.",
+      "access": "Enter your ZIP code at findhelp.org to see local listings.",
+      "accessibility": null,
+      "sourceUrl": "https://www.findhelp.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "gamblers-anonymous",
+      "name": "Gamblers Anonymous",
+      "categories": [
+        "gambling"
+      ],
+      "description": "Free peer support meetings for people who want to stop gambling, in person and online.",
+      "descriptionEs": "Reuniones gratuitas de apoyo entre pares para personas que quieren dejar de jugar, en persona y en línea.",
+      "phone": "855-222-5542",
+      "email": null,
+      "website": "https://www.gamblinganonymous.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "in-person",
+        "online"
+      ],
+      "hours": null,
+      "eligibility": "Anyone who has a desire to stop gambling.",
+      "access": "Call the hotline or find a local or online meeting on the website.",
+      "accessibility": null,
+      "sourceUrl": "https://igb.illinois.gov/help-for-problem-gamblers/resources.html",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "griefshare",
+      "name": "GriefShare",
+      "categories": [
+        "grief"
+      ],
+      "description": "Directory of local grief support groups that meet in person and online after the death of a loved one.",
+      "descriptionEs": "Directorio de grupos locales de apoyo para el duelo que se reúnen en persona y en línea después de la muerte de un ser querido.",
+      "phone": null,
+      "email": null,
+      "website": "https://www.griefshare.org/",
+      "address": null,
+      "area": "United States and online",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "unknown",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "online"
+      ],
+      "hours": null,
+      "eligibility": "Adults grieving the death of a loved one. Ask each group about cost and materials.",
+      "access": "Search for a group by ZIP code on the website.",
+      "accessibility": null,
+      "sourceUrl": "https://www.griefshare.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "healthcare-gov",
+      "name": "HealthCare.gov",
+      "categories": [
+        "medical",
+        "financial"
+      ],
+      "description": "Official federal Marketplace to compare health insurance plans, check for savings, and enroll in coverage.",
+      "descriptionEs": "Mercado federal oficial para comparar planes de seguro de salud, verificar ahorros e inscribirse en cobertura.",
+      "phone": "1-800-318-2596",
+      "email": null,
+      "website": "https://www.healthcare.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": "Free help applying. Savings depend on income and household size.",
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "U.S. residents who need health coverage and are not eligible for Medicaid or job-based coverage.",
+      "access": "Apply online or call for help. Open enrollment dates apply, with special enrollment periods for some life events.",
+      "accessibility": null,
+      "sourceUrl": "https://www.healthcare.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "hud-housing-counselor",
+      "name": "HUD — Find a Housing Counselor",
+      "categories": [
+        "housing",
+        "rent-utility"
+      ],
+      "description": "Search for a HUD-approved housing counseling agency for help with renting, eviction risk, buying a home, or avoiding foreclosure.",
+      "descriptionEs": "Busca una agencia de asesoría de vivienda aprobada por HUD para ayuda con alquileres, riesgo de desalojo, compra de vivienda o prevención de ejecución hipotecaria.",
+      "phone": "1-800-569-4287",
+      "email": null,
+      "website": "https://www.hud.gov/find-a-housing-counselor",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "low-cost",
+      "costNote": "HUD-approved counseling is free or low cost.",
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online",
+        "in-person"
+      ],
+      "hours": null,
+      "eligibility": "Anyone who needs housing counseling.",
+      "access": "Search online or call to find a HUD-approved agency near you.",
+      "accessibility": null,
+      "sourceUrl": "https://www.hud.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "medicaid-gov",
+      "name": "Medicaid.gov",
+      "categories": [
+        "medical",
+        "financial",
+        "disability",
+        "senior"
+      ],
+      "description": "Official federal Medicaid information, including eligibility basics and links to apply through your state.",
+      "descriptionEs": "Información federal oficial sobre Medicaid, incluidos los conceptos básicos de elegibilidad y enlaces para solicitar através de su estado.",
+      "phone": null,
+      "email": null,
+      "website": "https://www.medicaid.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": "Applying is free. Some states charge small copays for some services.",
+      "emergency": false,
+      "methods": [
+        "online"
+      ],
+      "hours": "Online, 24/7",
+      "eligibility": "Low-income adults, children, pregnant people, older adults, and people with disabilities. Rules vary by state.",
+      "access": "Visit medicaid.gov or apply through Illinois ABE at abe.illinois.gov.",
+      "accessibility": null,
+      "sourceUrl": "https://www.medicaid.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "medicare",
+      "name": "Medicare",
+      "categories": [
+        "senior",
+        "medical",
+        "disability"
+      ],
+      "description": "Official Medicare help with eligibility, enrollment, plan comparisons, and prescription drug coverage questions.",
+      "descriptionEs": "Ayuda oficial de Medicare con elegibilidad, inscripción, comparación de planes y preguntas sobre cobertura de medicamentos con receta.",
+      "phone": "1-800-633-4227",
+      "email": null,
+      "website": "https://www.medicare.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": "Help is free. Medicare coverage may have premiums, deductibles, and copays.",
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "People age 65 and older, some younger people with disabilities, and people with end-stage renal disease.",
+      "access": "Call or visit medicare.gov.",
+      "accessibility": null,
+      "sourceUrl": "https://www.medicare.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "nami",
+      "name": "NAMI HelpLine",
+      "categories": [
+        "mental-health",
+        "grief"
+      ],
+      "description": "Free mental health information, support, and referrals from the National Alliance on Mental Illness, by phone, text, or email.",
+      "descriptionEs": "Información gratuita sobre salud mental, apoyo y referencias de la Alianza Nacional sobre Enfermedades Mentales, por teléfono, texto o correo electrónico.",
+      "phone": "1-800-950-6264",
+      "phoneNote": "Text HelpLine to 62640",
+      "email": null,
+      "website": "https://www.nami.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "Monday–Friday, 10 am–10 pm Eastern time",
+      "eligibility": "Anyone affected by mental illness, including family members and caregivers.",
+      "access": "Call, text HelpLine to 62640, or email through nami.org.",
+      "accessibility": null,
+      "sourceUrl": "https://www.nami.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "na",
+      "name": "Narcotics Anonymous (NA)",
+      "categories": [
+        "addiction"
+      ],
+      "description": "Free peer support meetings for people recovering from drug addiction, in person and online.",
+      "descriptionEs": "Reuniones gratuitas de apoyo entre pares para personas que se recuperan de la adicción a las drogas, en persona y en línea.",
+      "phone": null,
+      "email": null,
+      "website": "https://na.org/",
+      "address": null,
+      "area": "United States and worldwide",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "online"
+      ],
+      "hours": null,
+      "eligibility": "Anyone with a drug problem who wants to stop using.",
+      "access": "Find a local or online meeting at na.org.",
+      "accessibility": null,
+      "sourceUrl": "https://na.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "thehotline",
+      "name": "National Domestic Violence Hotline",
+      "categories": [
+        "domestic-violence",
+        "housing"
+      ],
+      "description": "24/7 confidential support, safety planning, and referrals for people affected by domestic violence. Chat and text are available.",
+      "descriptionEs": "Apoyo confidencial 24/7, planificación de seguridad y referencias para personas afectadas por violencia doméstica. Hay chat y mensajes de texto.",
+      "phone": "1-800-799-7233",
+      "phoneNote": "Text START to 88788",
+      "email": null,
+      "website": "https://www.thehotline.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "sensitive": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Anyone affected by domestic violence, including friends and family.",
+      "access": "Call, text START to 88788, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://www.thehotline.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "trafficking-hotline",
+      "name": "National Human Trafficking Hotline",
+      "categories": [
+        "trafficking",
+        "domestic-violence",
+        "legal"
+      ],
+      "description": "24/7 confidential hotline to report suspected trafficking, connect victims and survivors to services, and get safety planning.",
+      "descriptionEs": "Línea confidencial 24/7 para reportar sospechas de trata de personas, conectar a víctimas y sobrevivientes con servicios y recibir planificación de seguridad.",
+      "phone": "1-888-373-7888",
+      "phoneNote": "Text 233733",
+      "email": null,
+      "website": "https://humantraffickinghotline.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "sensitive": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Victims, survivors, and anyone who suspects human trafficking.",
+      "access": "Call or text the hotline, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://humantraffickinghotline.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "problem-gambling",
+      "name": "National Problem Gambling Helpline",
+      "categories": [
+        "gambling",
+        "mental-health"
+      ],
+      "description": "Free, confidential help for people worried about gambling, with referrals to local treatment and support groups.",
+      "descriptionEs": "Ayuda gratuita y confidencial para personas preocupadas por el juego, con referencias a tratamiento local y grupos de apoyo.",
+      "phone": "1-800-522-4700",
+      "phoneNote": "Call or text. Chat at ncpgambling.org",
+      "email": null,
+      "website": "https://www.ncpgambling.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Anyone affected by problem gambling.",
+      "access": "Call or text, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://www.ncpgambling.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "runaway-safeline",
+      "name": "National Runaway Safeline",
+      "categories": [
+        "youth-family",
+        "housing"
+      ],
+      "description": "24/7 confidential support for young people who have run away or are thinking about it, and for their families. Offers crisis mediation and referrals.",
+      "descriptionEs": "Apoyo confidencial 24/7 para jóvenes que se han escapado o lo están pensando, y para sus familias. Ofrece mediación en crisis y referencias.",
+      "phone": "1-800-786-2929",
+      "email": null,
+      "website": "https://www.1800runaway.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Youth and families in crisis or thinking about running away.",
+      "access": "Call or text the hotline, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://www.1800runaway.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "poison-control",
+      "name": "Poison Control",
+      "categories": [
+        "medical"
+      ],
+      "description": "Free, 24/7 expert advice about poisonings, overdoses, and harmful substance exposures.",
+      "descriptionEs": "Asesoría gratuita 24/7 de expertos sobre envenenamientos, sobredosis y exposición a sustancias dañinas.",
+      "phone": "1-800-222-1222",
+      "email": null,
+      "website": "https://poisonhelp.hrsa.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone"
+      ],
+      "hours": "24/7",
+      "eligibility": "Anyone with a poisoning question or exposure.",
+      "access": "Call for advice. For a medical emergency, call 911.",
+      "accessibility": null,
+      "sourceUrl": "https://poisonhelp.hrsa.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "rainn",
+      "name": "RAINN National Sexual Assault Hotline",
+      "categories": [
+        "domestic-violence",
+        "mental-health"
+      ],
+      "description": "Free, confidential 24/7 support for survivors of sexual violence and their loved ones, with online chat and referrals to local services.",
+      "descriptionEs": "Apoyo gratuito y confidencial 24/7 para sobrevivientes de violencia sexual y sus seres queridos, con chat en línea y referencias a servicios locales.",
+      "phone": "1-800-656-4673",
+      "email": null,
+      "website": "https://www.rainn.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "sensitive": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Anyone affected by sexual violence.",
+      "access": "Call the hotline or chat online at rainn.org.",
+      "accessibility": null,
+      "sourceUrl": "https://www.rainn.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "samhsa-helpline",
+      "name": "SAMHSA National Helpline & FindTreatment.gov",
+      "categories": [
+        "addiction",
+        "mental-health"
+      ],
+      "description": "Free, confidential treatment referral and information service for substance use and mental health concerns, with an online locator for treatment programs.",
+      "descriptionEs": "Servicio gratuito y confidencial de referencia e información sobre tratamiento para uso de sustancias y salud mental, con un buscador en línea de programas de tratamiento.",
+      "phone": "1-800-662-4357",
+      "email": null,
+      "website": "https://findtreatment.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7, 365 days a year. English and Spanish.",
+      "eligibility": "Anyone seeking treatment or information for themselves or a family member.",
+      "access": "Call the helpline or search findtreatment.gov by ZIP code.",
+      "accessibility": null,
+      "sourceUrl": "https://www.samhsa.gov/find-help",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "smart-recovery",
+      "name": "SMART Recovery",
+      "categories": [
+        "addiction"
+      ],
+      "description": "Free self-help meetings and tools for people working on recovery from addictive behaviors, with in-person and online groups.",
+      "descriptionEs": "Reuniones y herramientas gratuitas de autoayuda para personas que trabajan en su recuperación de conductas adictivas, con grupos en persona y en línea.",
+      "phone": null,
+      "email": null,
+      "website": "https://smartrecovery.org/",
+      "address": null,
+      "area": "United States and online",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "in-person",
+        "online"
+      ],
+      "hours": null,
+      "eligibility": "Anyone seeking recovery from addictive behaviors.",
+      "access": "Find a meeting on the website.",
+      "accessibility": null,
+      "sourceUrl": "https://smartrecovery.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "ssa",
+      "name": "Social Security Administration",
+      "categories": [
+        "financial",
+        "disability",
+        "senior"
+      ],
+      "description": "Federal agency for retirement, disability (SSDI/SSI), and survivor benefits, including help applying for a new or replacement card.",
+      "descriptionEs": "Agencia federal para beneficios de jubilación, discapacidad (SSDI/SSI) y sobrevivientes, incluida ayuda para solicitar una tarjeta nueva o de reemplazo.",
+      "phone": "1-800-772-1213",
+      "email": null,
+      "website": "https://www.ssa.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online",
+        "in-person"
+      ],
+      "hours": "Monday–Friday, 7 am–7 pm local time",
+      "eligibility": "People who qualify for Social Security or Supplemental Security Income benefits.",
+      "access": "Call or apply online at ssa.gov.",
+      "accessibility": null,
+      "sourceUrl": "https://www.ssa.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "trevor",
+      "name": "The Trevor Project",
+      "categories": [
+        "lgbtq",
+        "mental-health",
+        "youth-family"
+      ],
+      "description": "24/7 crisis support and suicide prevention services for LGBTQ young people, by phone, text, or chat.",
+      "descriptionEs": "Apoyo en crisis y prevención del suicidio 24/7 para jóvenes LGBTQ, por teléfono, mensaje de texto o chat.",
+      "phone": "1-866-488-7386",
+      "phoneNote": "Text START to 678-678",
+      "email": null,
+      "website": "https://www.thetrevorproject.org/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "LGBTQ young people and anyone who needs support.",
+      "access": "Call, text START to 678-678, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://www.thetrevorproject.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "trans-lifeline",
+      "name": "Trans Lifeline",
+      "categories": [
+        "lgbtq",
+        "mental-health"
+      ],
+      "description": "Peer support crisis line by and for trans and questioning people, with no non-consensual active rescue.",
+      "descriptionEs": "Línea de crisis de apoyo entre pares por y para personas trans y personas que se cuestionan su identidad, sin rescate activo sin consentimiento.",
+      "phone": "877-565-5200",
+      "email": null,
+      "website": "https://translifeline.org/",
+      "address": null,
+      "area": "United States and Canada",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone"
+      ],
+      "hours": "Hours vary. Check the website before calling.",
+      "eligibility": "Trans, nonbinary, and questioning people, and their loved ones.",
+      "access": "Call the peer support line.",
+      "accessibility": null,
+      "sourceUrl": "https://translifeline.org/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "va-benefits",
+      "name": "U.S. Department of Veterans Affairs (VA)",
+      "categories": [
+        "veterans",
+        "financial",
+        "disability",
+        "housing",
+        "medical"
+      ],
+      "description": "Federal VA benefits, health care enrollment, disability claims, education, and housing programs for veterans and families.",
+      "descriptionEs": "Beneficios federales de VA, inscripción en salud, reclamos por discapacidad, educación y programas de vivienda para veteranos y familias.",
+      "phone": "1-800-827-1000",
+      "email": null,
+      "website": "https://www.va.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": "Help applying is free. Some health care and benefit programs have cost or eligibility rules.",
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online",
+        "in-person"
+      ],
+      "hours": null,
+      "eligibility": "Veterans, service members, and eligible family members.",
+      "access": "Call or visit va.gov to check eligibility and apply.",
+      "accessibility": null,
+      "sourceUrl": "https://www.va.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "eeoc",
+      "name": "U.S. Equal Employment Opportunity Commission (EEOC)",
+      "categories": [
+        "employment",
+        "legal"
+      ],
+      "description": "Federal agency that investigates complaints of workplace discrimination based on race, color, religion, sex, national origin, age, disability, or genetic information.",
+      "descriptionEs": "Agencia federal que investiga quejas de discriminación laboral por raza, color, religión, sexo, origen nacional, edad, discapacidad o información genética.",
+      "phone": "1-800-669-4000",
+      "email": null,
+      "website": "https://www.eeoc.gov/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": false,
+      "methods": [
+        "phone",
+        "online",
+        "in-person"
+      ],
+      "hours": null,
+      "eligibility": "Workers and job applicants who believe they were discriminated against.",
+      "access": "Call or visit the website to start an inquiry. Deadlines may apply.",
+      "accessibility": null,
+      "sourceUrl": "https://www.eeoc.gov/",
+      "verified": "2026-12-21"
+    },
+    {
+      "id": "veterans-crisis-line",
+      "name": "Veterans Crisis Line",
+      "categories": [
+        "veterans",
+        "mental-health"
+      ],
+      "description": "24/7 crisis support for veterans, service members, and their families. Dial 988 and press 1, or text 838255.",
+      "descriptionEs": "Apoyo en crisis 24/7 para veteranos, miembros del servicio y sus familias. Llama al 988 y presiona 1, o envía un texto al 838255.",
+      "phone": "988",
+      "phoneNote": "Press 1. Or text 838255",
+      "email": null,
+      "website": "https://www.veteranscrisisline.net/",
+      "address": null,
+      "area": "United States",
+      "scope": "national",
+      "zipsKey": "us",
+      "cost": "free",
+      "costNote": null,
+      "emergency": true,
+      "methods": [
+        "phone",
+        "online"
+      ],
+      "hours": "24/7",
+      "eligibility": "Veterans, service members, National Guard and Reserve, and their families.",
+      "access": "Dial 988 then press 1, text 838255, or chat online.",
+      "accessibility": null,
+      "sourceUrl": "https://www.veteranscrisisline.net/",
+      "verified": "2026-12-21"
+    }
+  ]
+}

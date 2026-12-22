@@ -40,6 +40,8 @@
       "nav.directory": "Directory",
       "nav.about": "About",
       "nav.privacy": "Privacy",
+      "nav.resources": "Community Resources",
+      "nav.resourcesShort": "Resources",
       "social.label": "Follow 217 Cares",
       "social.follow": "Follow us",
       "social.facebook": "Follow 217 Cares on Facebook",
@@ -95,6 +97,10 @@
       "count.weekOpen": " — only ones open right now",
       "count.none": "No pantries match those filters.",
       "count.one": "Showing 1 pantry",
+      "res.heading": "Community resources & support",
+      "res.sub": "These organizations may help with what you searched for.",
+      "res.more": "See matching resources on the Community Resources page",
+      "res.food": "Looking for food? The pantry list above shows what is open now.",
       "status.open": "Open now · until {time}",
       "status.today": "Today at {time}",
       "status.tomorrow": "Tomorrow at {time}",
@@ -218,6 +224,8 @@
       "nav.directory": "Directorio",
       "nav.about": "Acerca de",
       "nav.privacy": "Privacidad",
+      "nav.resources": "Recursos comunitarios",
+      "nav.resourcesShort": "Recursos",
       "social.label": "Sigue a 217 Cares",
       "social.follow": "Síguenos",
       "social.facebook": "Sigue a 217 Cares en Facebook",
@@ -273,6 +281,10 @@
       "count.weekOpen": " — solo las abiertas ahora",
       "count.none": "Ninguna despensa coincide con esos filtros.",
       "count.one": "Mostrando 1 despensa",
+      "res.heading": "Recursos y apoyo comunitario",
+      "res.sub": "Estas organizaciones pueden ayudar con lo que buscaste.",
+      "res.more": "Ver recursos que coinciden en la página de Recursos comunitarios",
+      "res.food": "¿Buscas comida? La lista de despensas arriba muestra qué está abierto ahora.",
       "status.open": "Abierto ahora · hasta {time}",
       "status.today": "Hoy a las {time}",
       "status.tomorrow": "Mañana a las {time}",
@@ -2057,6 +2069,114 @@
     }
   }
 
+  /* ---------------- community resources in the search ---------------- */
+
+  var resourcesData = null;
+
+  function fetchResources() {
+    return fetch("data/resources.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (json) {
+      resourcesData = json;
+      return json;
+    }).catch(function () { return null; });
+  }
+
+  function resNorm(s) {
+    return String(s || "").toLowerCase()
+      .replace(/[\u2019\u2018]/g, "'").replace(/[^a-z0-9' ]+/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function resCompact(s) { return resNorm(s).replace(/'/g, ""); }
+
+  var RES_STOP = ["i", "im", "a", "an", "the", "to", "need", "my", "me", "for", "and", "or",
+    "of", "in", "on", "is", "it", "can", "cant", "help", "with", "some", "someone", "get",
+    "how", "do", "you", "your", "are", "at", "please"];
+
+  function resourceMatches(q) {
+    if (!resourcesData || !resourcesData.resources) return null;
+    var nq = " " + resNorm(q) + " ";
+    var cq = " " + resCompact(q) + " ";
+    var ids = {}, cats = {}, directory = false, hit = false;
+    (resourcesData.phrases || []).forEach(function (p) {
+      var matched = (p.phrases || []).some(function (ph) {
+        var np = resNorm(ph), cp = resCompact(ph);
+        return (np && nq.indexOf(" " + np + " ") !== -1) ||
+          (cp && cq.indexOf(" " + cp + " ") !== -1);
+      });
+      if (!matched) return;
+      hit = true;
+      if (p.directory) directory = true;
+      (p.ids || []).forEach(function (id) { ids[id] = true; });
+      (p.categories || []).forEach(function (c) { cats[c] = true; });
+    });
+    var list = [];
+    if (hit) {
+      list = resourcesData.resources.filter(function (r) {
+        return ids[r.id] || r.categories.some(function (c) { return cats[c]; });
+      });
+    } else {
+      var words = resCompact(q).split(" ").filter(function (w) {
+        return w.length > 1 && RES_STOP.indexOf(w) === -1;
+      });
+      if (words.length) {
+        list = resourcesData.resources.filter(function (r) {
+          var hay = resCompact([r.name, r.description, r.descriptionEs, r.area, r.address].join(" "));
+          return words.every(function (w) { return hay.indexOf(w) !== -1; });
+        });
+      }
+    }
+    return { list: list, directory: directory };
+  }
+
+  function resCategoryNames(r) {
+    if (!resourcesData.categories) return "";
+    return r.categories.slice(0, 2).map(function (id) {
+      for (var j = 0; j < resourcesData.categories.length; j++) {
+        if (resourcesData.categories[j].id === id) {
+          return lang === "es" ? resourcesData.categories[j].es : resourcesData.categories[j].en;
+        }
+      }
+      return id;
+    }).join(" · ");
+  }
+
+  function renderResourceMatches() {
+    var panel = document.getElementById("resource-matches");
+    var listEl = document.getElementById("res-match-list");
+    var more = document.getElementById("res-more");
+    var food = document.getElementById("res-matches-food");
+    if (!panel || !listEl || !more) return;
+    var q = (state.q || "").trim();
+    if (q.length < 2) { panel.hidden = true; return; }
+    var match = resourceMatches(q);
+    if (!match) { panel.hidden = true; return; }
+    if (food) food.hidden = !match.directory;
+    if (!match.list.length && !match.directory) { panel.hidden = true; return; }
+    listEl.innerHTML = "";
+    var limit = Math.min(match.list.length, 4);
+    for (var i = 0; i < limit; i++) {
+      var r = match.list[i];
+      var li = el("li", "res-match-item");
+      var a = el("a", "res-match-name", r.name);
+      a.href = "resources?q=" + encodeURIComponent(q) + "#resource-" + encodeURIComponent(r.id);
+      li.appendChild(a);
+      var cats = resCategoryNames(r);
+      if (cats) li.appendChild(el("span", "res-match-cat", cats));
+      li.appendChild(el("p", "res-match-desc", lang === "es" ? r.descriptionEs : r.description));
+      if (r.phone) {
+        var tel = el("a", "res-match-phone", r.phone);
+        tel.href = "tel:" + String(r.phone).replace(/[^0-9+]/g, "");
+        li.appendChild(tel);
+      }
+      listEl.appendChild(li);
+    }
+    more.href = "resources?q=" + encodeURIComponent(q);
+    panel.hidden = false;
+  }
+
   function render() {
     var now = chicagoNow();
     renderLive(now);
@@ -2074,6 +2194,7 @@
 
     if (state.view === "cards") renderCards(now);
     else renderWeek(now);
+    renderResourceMatches();
 
     document.getElementById("view-cards").classList.toggle("is-active", state.view === "cards");
     document.getElementById("view-week").classList.toggle("is-active", state.view === "week");
@@ -2319,6 +2440,10 @@
     window.addEventListener("online", function () { retry(); });
     window.addEventListener("offline", function () {
       if (data) showOffline(t("offline.off"));
+    });
+
+    fetchResources().then(function () {
+      if (data) renderResourceMatches();
     });
 
     fetchCalendar().then(function (cal) {

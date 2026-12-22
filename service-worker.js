@@ -1,5 +1,5 @@
 /* 217 Cares — offline shell for the pantry list */
-var VERSION = "217cares-v111";
+var VERSION = "217cares-v112";
 // The pages link the EmailJS scripts as ?v=<this number>, so a cached page asks
 // for a different URL after each release. BUILD keeps the shell list in step.
 var BUILD = VERSION.replace("217cares-v", "");
@@ -14,6 +14,8 @@ var SHELL = [
   "assets/install.js",
   "assets/emailjs-config.js?v=" + BUILD,
   "assets/report-send.js?v=" + BUILD,
+  "assets/resources.js",
+  "resources.html",
   "assets/logo.png",
   "assets/favicon-32.png",
   "assets/favicon-192.png",
@@ -22,7 +24,8 @@ var SHELL = [
   "assets/icon-512.png",
   "manifest.webmanifest",
   "data/pantries.json",
-  "data/calendar.json"
+  "data/calendar.json",
+  "data/resources.json"
 ];
 
 self.addEventListener("install", function (event) {

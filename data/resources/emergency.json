@@ -1,0 +1,74 @@
+[
+  {
+    "id": "911",
+    "label": "911",
+    "name": "Emergency services",
+    "nameEs": "Servicios de emergencia",
+    "desc": "Immediate danger or medical emergencies.",
+    "descEs": "Peligro inmediato o emergencias médicas.",
+    "tel": "911"
+  },
+  {
+    "id": "988",
+    "label": "988",
+    "name": "988 Suicide & Crisis Lifeline",
+    "nameEs": "988 Línea de Prevención del Suicidio y Crisis",
+    "desc": "Suicide and mental health crisis support. Call or text, 24/7.",
+    "descEs": "Apoyo en crisis de salud mental y suicidio. Llama o envía un texto, 24/7.",
+    "tel": "988"
+  },
+  {
+    "id": "211",
+    "label": "211",
+    "name": "211 Illinois",
+    "nameEs": "211 Illinois",
+    "desc": "Community resource referrals. Call 211 or text your ZIP code to 898211, 24/7.",
+    "descEs": "Referencias a recursos comunitarios. Llama al 211 o envía tu código postal por texto al 898211, 24/7.",
+    "tel": "211"
+  },
+  {
+    "id": "samhsa",
+    "label": "1-800-662-4357",
+    "name": "SAMHSA National Helpline",
+    "nameEs": "Línea Nacional de SAMHSA",
+    "desc": "Substance use treatment referrals, 24/7. Free and confidential.",
+    "descEs": "Referencias a tratamiento por uso de sustancias, 24/7. Gratis y confidencial.",
+    "tel": "18006624357"
+  },
+  {
+    "id": "ndvh",
+    "label": "1-800-799-7233",
+    "name": "National Domestic Violence Hotline",
+    "nameEs": "Línea Nacional de Violencia Doméstica",
+    "desc": "Confidential support and safety planning, 24/7. Text START to 88788.",
+    "descEs": "Apoyo confidencial y plan de seguridad, 24/7. Envía START por texto al 88788.",
+    "tel": "18007997233"
+  },
+  {
+    "id": "sojourn",
+    "label": "217-726-5200",
+    "name": "Sojourn local domestic violence crisis hotline",
+    "nameEs": "Línea local de crisis de Sojourn",
+    "desc": "24/7 crisis line and shelter for survivors in Central Illinois.",
+    "descEs": "Línea de crisis y refugio 24/7 para sobrevivientes en el centro de Illinois.",
+    "tel": "2177265200"
+  },
+  {
+    "id": "mcr",
+    "label": "217-788-7070",
+    "name": "Memorial Mobile Crisis Response",
+    "nameEs": "Respuesta Móvil de Crisis de Memorial",
+    "desc": "24/7 mental health crisis support in Sangamon and nearby counties. No fee.",
+    "descEs": "Apoyo en crisis de salud mental 24/7 en Sangamon y condados cercanos. Sin costo.",
+    "tel": "2177887070"
+  },
+  {
+    "id": "heartland",
+    "label": "217-803-5235",
+    "name": "Heartland Housing Helpline",
+    "nameEs": "Línea de Vivienda de Heartland",
+    "desc": "Housing help and Coordinated Entry for Sangamon County. Mon–Fri 9 am–4 pm.",
+    "descEs": "Ayuda de vivienda y Entrada Coordinada para el condado de Sangamon. Lun–Vie 9 a. m.–4 p. m.",
+    "tel": "2178035235"
+  }
+]

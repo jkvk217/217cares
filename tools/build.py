@@ -17,6 +17,7 @@ FILES = [
     "index.html",
     "about.html",
     "privacy.html",
+    "resources.html",
     "poster.html",
     "manifest.webmanifest",
     "service-worker.js",
@@ -26,7 +27,7 @@ FILES = [
 
 # The EmailJS scripts are linked with ?v=<build>, so a cached page asks for a new
 # URL after a release. These pages must agree with the service worker's shell.
-PAGES = ["index.html", "about.html", "privacy.html", "es/about.html", "es/privacy.html"]
+PAGES = ["index.html", "resources.html", "about.html", "privacy.html", "es/about.html", "es/privacy.html"]
 VERSIONED = ["assets/emailjs-config.js", "assets/report-send.js"]
 
 

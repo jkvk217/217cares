@@ -157,7 +157,7 @@ def page(pantry, checked):
     text-underline-offset:2px; }}
   footer .foot-links span {{ color:var(--muted); margin:0 6px; }}
   footer .copy {{ margin:32px 0 0; font-size:11.5px; font-style:italic; text-align:center; color:#6d766d; }}
-  .nav {{ display:flex; align-items:center; gap:16px; margin-bottom:18px;
+  .nav {{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-bottom:18px;
     font-size:13px; font-weight:600; }}
   .nav > a {{ color:var(--green); text-decoration:none; padding-bottom:2px;
     border-bottom:1px solid rgba(20,80,60,.28); }}
@@ -173,6 +173,7 @@ def page(pantry, checked):
 <div class="wrap">
   <nav class="nav" aria-label="Site">
     <a href="../">Directory</a>
+    <a href="../resources">Resources</a>
     <a href="../about">About</a>
     <a href="../privacy">Privacy</a>
     <span class="social">
@@ -196,7 +197,7 @@ def page(pantry, checked):
     <p class="disclaimer"><strong>Hours and rules may change without notice — check with the pantry before you make the trip.</strong></p>
     <p class="disclaimer"><strong>This page is unofficial and not run by any of the organizations listed.</strong></p>
     <p class="foot-links">
-      <a href="../about">About</a><span aria-hidden="true"> · </span><a href="../privacy">Privacy</a>
+      <a href="../resources">Community Resources</a><span aria-hidden="true"> · </span><a href="../about">About</a><span aria-hidden="true"> · </span><a href="../privacy">Privacy</a>
     </p>
     <div class="social social-foot">
       <a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on Facebook">{fb}</a>
@@ -296,6 +297,7 @@ def main():
                "  <url><loc>%s</loc></url>" % SITE,
                "  <url><loc>%sabout</loc></url>" % SITE,
                "  <url><loc>%sprivacy</loc></url>" % SITE,
+               "  <url><loc>%sresources</loc></url>" % SITE,
                "  <url><loc>%ses/about</loc></url>" % SITE,
                "  <url><loc>%ses/privacy</loc></url>" % SITE]
     for pantry in data["pantries"]:

@@ -1,0 +1,133 @@
+[
+  {
+    "phrases": ["i'm homeless", "i am homeless", "homeless", "need shelter", "a shelter", "sleeping in my car", "sleeping outside", "no place to stay", "couch surfing"],
+    "categories": ["housing"],
+    "ids": ["heartland-housed", "helping-hands", "contact-ministries", "inner-city-mission", "youth-service-bureau"]
+  },
+  {
+    "phrases": ["i need rehab", "need rehab", "rehab", "addiction", "addicted", "drugs", "alcohol", "drinking", "opioid", "withdrawal", "sober", "overdose"],
+    "categories": ["addiction"],
+    "ids": ["siu-start", "illinois-helpline", "samhsa-helpline"]
+  },
+  {
+    "phrases": ["i can't pay rent", "i cant pay rent", "can't pay rent", "cant pay rent", "behind on rent", "rent help", "eviction", "evicted", "utility bill", "shut off", "shutoff", "light bill"],
+    "categories": ["rent-utility"],
+    "ids": ["heartland-housed", "sangamon-community-resources", "cwlp-project-relief", "salvation-army", "land-of-lincoln"]
+  },
+  {
+    "phrases": ["i need someone to talk to", "someone to talk to", "need to talk", "feel alone", "so lonely", "lonely", "depressed", "anxious", "panic attack", "hopeless", "suicidal", "want to die", "end my life", "hurt myself"],
+    "categories": ["mental-health", "grief"],
+    "ids": ["988-lifeline", "memorial-behavioral-health", "memorial-mobile-crisis", "nami"]
+  },
+  {
+    "phrases": ["i'm being abused", "im being abused", "being abused", "abused", "abuse", "domestic violence", "violent partner", "scared of my partner", "sexual assault", "raped", "assaulted", "sexually abused"],
+    "categories": ["domestic-violence"],
+    "ids": ["sojourn", "prairie-casa", "thehotline", "rainn"]
+  },
+  {
+    "phrases": ["i'm pregnant", "im pregnant", "pregnant", "new baby", "child care", "childcare", "daycare", "day care"],
+    "categories": ["childcare"],
+    "ids": ["cccc-childcare", "idhs-sangamon"]
+  },
+  {
+    "phrases": ["i lost my job", "lost my job", "unemployed", "fired", "need a job", "find a job", "job training", "resume"],
+    "categories": ["employment"],
+    "ids": ["worknet-springfield", "llcc-adult-ed"]
+  },
+  {
+    "phrases": ["no health insurance", "uninsured", "can't afford a doctor", "doctor", "dentist", "toothache", "prescription", "medicine", "medication"],
+    "categories": ["medical"],
+    "ids": ["central-counties", "siu-salvation-army-clinic", "healthcare-gov", "medicaid-gov"]
+  },
+  {
+    "phrases": ["can't afford food", "cant afford food", "need food", "hungry", "groceries", "food pantry", "free meal"],
+    "directory": true,
+    "categories": [],
+    "ids": []
+  },
+  {
+    "phrases": ["veteran", "veterans", "va benefits", "military"],
+    "categories": ["veterans"],
+    "ids": ["vac-sangamon", "springfield-va-clinic", "veterans-crisis-line", "va-benefits"]
+  },
+  {
+    "phrases": ["senior", "seniors", "older adult", "older adults", "medicare", "grandparent", "aging"],
+    "categories": ["senior"],
+    "ids": ["senior-services", "agelinc", "medicare", "ssa"]
+  },
+  {
+    "phrases": ["disability", "disabled", "wheelchair", "blind", "deaf", "home ramp", "accessibility"],
+    "categories": ["disability"],
+    "ids": ["scil", "ada-network", "ssa", "agelinc"]
+  },
+  {
+    "phrases": ["i need a ride", "need a ride", "bus pass", "bus", "transportation", "paratransit", "ride to"],
+    "categories": ["transportation"],
+    "ids": ["smtd", "senior-services", "vac-sangamon"]
+  },
+  {
+    "phrases": ["lost my id", "state id", "birth certificate", "eviction notice", "court date", "need a lawyer", "legal help", "sued", "custody"],
+    "categories": ["legal"],
+    "ids": ["land-of-lincoln", "lincoln-library-legal", "ilao-new-leaf"]
+  },
+  {
+    "phrases": ["expunge", "expungement", "clear my record", "seal my record", "felony", "probation", "reentry", "prison", "jail"],
+    "categories": ["reentry"],
+    "ids": ["ilao-new-leaf", "land-of-lincoln"]
+  },
+  {
+    "phrases": ["gambling", "gambler", "betting", "casino", "sports betting"],
+    "categories": ["gambling"],
+    "ids": ["illinois-helpline", "problem-gambling", "gamblers-anonymous", "siu-start"]
+  },
+  {
+    "phrases": ["trafficking", "trafficked", "forced labor", "being sold"],
+    "categories": ["trafficking"],
+    "ids": ["trafficking-hotline"]
+  },
+  {
+    "phrases": ["immigration", "immigrant", "refugee", "ice", "deportation", "green card", "daca", "english classes", "esl"],
+    "categories": ["immigration"],
+    "ids": ["icirr-fsn", "llcc-adult-ed"]
+  },
+  {
+    "phrases": ["disaster", "house fire", "flood", "tornado", "storm damage", "evacuated"],
+    "categories": ["disaster"],
+    "ids": ["red-cross", "fema"]
+  },
+  {
+    "phrases": ["my pet", "dog food", "cat food", "pet food", "vet", "veterinary", "my dog", "my cat"],
+    "categories": ["pet-food"],
+    "ids": ["apl-pet-food", "animal-emergency-clinic"]
+  },
+  {
+    "phrases": ["grief", "grieving", "someone died", "passed away", "loss", "funeral", "mourning"],
+    "categories": ["grief"],
+    "ids": ["griefshare", "memorial-behavioral-health", "nami", "988-lifeline"]
+  },
+  {
+    "phrases": ["lgbtq", "lgbt", "gay", "lesbian", "bisexual", "trans", "transgender", "queer", "coming out"],
+    "categories": ["lgbtq"],
+    "ids": ["phoenix-center", "trevor", "trans-lifeline"]
+  },
+  {
+    "phrases": ["need clothes", "clothing", "clothes", "shower", "hygiene", "toiletries", "laundry", "household items"],
+    "categories": ["clothing-hygiene"],
+    "ids": ["contact-ministries", "helping-hands", "phoenix-center"]
+  },
+  {
+    "phrases": ["ged", "high school diploma", "esl", "english class", "computer class", "internet access", "digital literacy"],
+    "categories": ["education"],
+    "ids": ["llcc-adult-ed", "lincoln-library"]
+  },
+  {
+    "phrases": ["runaway", "teenager", "my teen", "youth shelter", "young adult"],
+    "categories": ["youth-family"],
+    "ids": ["youth-service-bureau", "runaway-safeline", "childhelp", "trevor"]
+  },
+  {
+    "phrases": ["snap", "food stamps", "medicaid", "cash assistance", "social security", "ssi", "benefits", "apply for benefits"],
+    "categories": ["financial"],
+    "ids": ["idhs-sangamon", "ssa", "211-illinois"]
+  }
+]
