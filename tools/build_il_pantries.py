@@ -486,6 +486,7 @@ def page(m, dataset, lang):
   <link rel="canonical" href="{canonical}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Illinois Help Network" />
+  <meta property="fb:app_id" content="2166854617304068" />
   <meta property="og:locale" content="{og_locale}" />
   <meta property="og:locale:alternate" content="{og_locale_alt}" />
   <meta property="og:title" content="{title}" />

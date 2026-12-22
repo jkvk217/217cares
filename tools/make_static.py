@@ -120,6 +120,7 @@ def page(pantry, checked):
 <link rel="canonical" href="{site}food#{pid}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Illinois Help Network — Food Pantries of Springfield" />
+<meta property="fb:app_id" content="2166854617304068" />
 <meta property="og:title" content="{name} — {hours}" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{site}food#{pid}" />
