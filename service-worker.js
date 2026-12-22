@@ -1,5 +1,5 @@
 /* 217 Cares — offline shell for the pantry list */
-var VERSION = "217cares-v117";
+var VERSION = "217cares-v118";
 // The pages link the EmailJS scripts as ?v=<this number>, so a cached page asks
 // for a different URL after each release. BUILD keeps the shell list in step.
 var BUILD = VERSION.replace("217cares-v", "");
@@ -9,6 +9,7 @@ var SHELL = [
   "assets/styles.css",
   "assets/app.js",
   "assets/scroll-top.js",
+  "assets/theme.js",
   "assets/lang-sync.js",
   "assets/contact.js",
   "assets/install.js",

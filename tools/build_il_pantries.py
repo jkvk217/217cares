@@ -474,6 +474,7 @@ def page(m, dataset, lang):
   <link rel="alternate" hreflang="es" href="{site}es/pantries/{slug}" />
   <link rel="stylesheet" href="{assets}/styles.css" />
   <script src="{assets}/scroll-top.js"></script>
+  <script src="{assets}/theme.js"></script>
   <script src="{assets}/lang-sync.js"></script>
 </head>
 <body id="top">
@@ -482,6 +483,7 @@ def page(m, dataset, lang):
   <nav class="site-nav" aria-label="{nav_label}">
     <div class="wrap">
       <a class="site-nav-mark" href="{home}"><img src="{assets}/icon-192.png" alt="217 Cares" width="52" height="52" /></a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg></button>
       <ul class="social-links site-nav-social" aria-label="{follow_aria}">
         <li><a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="{fb_aria}">{fb}</a></li>
         <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="{yt_aria}">{yt}</a></li>
