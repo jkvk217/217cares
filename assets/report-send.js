@@ -41,7 +41,7 @@
         subject: data.subject,
         message: data.message,
         reply_to: data.email || "",
-        from_name: "217 Cares site"
+        from_name: "Illinois Help Network site"
       }
     };
 

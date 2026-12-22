@@ -14,7 +14,7 @@
     "new_records": 168,
     "nearby_service_listings": 15,
     "comprehensive": false,
-    "warning": "Combined original starter extract and researched supplement. All qualifying municipality pages have at least one published food assistance lead, but this is not an exhaustive pantry census. No records have been independently confirmed by 217 Cares. Check current hours, eligibility and physical addresses before travel. Some programs are in nearby municipalities and specifically serve the page municipality; record.city is the actual distribution city. Cross-listed programs may appear on more than one page. Null means unavailable or conflicting. Some entries are specialty food programs, meals, referrals, or micro-pantries."
+    "warning": "Combined original starter extract and researched supplement. All qualifying municipality pages have at least one published food assistance lead, but this is not an exhaustive pantry census. No records have been independently confirmed by Illinois Help Network. Check current hours, eligibility and physical addresses before travel. Some programs are in nearby municipalities and specifically serve the page municipality; record.city is the actual distribution city. Cross-listed programs may appear on more than one page. Null means unavailable or conflicting. Some entries are specialty food programs, meals, referrals, or micro-pantries."
   },
   "municipalities": [
     {
@@ -32,7 +32,7 @@
           "services": "No ID required; check-in with name and address; groceries include fresh and shelf-stable items.",
           "hours": "Thursday 6:30–8:30 PM; Saturday 9–11 AM",
           "source_url": "https://food4thesoul.org/addison-il-food-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -46,7 +46,7 @@
           "services": "Client-choice pantry for township residents, twice monthly. Enter door 8. Emergency assistance by phone Mon–Fri 8 AM–4 PM.",
           "hours": "Monday 5–7 PM; Wednesday 9–11 AM and 1–3 PM",
           "source_url": "https://www.addisontownship.com/food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -60,7 +60,7 @@
           "services": "Food and clothing assistance; visit to apply; contact to verify distribution hours.",
           "hours": "Mon/Tue/Thu/Fri 9 AM–noon",
           "source_url": "https://addisoncommunityswitchboard.org/contact",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -80,7 +80,7 @@
           "services": "Food assistance; open to people in need; no documents listed. Leave a message for a callback.",
           "hours": "By phone; leave a message",
           "source_url": "https://search.211illinois.org/search/a72623b3-457e-5828-9547-7a60e017804e",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -94,7 +94,7 @@
           "services": "Serves Algonquin and Lake in the Hills residents; proof of residency and registration required. Twice monthly. Located in Lake in the Hills.",
           "hours": "Tuesday and Thursday 9:30–11:30 AM; first and third Saturday 9:30–11:30 AM",
           "source_url": "https://alithfoodpantry.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -230,7 +230,7 @@
           "services": "Serves Hanover Township, including parts of Bartlett. Weekly groceries; qualifying home delivery; ID and current utility bill for application.",
           "hours": "Mon/Wed/Fri 9:30 AM–3 PM; Tue/Thu 9:30 AM–6 PM; Sat 9 AM–noon",
           "source_url": "https://www.hanover-township.org/Home/Components/News/News/982/16",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -244,7 +244,7 @@
           "services": "Parish pantry; food and household necessities. Contact parish to confirm eligibility and distribution schedule.",
           "hours": null,
           "source_url": "https://www.stpeterdamian.org/general-5-5",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -264,7 +264,7 @@
           "services": "Groceries and household supplies for Batavia and Batavia Township households in need; contact for registration.",
           "hours": "Tue 1–3 PM; Wed/Thu 6:30–7:30 PM; Fri 10 AM–noon",
           "source_url": "https://bataviafoodpantry.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -318,7 +318,7 @@
           "services": "Free monthly shelf-stable food packages for households in financial hardship; bring identification.",
           "hours": "First Wed 9:15 am-11:15 am",
           "source_url": "https://search.ne211.org/search/6ab73361-13bf-5076-aa3a-7e3909c1efab",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -332,7 +332,7 @@
           "services": "Drive-through groceries for Boone County residents; ID required for holiday giveaways. Published Thursday hours conflict; call to confirm.",
           "hours": null,
           "source_url": "https://search.ne211.org/search/c9edcd0d-c8f9-551a-b775-99a126cbe919",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -346,7 +346,7 @@
           "services": "Self-service food cupboard; Outdoor food box available to anyone without paperwork; stock varies.",
           "hours": "Food boxes available Mon-Sun 24 hours",
           "source_url": "https://search.211illinois.org/search/6be41ffc-7e3a-580d-9e95-bace9d386b43",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -360,7 +360,7 @@
           "services": "Food pantry; contact to confirm eligibility.",
           "hours": "Thursday 3:30–5 PM",
           "source_url": "https://extension.illinois.edu/bdo/food-pantries",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -374,7 +374,7 @@
           "services": "Outdoor blessing box; availability varies.",
           "hours": null,
           "source_url": "https://extension.illinois.edu/bdo/food-pantries",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -394,7 +394,7 @@
           "services": "Free grocery distribution. Service area: Cook, ZIP CODE: 60402, 60804, 60304, 60644",
           "hours": "Friday 5:00 PM - 7:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/ebenezer-christian-reformed-church/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -408,7 +408,7 @@
           "services": "Free grocery distribution. Service area: ZIP CODE: 60402, 60534, 60546, 60804",
           "hours": "Thursday 5:00 PM - 7:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/christian-life-center/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -422,7 +422,7 @@
           "services": "Older-adult grocery distribution in Cook County.",
           "hours": "First and third Thursday 12:30–2 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/pav-ymca/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -482,7 +482,7 @@
           "services": "Free grocery distribution. Service area: ZIP CODE: 60406, 60472",
           "hours": "Friday 9:15 AM - 11:15 AM",
           "source_url": "https://www.chicagosfoodbank.org/locations/incarnation-church/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -496,7 +496,7 @@
           "services": "Free grocery distribution. Service area: Blue Island, Robbins, Dixmoor, Posen, Riverdale, Calumet Park",
           "hours": "Tuesday 9:30 AM - 1:30 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/blue-cap/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -510,7 +510,7 @@
           "services": "Grocery boxes; pantry items may include staples, bread and meat.",
           "hours": "Wednesday 1–3 PM; Thursday 9:30–11:30 AM",
           "source_url": "https://www.salvationarmyusa.org/il/blue-island/burr-oak-avenue-corps/hunger/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -550,7 +550,7 @@
           "services": "Vernon Township residents; contact for eligibility and documents. Emergency food assistance Mon–Fri 9 AM–4 PM.",
           "hours": "Second and fourth Tue 9 AM–1 PM",
           "source_url": "https://search.211illinois.org/search/c0b43c3c-647c-5f82-a7d7-16162ca1df4a",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -570,7 +570,7 @@
           "services": "Free grocery distribution. Service area: Burbank plus N: 103rd St., S: 87th St., W: Pulaski, E: Harlem",
           "hours": "Tuesday 9:00 AM - 11:00 AM Thursday 1:00 PM - 3:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/our-saviors-lutheran-church/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -584,7 +584,7 @@
           "services": "Self-service pantry in library vestibule; open to all; call 708-430-3688 to confirm availability.",
           "hours": "Mon 9:00am - 9:00pm Tue 9:00am - 9:00pm Wed 9:00am - 9:00pm Thu 9:00am - 9:00pm Fri 9:00am - 5:00pm Sat 9:00am - 5:00pm",
           "source_url": "https://search.211illinois.org/search/6ee580f3-8aa9-5d07-a5bf-cfe2639971b5",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -604,7 +604,7 @@
           "services": "Free grocery distribution. Emergency groceries for Calumet City residents. Food bank lists 768 Lincoln Ave; city page lists 202 155th Place. Call to confirm distribution location and hours before visiting.",
           "hours": null,
           "source_url": "https://www.chicagosfoodbank.org/locations/calumet-city-resources-inc/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -618,7 +618,7 @@
           "services": "Serves Calumet City and other specified south suburbs; located in South Holland.",
           "hours": "Saturday 9:30 AM–noon",
           "source_url": "https://www.chicagosfoodbank.org/locations/covenant-ucc/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -638,7 +638,7 @@
           "services": "Indoor grocery distribution; call pantry coordinator for details.",
           "hours": "Mon and Fri 9–11:30 AM",
           "source_url": "https://goodsamcarbondale.com/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -652,7 +652,7 @@
           "services": "Food pantry at Victory Dream Center; published schedules vary, call ahead.",
           "hours": null,
           "source_url": "https://heroes.siu.edu/community-resources.php",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -666,7 +666,7 @@
           "services": "Food pantry; call to confirm eligibility.",
           "hours": "1st, 3rd, 4th Thu 9 AM–noon; 2nd Thu 4–7 PM",
           "source_url": "https://heroes.siu.edu/community-resources.php",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -680,7 +680,7 @@
           "services": "Food pantry; call ahead.",
           "hours": "Friday 10 AM–noon",
           "source_url": "https://heroes.siu.edu/community-resources.php",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -694,7 +694,7 @@
           "services": "Food pantry; call ahead.",
           "hours": "Monday 10 AM–1 PM",
           "source_url": "https://heroes.siu.edu/community-resources.php",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -708,7 +708,7 @@
           "services": "For SIUC or John A Logan students; bring student ID or class schedule. Two bags of staples and supplies every three weeks.",
           "hours": null,
           "source_url": "https://siucwesley.org/food-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -728,7 +728,7 @@
           "services": "Monthly food assistance for residents of Carol Stream, Glen Ellyn, Warrenville, Wheaton, Glendale Heights and Winfield. First-time intake: photo ID and current proof of address.",
           "hours": "Monday and Wednesday, 9:00 am - 12:00 pm Tuesday and Thursday, 12:00 pm - 3:00 pm",
           "source_url": "https://search.211dupage.gov/search/8e7eb49d-7114-5db7-a6b1-307b64d752e3",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -742,7 +742,7 @@
           "services": "Food pantry for Bloomingdale Township residents. Walk in, bring photo ID and proof of residence.",
           "hours": "Tuesday and Thursday, 5:00 pm - 7:00 pm",
           "source_url": "https://search.211dupage.gov/search/5486d4ee-cb7c-5d73-9b15-e3e607cd77ae",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -756,7 +756,7 @@
           "services": "Drive-through food, toiletries and cleaning supplies. Township website lists same street address as West Chicago; confirm before travel.",
           "hours": "Wed 10–11:45 AM; senior pantry Wed 12:30–1:15 PM",
           "source_url": "https://waynetownshipfoodpantry.com/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -776,7 +776,7 @@
           "services": "Serves Carpentersville, East/West Dundee, Sleepy Hollow, Pingree Grove and Gilberts; in-person shopping, online pickup and qualifying home delivery.",
           "hours": "Mon/Wed/Fri 10 AM–noon; Wednesday evening (call to confirm times)",
           "source_url": "https://www.fish-food-pantry.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -790,7 +790,7 @@
           "services": "Pre-registration; Wednesday appointment required, Thursday walk-ups accepted; confirm eligibility.",
           "hours": "Wednesday 5–7 PM; Thursday 5:30–8 PM",
           "source_url": "https://www.d300foodpantry.org/about-us/locations-operations/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1546,7 +1546,7 @@
           "services": "Service area is school districts 47 and 155; eligible households can visit twice monthly. Outside area may be served once. Bring photo ID and current proof of address; pantry website has current details.",
           "hours": "Mon, Wed 10 am-2 pm, Thu 5 pm-7 pm, Fri 10 am-2 pm, Sat 9 am-12 pm",
           "source_url": "https://search.ne211.org/search/86373ece-fdf9-5772-9c15-2c32cd69c7b9",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1586,7 +1586,7 @@
           "services": "Open to anyone needing groceries; complete intake and remain in vehicle for curbside pickup.",
           "hours": "Tuesday and Friday, 1:00 pm - 3:00 pm",
           "source_url": "https://search.211dupage.gov/search/f8232098-7b4e-5ac8-8622-327d24154ed3?entry=search_card",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1600,7 +1600,7 @@
           "services": "Drive-through groceries for Burr Ridge, Darien, Willowbrook and some unincorporated areas of Clarendon Hills/Hinsdale. ID with address required. City and 211 listings conflict on location details and hours; call ahead.",
           "hours": null,
           "source_url": "https://search.211dupage.gov/search/e822be67-db13-57cc-bba1-b87e5d41835a",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1688,7 +1688,7 @@
           "services": "Free grocery distribution. Service area: Arlington Heights, Elk Grove, Mount Prospect, Rosemont, Des Plaines",
           "hours": "Thursday 9:30 AM - 11:45 AM Thursday 1:00 PM - 2:45 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/des-plaines-corps-community-center/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1702,7 +1702,7 @@
           "services": "Des Plaines residents; groceries and clothing; new clients arrive at least an hour before closing with ID, address/income proof and children's birth certificates.",
           "hours": "Tue 12:30–3 PM; Sat 9:30 AM–noon",
           "source_url": "https://www.selfhelppantry.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1716,7 +1716,7 @@
           "services": "Shelf-stable food; Des Plaines residency proof and first-time registration; use ramp entrance from rear parking lot.",
           "hours": "2nd and 4th Tuesday 3–7 PM",
           "source_url": "https://www.caminorising.org/communitypantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1756,7 +1756,7 @@
           "services": "Groceries for people unable to afford them; walk in during distribution, no paperwork listed.",
           "hours": "Thursday, 10:00 am - 12:00 pm",
           "source_url": "https://search.211dupage.gov/search/e076582b-c5a6-556e-8d5a-3b16f9ab8a8c",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1770,7 +1770,7 @@
           "services": "For eligible residents of Downers Grove, Westmont and parts of Lemont in DuPage County. Bring ID and address documentation; call to confirm appointment.",
           "hours": "Thursday, 8:15 am - 10:30 am",
           "source_url": "https://search.211dupage.gov/search/d061cdee-cede-5ec9-a3d1-0fa334553c08",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1784,7 +1784,7 @@
           "services": "Weekly drive-up or walk-up groceries for Downers Grove, Westmont, Lisle, Darien and Woodridge residents; no paperwork listed; north entrance.",
           "hours": "Tuesday, 8:30 am - 10:30 am Thursday, 8:30 am - 10:30 am",
           "source_url": "https://search.211dupage.gov/search/d4899f08-9246-5a88-b390-f3ac2aad08c8",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1804,7 +1804,7 @@
           "services": "Groceries for people in need; also community meals and clothing assistance.",
           "hours": "Mon/Tue noon–4 PM; Thu noon–5:30 PM",
           "source_url": "https://www.qcmission.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1818,7 +1818,7 @@
           "services": "Groceries at west side of building; call for eligibility.",
           "hours": "Mon/Wed/Fri 9 AM–noon",
           "source_url": "https://christchurchquadcities.com/helping-others",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1832,7 +1832,7 @@
           "services": "Food pantry; call to confirm availability.",
           "hours": "Tuesday 10 AM–noon",
           "source_url": "https://www.clockinc.org/services-7",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1852,7 +1852,7 @@
           "services": "Weekly groceries for 61611 residents; photo ID and recent mail; walk-in.",
           "hours": "Monday 1–3 PM",
           "source_url": "https://211hoi.myresourcedirectory.com/index.php?code=BD-1800&id=3404400&option=com_cpx&search_history_id=217726126&task=resource.view",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -1866,7 +1866,7 @@
           "services": "East Peoria residents in need; ID for residency.",
           "hours": "Typically last Wednesday 3:45–5 PM; verify holidays",
           "source_url": "https://211hoi.myresourcedirectory.com/index.php?code=FOOD-PANTRIES%2CBD-1800.2000&id=3404991&name=Food&option=com_cpx&search_history_id=213258540&task=resource.view",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1954,7 +1954,7 @@
           "services": "Free grocery distribution. Service area: N: Central Rd S: Devon E: Mt. Prospect Rd W: Rohlwing Rd",
           "hours": "Tuesday 9:30 AM - 7:00 PM Wednesday 9:30 AM - 3:30 PM Thursday 9:30 AM - 3:30 PM Friday 9:30 AM - 3:30 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/elk-grove-township/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -1994,7 +1994,7 @@
           "services": "Free grocery distribution. Service area: ZIP CODE: 60171, and 60707",
           "hours": "Saturday 10:00 AM - 12:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/elmwood-park-community-church/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2034,7 +2034,7 @@
           "services": "Township residents; call to confirm registration and distribution location (new building announced for December 2026).",
           "hours": "Mon–Fri 8:30 AM–2 PM; second Saturday 8:30 AM–noon by appointment",
           "source_url": "https://www.frankforttownship.com/foodpantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2048,7 +2048,7 @@
           "services": "Parish food pantry; call to confirm access.",
           "hours": null,
           "source_url": "https://www.stanthonyfrankfort.com/food-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2068,7 +2068,7 @@
           "services": "Food assistance for adults 18 and over; provide name and address; visit or contact pantry coordinator.",
           "hours": "Mon and Thu 11 am-12:30 pm",
           "source_url": "https://search.ne211.org/search/43977d24-061c-5b6d-88a0-ef38141dfb52",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2082,7 +2082,7 @@
           "services": "Monthly food assistance; ID with address and household information; shelf-stable foods and hygiene supplies.",
           "hours": "Thu 1–4 PM; first Thu also 10 AM–noon",
           "source_url": "https://www.facc-freeport.org/pantry-hub",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2102,7 +2102,7 @@
           "services": "Food assistance for Knox County residents; register and visit during pantry hours.",
           "hours": "Monday 10 AM–6 PM; Tue–Fri 10 AM–3 PM",
           "source_url": "https://fishofgalesburg.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2116,7 +2116,7 @@
           "services": "Groceries, including meat, dairy and produce; photo ID required.",
           "hours": "Wednesday 1–2 PM",
           "source_url": "https://galesburgcatholic.com/serve-with-us/st-vincent-de-paul/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2130,7 +2130,7 @@
           "services": "Open to the public; call ahead.",
           "hours": "2nd and 4th Thursday 1–2 PM; 3rd Wednesday 5:50–6:30 PM",
           "source_url": "https://wirc.zendesk.com/hc/en-us/articles/14039353413915-Where-can-I-go-if-I-need-help-with-food",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2144,7 +2144,7 @@
           "services": "Food, hygiene and clothing distribution; call to confirm.",
           "hours": "Saturday 3 PM",
           "source_url": "https://wirc.zendesk.com/hc/en-us/articles/14039353413915-Where-can-I-go-if-I-need-help-with-food",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2164,7 +2164,7 @@
           "services": "Open to people needing food; bring photo ID and, if possible, utility bill at initial visit. Check holiday schedule.",
           "hours": "Second and fourth Wed 8 am-11 am and 5:30 pm-7 pm Call for changes in hours around the holiday season",
           "source_url": "https://search.211illinois.org/search/67f86c62-cacb-57b0-8c2e-689578b8a4ad",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2178,7 +2178,7 @@
           "services": "Pantry and weekly Thursday dinner; registration required in advance or at the pantry. Dinner Thu 5–7 PM.",
           "hours": "Mon 5–7 PM; Tue noon–2 PM; Wed 9–11 AM; Thu 9–11 AM and 5–7 PM",
           "source_url": "https://search.ne211.org/search/a77c78dc-1572-5dc9-afad-88cbcc16cf95",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2218,7 +2218,7 @@
           "services": "Grocery pickup; income limits may apply; photo ID and possibly additional documents. Confirm food availability by phone.",
           "hours": "Tuesday and Thursday, 12:00 pm - 4:00 pm Saturday, 11:00 am - 4:00 pm",
           "source_url": "https://search.211dupage.gov/search/ab0947ab-859c-5a6e-b324-c8039c722458",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2232,7 +2232,7 @@
           "services": "Residents within parish boundaries; call to schedule pickup; bring photo ID and proof of residence.",
           "hours": "By appointment",
           "source_url": "https://search.211dupage.gov/search/7645774c-289c-558b-be77-680340c27479",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2252,7 +2252,7 @@
           "services": "Free grocery distribution. Service area: Northfield Township",
           "hours": "Monday 9:00 AM - 4:00 PM Tuesday 9:00 AM - 4:00 PM Wednesday 9:00 AM - 4:00 PM Thursday 9:00 AM - 6:30 PM Friday 9:00 AM - 4:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/northfield-township-food-pantry/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2272,7 +2272,7 @@
           "services": "Photo ID; call before visiting; limited to one grocery bag every three months per published policy.",
           "hours": "By appointment",
           "source_url": "https://www.sbcgranite.org/food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2286,7 +2286,7 @@
           "services": "Emergency groceries, senior delivery, homeless sack lunches; serves Granite City, Madison, Venice, Pontoon Beach and Mitchell.",
           "hours": "Mon–Thu 9 AM–3 PM (call to confirm pantry distribution)",
           "source_url": "https://www.gccommunitycarecenter.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2340,7 +2340,7 @@
           "services": "Township food assistance; call to confirm appointment and residency eligibility.",
           "hours": "Mon–Fri 8 AM–4 PM (call for distribution access)",
           "source_url": "https://www.warrentownship.net/199/Food-Pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2380,7 +2380,7 @@
           "services": "Weekly pantry and baby supplies for Lake County residents; call for appointment. Located in nearby Highwood.",
           "hours": "Thursday 1–7 PM",
           "source_url": "https://search.211illinois.org/search/ae17d4e3-7f40-53df-828b-50fa2b6c18b0",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2394,7 +2394,7 @@
           "services": "Income-qualified Moraine Township residents; produce, dairy, meat, bread and staples. Confirm address at township office.",
           "hours": "Mon 2–4 PM; Tue 10 AM–noon; Wed 1:30–3:30 PM",
           "source_url": "https://www.morainetownship.org/food-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2414,7 +2414,7 @@
           "services": "Free grocery distribution. Service area: Schaumburg Township",
           "hours": "Monday 10:00 AM - 3:00 PM Tuesday 9:00 AM - 2:00 PM Wednesday 9:00 AM - 2:00 PM Thursday 11:00 AM - 5:00 PM Friday 10:00 AM - 3:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/schaumburg-township/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2428,7 +2428,7 @@
           "services": "Self-service outdoor cupboard with food and essentials; supplies depend on donations.",
           "hours": "24 hours daily",
           "source_url": "https://healthcare.ascension.org/es/locations/illinois/ilchi/hoffman-estates-ascension-alexian-brothers-behavioral-health-hospital/services/micro-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2442,7 +2442,7 @@
           "services": "Fresh and shelf-stable groceries; all welcome.",
           "hours": "1st and 3rd Fridays 10 AM–noon; holiday schedule varies",
           "source_url": "https://lifechangerschurch.com/love/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2462,7 +2462,7 @@
           "services": "Free nonperishable food and personal care items, no documents. Stock varies.",
           "hours": "24 hours daily",
           "source_url": "https://search.ne211.org/search/47babb9c-5600-58ce-be72-47ef78ed4d06",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2476,7 +2476,7 @@
           "services": "Serves Lockport and Homer Township residents; call to arrange visit; located in nearby Lockport.",
           "hours": "Mon/Wed/Fri mornings; call to confirm",
           "source_url": "https://homerglenil.org/2444/Lockport-Fish-Food-Pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2496,7 +2496,7 @@
           "services": "Food assistance; open to people in need. Call and leave a message for a callback.",
           "hours": "By phone; leave a message",
           "source_url": "https://search.211illinois.org/search/2eb45bc5-ca56-59fe-9519-9c4cc9ba2171",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2510,7 +2510,7 @@
           "services": "Income-qualified households; intake at first visit. Arrive 45 minutes before closing. Contact pantry to confirm eligibility and appointment options.",
           "hours": "Mon 3–7 PM; Wed/Fri 1–4 PM",
           "source_url": "https://search.211illinois.org/search/35349a2c-de29-5473-ab08-513f10525eb1",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2604,7 +2604,7 @@
           "services": "Food pantry; contact church to confirm eligibility.",
           "hours": "Tuesday 11 AM–1 PM",
           "source_url": "https://lansingassembly.com/communityfood-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2658,7 +2658,7 @@
           "services": "Income-qualified Lisle Township residents; register at office with ID, residency and income proof; bring pantry card at subsequent visits.",
           "hours": "Monday and Wednesday, 12:00 pm - 6:00 pm Friday, 12:00 pm - 4:00 pm",
           "source_url": "https://search.211dupage.gov/search/39ea9267-6ed6-5bc5-80d5-db397fa2b05c",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2672,7 +2672,7 @@
           "services": "For income-qualified DuPage County households or food emergencies; monthly except emergencies.",
           "hours": null,
           "source_url": "https://reachcommunityservices.com/food-pantry/about-food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2692,7 +2692,7 @@
           "services": "Lockport or Homer Township residents; monthly groceries; call to schedule appointment; ID and two proofs of residence.",
           "hours": "Mon, Wed, Fri 8:30 am-11 am",
           "source_url": "https://search.ne211.org/search/b52b5eb2-dbf2-55a7-9f1a-75f338d01989",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2706,7 +2706,7 @@
           "services": "Will County residents; two documents proving residency; register on entry. Confirm distribution entrance.",
           "hours": "Sun 12:15–1 PM; Wed 6–7 PM",
           "source_url": "https://www.firstbaptistchurchoflockport.com/food-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2746,7 +2746,7 @@
           "services": "Drive-up pantry at parish center; bring ID on first visit.",
           "hours": "1st and 3rd Wednesday 4–6 PM",
           "source_url": "https://www.stbridgetlovespark.org/service-ministries",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2766,7 +2766,7 @@
           "services": "Free advance online grocery ordering; select Machesney Park Goodwill resources room and check current pickup schedule.",
           "hours": null,
           "source_url": "https://mypantryexpress.org/locations/food-pantry-in-winnebago-county-il/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2780,7 +2780,7 @@
           "services": "Serves northern Winnebago County; confirm address and hours before visiting (other listings use Loves Park).",
           "hours": "1st and 3rd Sat 10 AM–noon; 2nd and 4th Thu 6–7 PM",
           "source_url": "https://helpinghandspantry.com/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2820,7 +2820,7 @@
           "services": "Food assistance by request; anyone in need may call; documentation varies.",
           "hours": "Leave a message; assistance arranged by phone",
           "source_url": "https://search.211illinois.org/search/3526dd46-4532-54ce-a0b9-9a540a1dbb47",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2834,7 +2834,7 @@
           "services": "Open to all in need without ZIP restrictions; registration with household details. Canned, dry, refrigerated and frozen food and household items as available.",
           "hours": "Tue, Thu 9 am-11:30 am, 3rd Tue 4:30 pm-6:30 pm",
           "source_url": "https://search.ne211.org/search/8a8fef49-ff39-5c30-b40e-d078a2bef06a",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2936,7 +2936,7 @@
           "services": "Village of Montgomery lists pantry as community resource; client-choice groceries; call to confirm eligibility and hours. Located in Aurora.",
           "hours": null,
           "source_url": "https://www.montgomeryil.org/720/Get-Involved-with-a-Local-Community-Grou",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2956,7 +2956,7 @@
           "services": "Grocery distribution explicitly serving Morton Grove, Niles and nearby communities; located in Niles.",
           "hours": "Thursday 6:30–8:30 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/mihut-romanian-charitable-mission/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -2976,7 +2976,7 @@
           "services": "Monthly grocery assistance after household intake; fresh, frozen and staple groceries; serves northwest suburbs.",
           "hours": "Mon–Fri 9 AM–noon",
           "source_url": "https://northwestcompass.org/food-assistance/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -2990,7 +2990,7 @@
           "services": "Shelf-stable groceries for Mount Prospect residents; financial assessment required.",
           "hours": "By appointment",
           "source_url": "https://www.st-raymond.org/food-pantry-information/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3004,7 +3004,7 @@
           "services": "Prepackaged groceries for Mount Prospect residents after assessment.",
           "hours": "By appointment, Mon–Fri",
           "source_url": "https://www.st-raymond.org/food-pantry-information/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3044,7 +3044,7 @@
           "services": "Walk-in pantry; no eligibility or documentation requirement listed.",
           "hours": "Thursday, 6:00 pm - 7:00 pm",
           "source_url": "https://search.211dupage.gov/search/765df02d-2306-57f1-9406-48b2c59e248d",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3058,7 +3058,7 @@
           "services": "Weekly groceries for income-qualified residents of DuPage, Will, Kane and Kendall counties; register online or on first visit; bring bags.",
           "hours": "Tuesday to Thursday, 9:00 am - 3:00 pm Wednesday and Thursday (evenings), 5:00 pm - 7:00 pm Saturday, 8:00 am - 2:00 pm",
           "source_url": "https://search.211dupage.gov/search/84bb25c7-cc88-5e4e-9786-99fe1b5ed475",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3072,7 +3072,7 @@
           "services": "Fresh food boxes for anyone in need; RSVP by 7 PM the preceding Saturday; limited availability.",
           "hours": "1st and 3rd Sunday 1:30–2 PM",
           "source_url": "https://www.trinitynazarene.org/food",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3112,7 +3112,7 @@
           "services": "Free grocery distribution. Service area: Cook",
           "hours": "Fourth Wednesday 4–6 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/st-isaac-jogues-church/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3126,7 +3126,7 @@
           "services": "Free grocery distribution. Service area: Cook",
           "hours": "Wednesday 2:00 PM - 4:00 PM Saturday 12:00 PM - 2:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/rahmah-halal-food-pantry/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3140,7 +3140,7 @@
           "services": "Free grocery distribution. Service area: Skokie, Niles, Morton Grove, Des Plaines Glenview, ZIP CODE: 60016, 60025, 60053, 60055, 60077, 60714",
           "hours": "Thursday 6:30 PM - 8:30 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/mihut-romanian-charitable-mission/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3214,7 +3214,7 @@
           "services": "Free mini-pantry with shelf-stable food; availability varies.",
           "hours": null,
           "source_url": "https://business.northbrookchamber.org/list/member/legacy-pantry-9728",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3228,7 +3228,7 @@
           "services": "Serves Northfield Township, including parts of Northbrook; located in Glenview.",
           "hours": "Mon/Tue/Wed/Fri 9 AM–4 PM; Thu 9 AM–6:30 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/northfield-township-food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3242,7 +3242,7 @@
           "services": "Kosher groceries, household and personal care essentials for eligible members of Chicagoland Jewish community; call for intake.",
           "hours": "By intake/arrangement",
           "source_url": "https://arkchicago.org/contact/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3262,7 +3262,7 @@
           "services": "For O'Fallon and Shiloh residents in 62269; once per 30 days; bring photo ID and residency proof, call about new-client documents; groceries and personal products.",
           "hours": "Mon 9 AM–noon; Tue/Fri 9 AM–3 PM",
           "source_url": "https://ofallontownship.org/services/food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3282,7 +3282,7 @@
           "services": "Free grocery distribution. Service area: South Suburbs",
           "hours": "Wednesday 4:00 PM - 6:00 PM Thursday 10:30 AM - 12:30 PM Friday 9:15 AM - 12:15 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/vkmi-hattie-b-williams-food-pantry/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3296,7 +3296,7 @@
           "services": "Explicitly serves Oak Forest and other south suburbs; located in Markham.",
           "hours": "Saturday 10 AM–noon",
           "source_url": "https://www.chicagosfoodbank.org/locations/grace-mbc/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3390,7 +3390,7 @@
           "services": "Open to all; onsite registration with ID and proof of address; limited personal care items. New location at Traughber Junior High.",
           "hours": "Selected Fridays 5:30–7 PM; check school district website for dates",
           "source_url": "https://www.sd308.org/Families/Engagement/Food-Pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3458,7 +3458,7 @@
           "services": "Free grocery distribution. Service area: ZIP CODE: 60411, 60422, 60430, 60443, 60461, 60466, 60471, 60475, 60484",
           "hours": "Thursday 9:00 AM - 12:00 PM Thursday 2:00 PM - 6:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/st-irenaeus/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3472,7 +3472,7 @@
           "services": "Outdoor food and hygiene cupboard near Little Free Library; supply dependent on community donations.",
           "hours": null,
           "source_url": "https://www.pfpl.org/micro-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3492,7 +3492,7 @@
           "services": "Free groceries open to the public; walk in.",
           "hours": "1st and 3rd Saturday 12:30 PM",
           "source_url": "https://www.hopecommunitybible.church/foodpantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3506,7 +3506,7 @@
           "services": "Grocery distribution for Maine Township residents.",
           "hours": "Tue/Fri 10 AM–1 PM; Wed 2:30–4:30 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/maine-township-foundation/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3520,7 +3520,7 @@
           "services": "Drive-through pantry at Summit Avenue alley; photo ID; serves 60068, 60016, 60018, 60714, 60631 and 60056.",
           "hours": "Last Sat Jan–Oct; third Sat Nov/Dec; 8–10 AM",
           "source_url": "https://www.spc-church.org/blank-7-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-2",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3540,7 +3540,7 @@
           "services": "Pantry and HOPE Services next to thrift store. Call for distribution hours and eligibility.",
           "hours": null,
           "source_url": "https://thehopechest.org/contact/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3554,7 +3554,7 @@
           "services": "Anyone in need; line up in city parking lot on 7th Street; emergency appointments may be available.",
           "hours": "3rd Thursday 4:30–5 PM",
           "source_url": "https://211hoi.myresourcedirectory.com/index2.php?id=3404982&method=print&option=com_cpx&task=resource&view=send",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3568,7 +3568,7 @@
           "services": "Weekly pantry; call about documentation requirements (published directory lists current mail and Social Security number).",
           "hours": "Tuesday 9:30–11 AM by appointment",
           "source_url": "https://211hoi.myresourcedirectory.com/index2.php?id=3404992&method=print&option=com_cpx&task=resource&view=send",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3582,7 +3582,7 @@
           "services": "Drive-through; bring ID plus mail showing address.",
           "hours": "2nd Tuesday 5–6 PM; confirm date",
           "source_url": "https://search.211hoi.org/search/2a9be469-423f-5355-8203-b86992d73062",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3596,7 +3596,7 @@
           "services": "Grocery parcels for Tazewell County; once every 30 days; proof of residence. Emergency walk-ins as needed.",
           "hours": "Tue/Thu 9 AM–noon by appointment",
           "source_url": "https://centralusa.salvationarmy.org/360lifecenters/pekin/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3616,7 +3616,7 @@
           "services": "Peoria County groceries; emergency boxes Mon/Tue/Thu 8 AM–4:30 PM closed noon–1 PM; emergency box once per 30 days.",
           "hours": "Wednesday 9–11 AM and 3–6 PM",
           "source_url": "https://www.pcceo.org/how-we-help/peoria-area-food-pantry.html",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3630,7 +3630,7 @@
           "services": "Peoria County residents; ID required; once per 30 days; bring bags.",
           "hours": "Wed/Fri 9 AM–noon",
           "source_url": "https://211hoi.myresourcedirectory.com/index2.php?id=3405706&method=print&option=com_cpx&task=resource&view=send",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3644,7 +3644,7 @@
           "services": "Anyone in need; pre-bagged staples and frozen groceries.",
           "hours": "First Friday 8–10 AM",
           "source_url": "https://www.bradleyepworth.com/foodpantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3658,7 +3658,7 @@
           "services": "Free canned foods and dry groceries; no ID; household items first Friday as available.",
           "hours": "Friday 11 AM–1 PM",
           "source_url": "https://search.211hoi.org/search/5ea5b269-a0c6-5c3f-bc19-f380d87b38b9",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3678,7 +3678,7 @@
           "services": "For residents within Plainfield School District 202. Preregister online or sign up 10–11 AM on distribution dates.",
           "hours": "Selected Saturdays 8–11 AM; check provider schedule",
           "source_url": "https://search.ne211.org/search/dcb75b35-ec95-5bc1-9e6e-9d104bbfbedf",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3698,7 +3698,7 @@
           "services": "Monthly grocery box; adult household member must provide ID and residency proof; personal items as available.",
           "hours": "Mon/Fri 9–11:45 AM and 1–3:45 PM",
           "source_url": "https://ladiesofcharityquincy.org/ministries/food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3712,7 +3712,7 @@
           "services": "Open to community members; call first to order; qualified homebound delivery.",
           "hours": "Pickup Tue 9:30–10:30 AM or Thu 1–2 PM; order weekdays 8 AM–4 PM",
           "source_url": "https://stfrancissolanus.com/ministries/community-assistance/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3726,7 +3726,7 @@
           "services": "Choice-based groceries via west entrance; also weekday free meals noon–1 PM.",
           "hours": "Mon 4:30–6:30 PM; Wed 10 AM–12:30 PM",
           "source_url": "https://www.horizonsquincy.com/our-services",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3746,7 +3746,7 @@
           "services": "Monthly pantry for Rock Island County residents; photo ID required.",
           "hours": "Mon-Fri 9 am-11 am",
           "source_url": "https://search.ne211.org/search/75c6291c-efb2-541a-b515-e98163eae355",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3760,7 +3760,7 @@
           "services": "All Quad Cities residents welcome; food and donated essentials.",
           "hours": "Mon–Thu; appointment recommended; times vary",
           "source_url": "https://www.clockinc.org/services-7",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3774,7 +3774,7 @@
           "services": "Food pantry; call ahead.",
           "hours": "Third Saturday 9 AM–noon",
           "source_url": "https://www.clockinc.org/services-7",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3788,7 +3788,7 @@
           "services": "Food pantry; call ahead.",
           "hours": "Mon/Thu 9–11:30 AM; first Tue 4:30–6 PM",
           "source_url": "https://www.clockinc.org/services-7",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3842,7 +3842,7 @@
           "services": "Free grocery distribution. Outdoor grocery distribution for Cook County; contact provider for current schedule.",
           "hours": null,
           "source_url": "https://www.chicagosfoodbank.org/locations/st-colette/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3856,7 +3856,7 @@
           "services": "Free grocery distribution. Mobile grocery distribution serving ZIP 60008; check Faith Feeds schedule.",
           "hours": "First Wednesday 4–5 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/the-preserve-at-woodfield/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3870,7 +3870,7 @@
           "services": "Free grocery distribution. Service area: Cook",
           "hours": "Saturday 10:00 AM - 12:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/harvest-bible-chapel/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3884,7 +3884,7 @@
           "services": "Free grocery distribution. Mobile grocery distribution serving ZIP 60008; check Faith Feeds schedule.",
           "hours": "Fourth Tuesday 4–5 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/east-park-apartments/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3904,7 +3904,7 @@
           "services": "Food pantry; bring photo ID and proof of current residency. Arrive before 11:15 AM; call for eligibility.",
           "hours": "Pantry hours Sat 9 am-11 am Must be in the parking lot no later than 11:15 am",
           "source_url": "https://search.ne211.org/search/1fc67046-8677-535c-a4f3-0326c90ccf28",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3918,7 +3918,7 @@
           "services": "Income-qualified households in service area; bring proof of residency.",
           "hours": "Tue and Thu 9 am-2 pm, Sat 9 am-11 am",
           "source_url": "https://search.ne211.org/search/fd8c76db-901b-56a6-b858-bcef622cda20",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3938,7 +3938,7 @@
           "services": "Roselle, Medinah or Bloomingdale residents; appointment required; current photo ID and utility or cable bill.",
           "hours": "Saturday, 9:30 am - 11:00 am",
           "source_url": "https://search.211dupage.gov/search/e3f43a7d-b134-5f9d-a9aa-417fb339b68f",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3958,7 +3958,7 @@
           "services": "Monthly food box plus bread/bakery and clothing; register with ID and proof of residency.",
           "hours": "Mon/Thu 1–4 PM; Tue/Wed/Fri 11 AM–3 PM",
           "source_url": "https://afreeplan.com/food-pantry-information",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -3978,7 +3978,7 @@
           "services": "Free grocery distribution. Service area: Northwest Suburbs",
           "hours": "Thursday 3:00 PM - 5:00 PM Saturday 9:00 AM - 12:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/trinity-charities-inc/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -3992,7 +3992,7 @@
           "services": "Free grocery distribution. Service area: Cook",
           "hours": "Thursday 1:00 PM - 5:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/church-of-the-holy-spirit/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4006,7 +4006,7 @@
           "services": "Schaumburg, Hoffman Estates, Streamwood and Hanover Park residents; valid ID and utility bill; once monthly.",
           "hours": "Tue/Thu 9–11 AM and 1–3 PM",
           "source_url": "https://stpeterlcms.org/food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4026,7 +4026,7 @@
           "services": "Free grocery distribution. Service area: N: Central, S: Devon, E: Harlem, W: McCormick Ave TOWNSHIP/NEIGHBORHOOD: Niles",
           "hours": "Monday 9:30 AM - 11:30 AM Monday 1:00 PM - 3:30 PM Tuesday 9:30 AM - 11:30 AM Tuesday 1:00 PM - 3:30 PM Tuesday 4:30 PM - 6:30 PM Wednesday 9:30 AM - 11:30 AM Wednesday 1:00 PM - 3:30 PM Friday 9:30 AM - 11:30 AM Friday 1:00 PM - 3:30 PM Friday 4:15 PM - 6:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/niles-township-food-pantry/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4040,7 +4040,7 @@
           "services": "No referrals or paperwork; grocery support.",
           "hours": "Thu/Sat 10 AM–1 PM (confirm start time)",
           "source_url": "https://www.humansathelp.org/hahf-food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4060,7 +4060,7 @@
           "services": "Residents of service area; bring ID or utility bill proving residence.",
           "hours": "Food Pantry hours first and third Wed 9:30 am-1 pm",
           "source_url": "https://search.ne211.org/search/5414cedc-227f-54da-89d8-5219cb5efbbc",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4080,7 +4080,7 @@
           "services": "Free grocery distribution. Service area: Chicago Residents of 60827 CITY: Calumet City, Dolton, Lansing, Riverdale, South Holland, Thornton, Burnham, Calumet Park, ZIP CODE: 60409, 60419, 60438, 60827, 60473, 60633, 60406, 60430, 60476",
           "hours": "Saturday 9:30 AM - 12:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/covenant-ucc/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4176,7 +4176,7 @@
           "services": "Open to all; self-service community cupboard.",
           "hours": "During library hours",
           "source_url": "https://www.scpld.org/food-resources-for-the-community/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4204,7 +4204,7 @@
           "services": "Food assistance to Kane County residents.",
           "hours": "By appointment",
           "source_url": "https://www.scpld.org/food-resources-for-the-community/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4218,7 +4218,7 @@
           "services": "Ready-to-eat meals for individuals and families experiencing need or homelessness; call for access.",
           "hours": null,
           "source_url": "https://www.scpld.org/food-resources-for-the-community/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4238,7 +4238,7 @@
           "services": "Serves Streamwood, Schaumburg, Hoffman Estates and Hanover Park; ID and current utility bill; monthly. Located in Schaumburg.",
           "hours": "Tue/Thu 9–11 AM and 1–3 PM",
           "source_url": "https://stpeterlcms.org/food-pantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4252,7 +4252,7 @@
           "services": "Serves Hanover Township including parts of Streamwood; weekly groceries; ID and utility bill for application.",
           "hours": "Mon/Wed/Fri 9:30 AM–3 PM; Tue/Thu 9:30 AM–6 PM; Sat 9 AM–noon",
           "source_url": "https://www.hanover-township.org/departments/human-services/food-pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4272,7 +4272,7 @@
           "services": "Free grocery distribution. Service area: Tinley Park, Orland Hills",
           "hours": "Wednesday 8:00 AM - 1:30 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/tinley-park-food-pantry/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4286,7 +4286,7 @@
           "services": "Free grocery distribution. Service area: South Suburbs",
           "hours": "First and third Tuesday 4:30–6 PM; Wednesday 10 AM–noon",
           "source_url": "https://www.chicagosfoodbank.org/locations/anointed-word-international-ministries/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4300,7 +4300,7 @@
           "services": "Free grocery distribution. Service area: S: 183rd - N: 87th and E: Western Ave - W: Will Cook Rd TOWNSHIP/NEIGHBORHOOD: Bremen, Orland, Palos, Worth",
           "hours": "Tuesday 10:00 AM - 3:00 PM Wednesday 10:00 AM - 3:00 PM Thursday 1:00 PM - 6:00 PM Friday 10:00 AM - 3:00 PM",
           "source_url": "https://www.chicagosfoodbank.org/locations/together-we-cope/",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4340,7 +4340,7 @@
           "services": "Vernon Hills, Indian Creek and Mundelein residents; residency proof. Located in Indian Creek; confirm Tuesday hours.",
           "hours": "Tue 6:30–8:30 PM; Sat 9–11 AM",
           "source_url": "https://search.211illinois.org/search/96bb5aec-4f5f-5162-8238-7dfad6d0cdc9",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4360,7 +4360,7 @@
           "services": "Drive-through groceries for DuPage residents; photo ID and proof of residency; enter from Villa Avenue.",
           "hours": "Wednesday, 9:30 am - 11:30 am",
           "source_url": "https://search.211dupage.gov/search/b4ec09e2-e1fc-51ee-ab49-4228b64eacf2",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4374,7 +4374,7 @@
           "services": "Villa Park-area residents; twice monthly; ID and proof of residence. Food, hygiene products, clothing and diapers as available.",
           "hours": "First and third Wed 4–6 PM; first and third Thu 9–11 AM",
           "source_url": "https://search.211dupage.gov/search/f7f3480e-09bb-52b1-a623-b34b511de07c",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4462,7 +4462,7 @@
           "services": "Indoor shopping for DuPage County residents; contact to register and schedule.",
           "hours": "Tue/Wed 9 AM–noon and 1–3 PM; Thu 3–7 PM; Sat 9 AM–noon; appointment only",
           "source_url": "https://www.peoplesrc.org/parking/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4502,7 +4502,7 @@
           "services": "Township residents; call to register; every two weeks. Emergency food bags weekdays 9 AM–4:30 PM. Located in Arlington Heights.",
           "hours": "Tue/Wed/Thu 9 AM–noon and 1–4 PM by appointment",
           "source_url": "https://www.wheelingtownship.com/Food-Pantry",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4516,7 +4516,7 @@
           "services": "Serves Wheeling, Prospect Heights and Mount Prospect residents; located in Prospect Heights.",
           "hours": "1st and 3rd Sat 10 AM–noon",
           "source_url": "https://www.prospect-heights.il.us/334/Food-Pantry-Resources",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4536,7 +4536,7 @@
           "services": "For township residents or workers, including Wilmette; call to arrange interview. Located in Winnetka.",
           "hours": "Mon–Fri 10 AM–4 PM; confirm assigned shopping day",
           "source_url": "https://search.211illinois.org/search/b0e52711-5643-5f45-9126-325afe0ccf39",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4550,7 +4550,7 @@
           "services": "Open to everyone in need; groceries and seasonal produce. Email wilmettefoodpantry@gmail.com.",
           "hours": "Tuesday 10–11 AM",
           "source_url": "https://trinitywilmette.com/foodpantry/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4570,7 +4570,7 @@
           "services": "DuPage and Will County residents; registration, ID, residence proof, and self-attestation. Check appointment and walk-in times.",
           "hours": "Tuesday, 8:00 am - 12:00 pm (By Appointment), 12:00 pm - 2:00 pm (Walk-In) Thursday, 8:00 am - 12:00 pm and 5:00 pm - 7:00 pm (By Appointment), 12:00 pm - 2:00 pm (Walk-In) Saturday, 8:00 am - 12:00 pm (By Appointment), 12:00 pm - 1:00 pm (Walk-In) Online Market: Tuesday, 8:00 am - 1:00 pm Thursday, 8:00 am - 1:00 pm, 4:30 pm - 7:00 pm Saturday, 8:00 am - 12:00 pm",
           "source_url": "https://search.211dupage.gov/search/b28e5b99-cc22-566b-8fd9-f10652340d71?entry=topic_card",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4590,7 +4590,7 @@
           "services": "Food assistance arranged after callback; photo ID requested.",
           "hours": "By phone; leave a message",
           "source_url": "https://search.211illinois.org/search/b720d7de-a2ca-5e4e-95b2-844b2a6f2b4a",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4604,7 +4604,7 @@
           "services": "Library food pantry and winter clothes closet; open to all, no paperwork listed.",
           "hours": "Mon-Thu 9 am-8 pm, Fri-Sat 9 am-5 pm, Sun 1 pm-5 pm Food pantry is available during Library open hours",
           "source_url": "https://search.211illinois.org/search/bc1465bb-762c-5ea2-bcb6-79ab08c33764",
-          "verification_status": "Published online provider or partner listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online provider or partner listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4618,7 +4618,7 @@
           "services": "Groceries for Woodstock-area residents; planned move to 708 Washington, confirm current address before visiting.",
           "hours": "Mon/Wed/Fri 9 AM–3 PM",
           "source_url": "https://www.woodstockfoodpantry.org/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]
@@ -4658,7 +4658,7 @@
           "services": "Open to anyone in need; walk-up or drive-through, no advance registration; first come first served.",
           "hours": "4th Saturday 10–11:30 AM (3rd Sat on select holidays)",
           "source_url": "https://humanityfirstusa.org/portfolio/zion-illinois/",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         },
         {
@@ -4672,7 +4672,7 @@
           "services": "ID and residency proof; serves Zion, Wadsworth, Winthrop Harbor and Beach Park residents.",
           "hours": "Wed 10 AM–1 PM; closed 5th Wednesday",
           "source_url": "https://www.lakecountyil.gov/DocumentCenter/View/51039/Pathways-to-Success---Community-Resources#page=7",
-          "verification_status": "Published online listing; not independently confirmed by 217 Cares. Call ahead.",
+          "verification_status": "Published online listing; not independently confirmed by Illinois Help Network. Call ahead.",
           "retrieved_date": "2026-12-21"
         }
       ]

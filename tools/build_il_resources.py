@@ -71,19 +71,19 @@ LEDE_ES = (
     "según lo que necesitas o llama a uno de los números de emergencia."
 )
 HINT_EN = (
-    "217 Cares lists community resources for {city} on this page. Pick another city to open "
+    "Illinois Help Network lists community resources for {city} on this page. Pick another city to open "
     "its resources page."
 )
 HINT_ES = (
-    "217 Cares incluye recursos comunitarios para {city} en esta página. Elige otra ciudad "
+    "Illinois Help Network incluye recursos comunitarios para {city} en esta página. Elige otra ciudad "
     "para abrir su página de recursos."
 )
 FOODLINK_EN = "Looking for food? Open the food pantry directory for {city}"
 FOODLINK_ES = "¿Buscas comida? Abre las despensas de comida de {city}"
 CURRENT_EN = "{city} — community resources listed below"
 CURRENT_ES = "{city} — recursos comunitarios abajo"
-TITLE_EN = "Community Resources &amp; Support — 217 Cares, {city} IL"
-TITLE_ES = "Recursos y apoyo comunitario — 217 Cares, {city} IL"
+TITLE_EN = "Community Resources &amp; Support — Illinois Help Network, {city} IL"
+TITLE_ES = "Recursos y apoyo comunitario — Illinois Help Network, {city} IL"
 
 
 def esc(value):
@@ -243,7 +243,7 @@ def page(city, slug, counties, data_src, build):
     food_link = esc(FOODLINK_EN.format(city=city))
     desc = esc(meta_description(city, counties))
     placeholder = esc("%s or ZIP code" % city)
-    title = "Community Resources &amp; Support — 217 Cares, %s IL" % c
+    title = "Community Resources &amp; Support — Illinois Help Network, %s IL" % c
     version = build
 
     return """<!doctype html>
@@ -259,7 +259,7 @@ def page(city, slug, counties, data_src, build):
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta name="theme-color" content="#14503c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="217 Cares" />
+  <meta name="apple-mobile-web-app-title" content="Illinois Help Network" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="canonical" href="{site}resources/{slug}" />
   <link rel="stylesheet" href="../assets/styles.css" />
@@ -274,11 +274,11 @@ def page(city, slug, counties, data_src, build):
 
   <nav class="site-nav" aria-label="Site" data-i18n-aria="nav.label">
     <div class="wrap">
-      <a class="site-nav-mark" href="../"><img src="../assets/icon-192.png" alt="217 Cares" width="52" height="52" /></a>
+      <a class="site-nav-mark" href="../"><img src="../assets/icon-192.png" alt="Illinois Help Network" width="52" height="52" /></a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg></button>
-      <ul class="social-links site-nav-social" aria-label="Follow 217 Cares" data-i18n-aria="social.label">
-        <li><a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on Facebook" data-i18n-aria="social.facebook">{fb}</a></li>
-        <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on YouTube" data-i18n-aria="social.youtube">{yt}</a></li>
+      <ul class="social-links site-nav-social" aria-label="Follow Illinois Help Network" data-i18n-aria="social.label">
+        <li><a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on Facebook" data-i18n-aria="social.facebook">{fb}</a></li>
+        <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on YouTube" data-i18n-aria="social.youtube">{yt}</a></li>
       </ul>
       <ul class="site-nav-links">
         <li><a href="{food_href}" data-i18n="nav.directory" data-food-link>Food Resources</a></li>
@@ -309,10 +309,10 @@ def page(city, slug, counties, data_src, build):
         <div>
           <p class="eyebrow" data-i18n="res.eyebrow">{eyebrow}</p>
           <h1 data-i18n="res.title" data-i18n-html>Community <em>resources</em> &amp; support</h1>
-          <p class="hero-message" data-i18n="res.message">Whatever you're going through, you don't have to navigate it alone. 217 Cares is here to help you find resources, direction, and hope.</p>
+          <p class="hero-message" data-i18n="res.message">Whatever you're going through, you don't have to navigate it alone. Illinois Help Network is here to help you find resources, direction, and hope.</p>
           <p class="lede" data-i18n="res.lede">{lede}</p>
           <p class="hero-note">
-            <span data-i18n="res.disclaimer">217 Cares is an independent informational resource directory. It is not an emergency service, healthcare provider, or legal advisor.</span>
+            <span data-i18n="res.disclaimer">Illinois Help Network is an independent informational resource directory. It is not an emergency service, healthcare provider, or legal advisor.</span>
             <a class="hero-note-link" href="{food_href}" data-i18n="res.foodLink" data-food-link>{food_link}</a>
           </p>
         </div>
@@ -321,7 +321,7 @@ def page(city, slug, counties, data_src, build):
             <button type="button" data-lang="en" class="is-active" aria-pressed="true">English</button>
             <button type="button" data-lang="es" aria-pressed="false">Español</button>
           </div>
-          <img class="hero-mark" src="../assets/logo.png" alt="217 Cares" width="512" height="512" />
+          <img class="hero-mark" src="../assets/logo.png" alt="Illinois Help Network" width="512" height="512" />
         </div>
       </div>
     </div>
@@ -385,7 +385,7 @@ def page(city, slug, counties, data_src, build):
           <button type="button" class="link-btn" id="suggest-resource" data-i18n="res.suggest">Know a resource we should add? Tell us.</button>
           <a href="{food_href}" data-i18n="res.foodLink" data-food-link>{food_link}</a>
         </p>
-        <p class="res-disclaimer" data-i18n="res.disclaimer">217 Cares is an independent informational resource directory. It is not an emergency service, healthcare provider, or legal advisor. A listing is not an endorsement and does not mean an organization is affiliated with 217 Cares.</p>
+        <p class="res-disclaimer" data-i18n="res.disclaimer">Illinois Help Network is an independent informational resource directory. It is not an emergency service, healthcare provider, or legal advisor. A listing is not an endorsement and does not mean an organization is affiliated with Illinois Help Network.</p>
       </section>
 
       <section class="res-extra" id="res-extra" hidden aria-labelledby="res-extra-title">
@@ -402,9 +402,9 @@ def page(city, slug, counties, data_src, build):
         <span data-i18n="res.footerDisclaimer">This page is unofficial and not run by any of the organizations listed.</span>
       </p>
       <p class="footer-social-label" data-i18n="social.follow">Follow us</p>
-      <ul class="social-links social-links--footer" aria-label="Follow 217 Cares" data-i18n-aria="social.label">
-        <li><a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on Facebook" data-i18n-aria="social.facebook">{fb}</a></li>
-        <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on YouTube" data-i18n-aria="social.youtube">{yt}</a></li>
+      <ul class="social-links social-links--footer" aria-label="Follow Illinois Help Network" data-i18n-aria="social.label">
+        <li><a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on Facebook" data-i18n-aria="social.facebook">{fb}</a></li>
+        <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on YouTube" data-i18n-aria="social.youtube">{yt}</a></li>
       </ul>
       <p class="footer-links">
         <a href="{food_href}" data-i18n="nav.directory" data-food-link>Food Resources</a>
@@ -413,7 +413,7 @@ def page(city, slug, counties, data_src, build):
         <a href="../privacy" data-i18n="nav.privacy">Privacy</a>
         <a href="#top" data-i18n="footer.top">Back to top</a>
       </p>
-      <p class="copyright">© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
+      <p class="copyright">© 2026 Illinois Help Network. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
     </div>
   </footer>
 

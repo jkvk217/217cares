@@ -117,14 +117,14 @@ def main():
             summary = "%s — %s" % (pantry["name"], service["title"])
             details = "%s · %s–%s" % (pantry.get("address", ""),
                                       schedule_human(service), end_time)
-            description = "Hours from 217 Cares, Food Pantries of Springfield IL. " + \
+            description = "Hours from Illinois Help Network, Food Pantries of Springfield IL. " + \
                           "Times are Central (Springfield). " + \
                           " ".join(pantry.get("notes", []))
 
             lines = [
                 "BEGIN:VCALENDAR",
                 "VERSION:2.0",
-                "PRODID:-//217 Cares//Food Pantries of Springfield IL//EN",
+                "PRODID:-//Illinois Help Network//Food Pantries of Springfield IL//EN",
                 "CALSCALE:GREGORIAN",
                 "METHOD:PUBLISH",
                 "BEGIN:VEVENT",

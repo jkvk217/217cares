@@ -55,7 +55,7 @@ WARNING_EN = (
 WARNING_ES = (
     "Combinación del extracto inicial y un suplemento investigado. Todas las ciudades "
     "incluidas tienen al menos una opción publicada de ayuda con comida, pero esto no es un "
-    "censo completo de despensas. 217 Cares no ha confirmado de forma independiente ningún "
+    "censo completo de despensas. Illinois Help Network no ha confirmado de forma independiente ningún "
     "registro. Verifica los horarios, la elegibilidad y la dirección física antes de viajar. "
     "Algunos programas están en ciudades cercanas y sirven específicamente a la ciudad de "
     "esta página; record.city es la ciudad donde se reparte la comida. Los programas que "
@@ -74,18 +74,18 @@ LANG = {
         "nav_about": "About",
         "nav_privacy": "Privacy",
         "lang_label": "Language",
-        "follow_aria": "Follow 217 Cares",
-        "fb_aria": "Follow 217 Cares on Facebook",
-        "yt_aria": "Follow 217 Cares on YouTube",
-        "title": "Food pantries in {city}, Illinois — 217 Cares",
+        "follow_aria": "Follow Illinois Help Network",
+        "fb_aria": "Follow Illinois Help Network on Facebook",
+        "yt_aria": "Follow Illinois Help Network on YouTube",
+        "title": "Food pantries in {city}, Illinois — Illinois Help Network",
         "desc_one": "1 food pantry listing in {city}, Illinois, from the 211 Illinois directory: address, phone, website and services. Call ahead to confirm hours.",
         "desc_many": "{n} food pantry listings in {city}, Illinois, from the 211 Illinois directory: address, phone, website and services. Call ahead to confirm hours.",
-        "desc_none": "Food pantry listings for {city}, Illinois. Call 211 for free food help, or see Springfield pantries open now from 217 Cares.",
+        "desc_none": "Food pantry listings for {city}, Illinois. Call 211 for free food help, or see Springfield pantries open now from Illinois Help Network.",
         "eyebrow": "{city}, Illinois",
         "h1_html": "Food pantries <em>&amp;</em> free meals",
         "lede_one": "1 food pantry listing in {city}, Illinois, from the 211 Illinois directory. Search by name or street, and call ahead to confirm hours and rules.",
         "lede_many": "{n} food pantry listings in {city}, Illinois, from the 211 Illinois directory. Search by name or street, and call ahead to confirm hours and rules.",
-        "lede_none": "217 Cares has no food pantry listings for {city} yet. Call 211 for free help finding food near you, or tell us about a pantry in {city}.",
+        "lede_none": "Illinois Help Network has no food pantry listings for {city} yet. Call 211 for free help finding food near you, or tell us about a pantry in {city}.",
         "live_title": "Need food help now?",
         "live_note": "Call <a href=\"tel:211\">211</a> or text your ZIP code to <a href=\"sms:898211\">898211</a> for free food help in {city}. It is free, confidential and open 24/7.",
         "clock_static": "Central time",
@@ -93,7 +93,7 @@ LANG = {
         "contact_link": "Contact us",
         "city_label": "Choose your city in Illinois (cities with 20,000+ residents)",
         "city_current": "{city} — food pantries listed below",
-        "city_hint": "217 Cares lists food pantries in {city} on this page. Pick another city to open its food pantry page.",
+        "city_hint": "Illinois Help Network lists food pantries in {city} on this page. Pick another city to open its food pantry page.",
         "stat_pantries": "Pantries listed",
         "stat_types": "Service types",
         "stat_phone": "With phone",
@@ -119,15 +119,15 @@ LANG = {
         "empty_body": "This page has no pantry records for {city} in our 211 Illinois extract yet. That does not mean there are no pantries in {city}. Call 211 or search Community Resources to find food help near you.",
         "about_title": "About these listings",
         "about_warning": WARNING_EN,
-        "about_verify": "217 Cares has not checked hours or eligibility for these listings. Call the pantry before you go. A listing is not an endorsement.",
+        "about_verify": "Illinois Help Network has not checked hours or eligibility for these listings. Call the pantry before you go. A listing is not an endorsement.",
         "food_search": "Search Community Resources for food help",
         "suggest": "Know a pantry in {city}? Tell us",
-        "about_link": "About 217 Cares",
+        "about_link": "About Illinois Help Network",
         "footer_note": "Hours and rules may change without notice — check with the pantry before you make the trip.",
         "footer_disclaimer": "This page is unofficial and not run by any of the organizations listed.",
         "footer_follow": "Follow us",
         "footer_top": "Back to top",
-        "copyright": "© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.",
+        "copyright": "© 2026 Illinois Help Network. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.",
     },
     "es": {
         "skip": "Ir a las despensas",
@@ -138,18 +138,18 @@ LANG = {
         "nav_about": "Acerca de",
         "nav_privacy": "Privacidad",
         "lang_label": "Idioma",
-        "follow_aria": "Sigue a 217 Cares",
-        "fb_aria": "Sigue a 217 Cares en Facebook",
-        "yt_aria": "Sigue a 217 Cares en YouTube",
-        "title": "Despensas de comida en {city}, Illinois — 217 Cares",
+        "follow_aria": "Sigue a Illinois Help Network",
+        "fb_aria": "Sigue a Illinois Help Network en Facebook",
+        "yt_aria": "Sigue a Illinois Help Network en YouTube",
+        "title": "Despensas de comida en {city}, Illinois — Illinois Help Network",
         "desc_one": "1 entrada de despensa de comida en {city}, Illinois, del directorio de 211 Illinois: dirección, teléfono, sitio web y servicios. Llama antes de ir para confirmar el horario.",
         "desc_many": "{n} entradas de despensas de comida en {city}, Illinois, del directorio de 211 Illinois: dirección, teléfono, sitio web y servicios. Llama antes de ir para confirmar el horario.",
-        "desc_none": "Despensas de comida en {city}, Illinois. Llama al 211 para recibir ayuda gratis con comida, o mira las despensas de Springfield abiertas ahora en 217 Cares.",
+        "desc_none": "Despensas de comida en {city}, Illinois. Llama al 211 para recibir ayuda gratis con comida, o mira las despensas de Springfield abiertas ahora en Illinois Help Network.",
         "eyebrow": "{city}, Illinois",
         "h1_html": "Despensas de comida <em>y</em> comidas gratis",
         "lede_one": "1 entrada de despensa de comida en {city}, Illinois, del directorio de 211 Illinois. Busca por nombre o calle y llama antes de ir para confirmar horarios y reglas.",
         "lede_many": "{n} entradas de despensas de comida en {city}, Illinois, del directorio de 211 Illinois. Busca por nombre o calle y llama antes de ir para confirmar horarios y reglas.",
-        "lede_none": "217 Cares todavía no incluye despensas de comida en {city}. Llama al 211 para recibir ayuda gratis y encontrar comida cerca de ti, o cuéntanos sobre una despensa en {city}.",
+        "lede_none": "Illinois Help Network todavía no incluye despensas de comida en {city}. Llama al 211 para recibir ayuda gratis y encontrar comida cerca de ti, o cuéntanos sobre una despensa en {city}.",
         "live_title": "¿Necesitas ayuda con comida ahora?",
         "live_note": "Llama al <a href=\"tel:211\">211</a> o envía tu código postal por texto al <a href=\"sms:898211\">898211</a> para recibir ayuda gratis con comida en {city}. Es gratis, confidencial y está disponible las 24 horas.",
         "clock_static": "hora del centro",
@@ -157,7 +157,7 @@ LANG = {
         "contact_link": "Contáctanos",
         "city_label": "Elige tu ciudad en Illinois (ciudades con 20,000+ residentes)",
         "city_current": "{city} — despensas de comida abajo",
-        "city_hint": "217 Cares incluye despensas de comida en {city} en esta página. Elige otra ciudad para abrir su página de despensas.",
+        "city_hint": "Illinois Help Network incluye despensas de comida en {city} en esta página. Elige otra ciudad para abrir su página de despensas.",
         "stat_pantries": "Despensas listadas",
         "stat_types": "Tipos de servicio",
         "stat_phone": "Con teléfono",
@@ -183,15 +183,15 @@ LANG = {
         "empty_body": "Esta página no tiene registros de despensas en {city} en nuestro extracto de 211 Illinois. Eso no significa que no haya despensas en {city}. Llama al 211 o busca en Recursos comunitarios para encontrar ayuda con comida cerca de ti.",
         "about_title": "Acerca de estas entradas",
         "about_warning": WARNING_ES,
-        "about_verify": "217 Cares no ha verificado los horarios ni la elegibilidad de estas entradas. Llama a la despensa antes de ir. Una entrada no es un respaldo.",
+        "about_verify": "Illinois Help Network no ha verificado los horarios ni la elegibilidad de estas entradas. Llama a la despensa antes de ir. Una entrada no es un respaldo.",
         "food_search": "Buscar ayuda con comida en Recursos comunitarios",
         "suggest": "¿Conoces una despensa en {city}? Cuéntanos",
-        "about_link": "Acerca de 217 Cares",
+        "about_link": "Acerca de Illinois Help Network",
         "footer_note": "Los horarios y las reglas pueden cambiar sin aviso — confirma con la despensa antes de ir.",
         "footer_disclaimer": "Esta página no es oficial y no es operada por las organizaciones listadas.",
         "footer_follow": "Síguenos",
         "footer_top": "Volver arriba",
-        "copyright": "© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.",
+        "copyright": "© 2026 Illinois Help Network. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.",
     },
 }
 
@@ -486,7 +486,7 @@ def page(m, dataset, lang):
 
   <nav class="site-nav" aria-label="{nav_label}">
     <div class="wrap">
-      <a class="site-nav-mark" href="{home}"><img src="{assets}/icon-192.png" alt="217 Cares" width="52" height="52" /></a>
+      <a class="site-nav-mark" href="{home}"><img src="{assets}/icon-192.png" alt="Illinois Help Network" width="52" height="52" /></a>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg></button>
       <ul class="social-links site-nav-social" aria-label="{follow_aria}">
         <li><a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="{fb_aria}">{fb}</a></li>
@@ -533,7 +533,7 @@ def page(m, dataset, lang):
             <a href="/pantries/{slug}" lang="en" hreflang="en"{en_active}>English</a>
             <a href="/es/pantries/{slug}" lang="es" hreflang="es"{es_active}>Español</a>
           </div>
-          <img class="hero-mark" src="{assets}/logo.png" alt="217 Cares" width="512" height="512" />
+          <img class="hero-mark" src="{assets}/logo.png" alt="Illinois Help Network" width="512" height="512" />
         </div>
       </div>
     </div>

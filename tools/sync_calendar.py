@@ -1,4 +1,4 @@
-"""Sync the public 217 Cares Google Calendar into data/calendar.json.
+"""Sync the public Illinois Help Network Google Calendar into data/calendar.json.
 
 Reads the calendar's public iCal feed (no API key, no Google login) and keeps
 only *notice* events: events whose title starts with a tag such as [CLOSED],

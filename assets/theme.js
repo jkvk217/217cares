@@ -1,4 +1,4 @@
-/* Dark mode for 217 Cares.
+/* Dark mode for Illinois Help Network.
  *
  * The header has a round button (#theme-toggle) that flips the page between
  * the light look and a dark look. The choice is stored in localStorage under

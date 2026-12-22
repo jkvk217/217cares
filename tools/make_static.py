@@ -119,7 +119,7 @@ def page(pantry, checked):
 <meta name="description" content="{desc}" />
 <link rel="canonical" href="{site}#{pid}" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="217 Cares — Food Pantries of Springfield" />
+<meta property="og:site_name" content="Illinois Help Network — Food Pantries of Springfield" />
 <meta property="og:title" content="{name} — {hours}" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{site}#{pid}" />
@@ -177,13 +177,13 @@ def page(pantry, checked):
     <a href="../about">About</a>
     <a href="../privacy">Privacy</a>
     <span class="social">
-      <a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on Facebook">{fb}</a>
-      <a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on YouTube">{yt}</a>
+      <a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on Facebook">{fb}</a>
+      <a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on YouTube">{yt}</a>
     </span>
   </nav>
   <div class="brand">
     <img src="../assets/icon-192.png" alt="" />
-    <span><strong>217 Cares</strong> · Springfield, Illinois</span>
+    <span><strong>Illinois Help Network</strong> · Springfield, Illinois</span>
   </div>
   <h1>{name}</h1>
   <p class="addr">{address}{phone_html}</p>
@@ -200,11 +200,11 @@ def page(pantry, checked):
       <a href="../resources">Community Resources</a><span aria-hidden="true"> · </span><a href="../about">About</a><span aria-hidden="true"> · </span><a href="../privacy">Privacy</a>
     </p>
     <div class="social social-foot">
-      <a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on Facebook">{fb}</a>
-      <a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow 217 Cares on YouTube">{yt}</a>
+      <a href="{fb_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on Facebook">{fb}</a>
+      <a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on YouTube">{yt}</a>
     </div>
     <p>Hours checked {checked}. Something wrong? Email 217cares@gmail.com.</p>
-    <p class="copy">© 2026 217 Cares. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
+    <p class="copy">© 2026 Illinois Help Network. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
   </footer>
 </div>
 </body>

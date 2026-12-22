@@ -1,5 +1,5 @@
 /**
- * Worker for the 217 Cares site.
+ * Worker for the Illinois Help Network site.
  *
  * Everything is static except POST /api/report, which forwards a report or question
  * to 217cares@gmail.com. Two senders are supported, checked in this order:
@@ -72,7 +72,7 @@ async function sendWithEmailJs(env, { subject, message, email }) {
       subject,
       message,
       reply_to: email,
-      from_name: "217 Cares site"
+      from_name: "Illinois Help Network site"
     }
   };
   if (env.EMAILJS_PRIVATE_KEY) payload.accessToken = env.EMAILJS_PRIVATE_KEY;
@@ -88,7 +88,7 @@ async function sendWithEmailJs(env, { subject, message, email }) {
 
 async function sendWithResend(env, { subject, message, email }) {
   const payload = {
-    from: env.REPORT_FROM || "217 Cares site <onboarding@resend.dev>",
+    from: env.REPORT_FROM || "Illinois Help Network site <onboarding@resend.dev>",
     to: [env.REPORT_TO || DEFAULT_TO],
     subject,
     text: email ? `${message}\n\nReply to: ${email}` : message
@@ -120,7 +120,7 @@ async function handleReport(request, env) {
 
   const message = clean(data.message, MAX_MESSAGE);
   const email = clean(data.email, 200);
-  const subject = clean(data.subject, 120) || "Message from the 217 Cares site";
+  const subject = clean(data.subject, 120) || "Message from the Illinois Help Network site";
   if (message.length < 5) return json({ error: "empty" }, 400);
   if (email && !looksLikeEmail(email)) return json({ error: "bad_email" }, 400);
 
@@ -141,7 +141,7 @@ async function handleReport(request, env) {
 
 /* ---------------- public calendar feed ----------------
  *
- * data/calendar.json is built from the public iCal feed of the 217 Cares
+ * data/calendar.json is built from the public iCal feed of the Illinois Help Network
  * Google Calendar, so volunteer edits there show up here without a deploy.
  * The parsed result is cached for ten minutes. If Google cannot be reached,
  * the page gets the last good copy (marked stale) or the static file built by

@@ -1,17 +1,17 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+PRODID:-//Illinois Help Network//Food Pantries of Springfield IL//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:fifth-street-renaissance-0@217cares
-DTSTAMP:20261128T165736Z
-DTSTART:20261202T110000
-DTEND:20261202T130000
+DTSTAMP:20261222T075711Z
+DTSTART:20261223T110000
+DTEND:20261223T130000
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Fifth Street Renaissance — Pantry
 LOCATION:1315 N 5th St\, Springfield\, IL 62702
-DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
-  are Central (Springfield). Weekly pantry\, Wednesdays only.
+DESCRIPTION:Hours from Illinois Help Network\, Food Pantries of Springfie
+ ld IL. Times are Central (Springfield). Weekly pantry\, Wednesdays only.
 END:VEVENT
 END:VCALENDAR

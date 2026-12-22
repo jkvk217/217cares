@@ -1,9 +1,9 @@
 {
   "schema_version": "217cares-community-resources-v1",
-  "title": "217 Cares – Illinois Community Resources",
+  "title": "Illinois Help Network – Illinois Community Resources",
   "generated_date": "2026-12-22",
   "state": "Illinois",
-  "scope_description": "The 121 Illinois municipalities used in the existing 217 Cares Illinois food pantry project. This is a sourced starter directory, not a census of every agency or every municipality in Illinois.",
+  "scope_description": "The 121 Illinois municipalities used in the existing Illinois Help Network Illinois food pantry project. This is a sourced starter directory, not a census of every agency or every municipality in Illinois.",
   "verification_notice": "Contact details and program listings were obtained from published web sources. No calls or on-site validation were performed. Unknown fields are null; listings are not individually verified. Call before traveling. Direct service availability, funding and eligibility may change. Published addresses are not a guarantee of walk-in intake. No confidential domestic violence shelter address should be displayed.",
   "county_mapping_note": "County mappings are routing aids for municipal pages and may not include small boundary extensions. City boundaries can cross counties; household eligibility depends on exact address. A regional listing is not necessarily a provider physically located in the selected city.",
   "import_guidance": {

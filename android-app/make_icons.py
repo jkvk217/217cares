@@ -1,4 +1,4 @@
-"""Build launcher icons (legacy + adaptive) from the supplied 217 Cares logo."""
+"""Build launcher icons (legacy + adaptive) from the supplied Illinois Help Network logo."""
 import os
 from PIL import Image
 

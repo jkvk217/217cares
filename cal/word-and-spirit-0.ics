@@ -1,17 +1,17 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+PRODID:-//Illinois Help Network//Food Pantries of Springfield IL//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:word-and-spirit-0@217cares
-DTSTAMP:20261128T165736Z
-DTSTART:20261218T180000
-DTEND:20261218T200000
+DTSTAMP:20261222T075711Z
+DTSTART:20270115T180000
+DTEND:20270115T200000
 RRULE:FREQ=MONTHLY;BYDAY=3FR
 SUMMARY:Word & Spirit Worship Center — Pantry
 LOCATION:2105 E Reservoir St\, Springfield\, IL 62702
-DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
-  are Central (Springfield). Third Friday of the month.
+DESCRIPTION:Hours from Illinois Help Network\, Food Pantries of Springfie
+ ld IL. Times are Central (Springfield). Third Friday of the month.
 END:VEVENT
 END:VCALENDAR

@@ -1,18 +1,18 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//217 Cares//Food Pantries of Springfield IL//EN
+PRODID:-//Illinois Help Network//Food Pantries of Springfield IL//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:abundant-faith-0@217cares
-DTSTAMP:20261128T165736Z
-DTSTART:20261201T163000
-DTEND:20261201T180000
+DTSTAMP:20261222T075711Z
+DTSTART:20261222T163000
+DTEND:20261222T180000
 RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:Abundant Faith — Pantry
 LOCATION:301 W Reynolds St\, Springfield\, IL 62702
-DESCRIPTION:Hours from 217 Cares\, Food Pantries of Springfield IL. Times
-  are Central (Springfield). Once per 30 days per household. ID required 
- (no copies).
+DESCRIPTION:Hours from Illinois Help Network\, Food Pantries of Springfie
+ ld IL. Times are Central (Springfield). Once per 30 days per household. 
+ ID required (no copies).
 END:VEVENT
 END:VCALENDAR
