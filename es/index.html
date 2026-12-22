@@ -33,13 +33,28 @@
         <li><a href="https://www.youtube.com/@217CaresOfficial" target="_blank" rel="noopener noreferrer" aria-label="Sigue a Illinois Help Network en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></li>
       </ul>
       <ul class="site-nav-links">
-        <li><a href="../food?lang=es">Recursos de comida</a></li>
-        <li><a href="../resources?lang=es" aria-label="Recursos comunitarios"><span class="nav-long">Recursos comunitarios</span><span class="nav-short">Recursos</span></a></li>
+        <li><a href="../food?lang=es" data-city-target="food">Recursos de comida</a></li>
+        <li><a href="../resources?lang=es" data-city-target="resources" aria-label="Recursos comunitarios"><span class="nav-long">Recursos comunitarios</span><span class="nav-short">Recursos</span></a></li>
         <li><a href="about">Acerca de</a></li>
         <li><a href="privacy">Privacidad</a></li>
       </ul>
     </div>
   </nav>
+
+  <section class="city-band" aria-labelledby="city-label">
+    <div class="wrap">
+      <div class="city-bar">
+        <label class="city-field" for="city-select">
+          <span id="city-label">Elige tu ciudad en Illinois (ciudades con 20,000+ residentes)</span>
+          <select id="city-select">
+            <option value="">Elige tu ciudad…</option>
+          </select>
+        </label>
+        <p class="city-hint">Elige tu ciudad para ver despensas de comida y recursos comunitarios locales. Recordamos tu elección mientras navegas por el sitio.</p>
+        <p class="city-hint city-status" data-city-status hidden></p>
+      </div>
+    </div>
+  </section>
 
   <header class="hero home-hero">
     <div class="wrap">
@@ -74,19 +89,58 @@
       <section class="home-paths" aria-labelledby="home-paths-title">
         <h2 id="home-paths-title">Encuentra ayuda cerca de ti</h2>
         <div class="home-cards">
-          <a class="home-card" href="../food?lang=es">
+          <a class="home-card" href="../food?lang=es" data-city-target="food">
             <span class="home-card-kicker">Comida</span>
             <h3>Despensas de comida y comidas gratis</h3>
             <p>Despensas, comidas calientes y entregas de comida en Springfield y otras 120 ciudades de Illinois — ordenadas por lo que está abierto ahora, con horarios, distancia y direcciones.</p>
             <span class="home-card-link">Abrir Recursos de comida →</span>
           </a>
-          <a class="home-card" href="../resources?lang=es">
+          <a class="home-card" href="../resources?lang=es" data-city-target="resources">
             <span class="home-card-kicker">Apoyo</span>
             <h3>Recursos comunitarios y apoyo</h3>
             <p>Vivienda, recuperación, salud mental, ayuda con la renta y los servicios, atención médica, ayuda legal, veteranos, personas mayores, familias y más — organizaciones locales, estatales y nacionales.</p>
             <span class="home-card-link">Abrir Recursos comunitarios →</span>
           </a>
         </div>
+      </section>
+
+      <section class="home-needs" aria-labelledby="home-needs-title">
+        <h2 id="home-needs-title">¿Con qué necesitas ayuda?</h2>
+        <div class="home-emergency" role="group" aria-label="¿Necesitas ayuda ahora?">
+          <strong>¿Necesitas ayuda ahora?</strong>
+          <span><a href="tel:911">Llama al 911</a> si hay peligro inmediato.</span>
+          <span><a href="tel:988">Llama o envía un texto al 988</a> para crisis de suicidio o salud mental.</span>
+          <span><a href="tel:211">Llama al 211</a> para ayuda para encontrar servicios locales.</span>
+        </div>
+        <ul class="need-grid">
+          <li><a class="need-chip" href="../food?lang=es" data-city-target="food">Despensas de comida y comidas gratis</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=housing" data-city-target="cat" data-cat="housing">Vivienda y personas sin hogar</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=rent-utility" data-city-target="cat" data-cat="rent-utility">Ayuda con la renta y los servicios</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=addiction" data-city-target="cat" data-cat="addiction">Abuso de sustancias y recuperación</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=mental-health" data-city-target="cat" data-cat="mental-health">Salud mental y apoyo en crisis</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=domestic-violence" data-city-target="cat" data-cat="domestic-violence">Violencia doméstica y agresión sexual</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=medical" data-city-target="cat" data-cat="medical">Ayuda médica, dental y de medicamentos</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=financial" data-city-target="cat" data-cat="financial">Dinero y beneficios del gobierno</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=employment" data-city-target="cat" data-cat="employment">Empleo y capacitación laboral</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=legal" data-city-target="cat" data-cat="legal">Ayuda legal y derechos civiles</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=transportation" data-city-target="cat" data-cat="transportation">Ayuda con el transporte</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=clothing-hygiene" data-city-target="cat" data-cat="clothing-hygiene">Ropa y artículos para el hogar</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=youth-family" data-city-target="cat" data-cat="youth-family">Servicios para jóvenes y familias</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=senior" data-city-target="cat" data-cat="senior">Servicios para personas mayores</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=veterans" data-city-target="cat" data-cat="veterans">Ayuda para veteranos</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=disability" data-city-target="cat" data-cat="disability">Discapacidad y accesibilidad</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=childcare" data-city-target="cat" data-cat="childcare">Cuidado infantil y crianza</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=education" data-city-target="cat" data-cat="education">Educación, GED y habilidades digitales</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=reentry" data-city-target="cat" data-cat="reentry">Reingreso y eliminación de antecedentes</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=immigration" data-city-target="cat" data-cat="immigration">Ayuda para inmigrantes y refugiados</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=lgbtq" data-city-target="cat" data-cat="lgbtq">Apoyo LGBTQ+</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=grief" data-city-target="cat" data-cat="grief">Duelo y apoyo emocional</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=gambling" data-city-target="cat" data-cat="gambling">Adicción al juego</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=trafficking" data-city-target="cat" data-cat="trafficking">Apoyo para víctimas de trata de personas</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=disaster" data-city-target="cat" data-cat="disaster">Ayuda por desastres y emergencias</a></li>
+          <li><a class="need-chip" href="../resources?lang=es&amp;cat=pet-food" data-city-target="cat" data-cat="pet-food">Alimento para mascotas y ayuda veterinaria</a></li>
+        </ul>
+        <p class="home-more"><a href="../resources?lang=es" data-city-target="resources">Ver todos los recursos comunitarios →</a></p>
       </section>
 
       <section class="home-mission" aria-labelledby="mission-title">
@@ -126,8 +180,8 @@
         <li><a href="https://www.youtube.com/@217CaresOfficial" target="_blank" rel="noopener noreferrer" aria-label="Sigue a Illinois Help Network en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></li>
       </ul>
       <p class="footer-links">
-        <a href="../food?lang=es">Recursos de comida</a>
-        <a href="../resources?lang=es">Recursos comunitarios</a>
+        <a href="../food?lang=es" data-city-target="food">Recursos de comida</a>
+        <a href="../resources?lang=es" data-city-target="resources">Recursos comunitarios</a>
         <a href="about">Acerca de</a>
         <a href="privacy">Privacidad</a>
         <a href="../poster.html">Imprimir un cartel</a>
@@ -136,5 +190,6 @@
       <p class="copyright">© 2026 Illinois Help Network. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
     </div>
   </footer>
+  <script src="../assets/home-city.js"></script>
 </body>
 </html>

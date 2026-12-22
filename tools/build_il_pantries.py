@@ -360,6 +360,13 @@ def page(m, dataset, lang):
             "about": "../about", "privacy": "../privacy",
             "contact": "../../food?lang=es&city=%s#contact" % quote(name, safe=""),
         }
+    # Top-nav "Food Resources" link. On a city page it points at that city's
+    # own pantry page, so the chosen city stays in place (Springfield opens the
+    # full food directory at /food).
+    if lang == "en":
+        p["food_nav"] = "../food" if slug == "springfield" else "../pantries/%s" % slug
+    else:
+        p["food_nav"] = "../../food?lang=es" if slug == "springfield" else "../../es/pantries/%s" % slug
     p["canonical"] = "%spantries/%s" % (SITE, slug) if lang == "en" else "%ses/pantries/%s" % (SITE, slug)
 
     if n == 1:
@@ -496,7 +503,7 @@ def page(m, dataset, lang):
         <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="{yt_aria}">{yt}</a></li>
       </ul>
       <ul class="site-nav-links">
-        <li><a href="{food}" aria-current="page">{nav_food}</a></li>
+        <li><a href="{food_nav}" aria-current="page">{nav_food}</a></li>
         <li><a href="{resources}" aria-label="{nav_res}"><span class="nav-long">{nav_res}</span><span class="nav-short">{nav_res_short}</span></a></li>
         <li><a href="{about}">{nav_about}</a></li>
         <li><a href="{privacy}">{nav_privacy}</a></li>
@@ -634,6 +641,7 @@ def page(m, dataset, lang):
         yt=YT_SVG,
         home=p["home"],
         food=p["food"],
+        food_nav=p["food_nav"],
         resources=p["resources"],
         resources_q=p["resources_q"],
         about=p["about"],

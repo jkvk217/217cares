@@ -2048,6 +2048,53 @@ html[data-theme="dark"] .res-matches-food { color: #e9b26b; }
 }
 .home-card p { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--muted); }
 .home-card-link { margin-top: .35rem; font-weight: 600; color: var(--green); }
+.home-needs { margin-bottom: clamp(2rem, 5vw, 3.4rem); }
+.home-emergency {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .9rem;
+  margin: 0 0 1.1rem;
+  padding: .8rem 1.05rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--clay);
+  border-radius: 12px;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.home-emergency strong { color: var(--ink); }
+.home-emergency a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.need-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.need-grid li { display: flex; }
+.need-chip {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: .93rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.need-chip:hover { border-color: #c9bda6; transform: translateY(-1px); }
+.need-chip:focus-visible { outline: 2px solid var(--green-2); outline-offset: 2px; }
+.home-needs .home-more { margin: 1.1rem 0 0; font-weight: 600; }
+.city-status { color: var(--green); font-weight: 600; }
 .home-mission { max-width: 74ch; }
 .home-mission p {
   margin: 0 0 .95rem;
@@ -2063,3 +2110,7 @@ html[data-theme="dark"] .res-matches-food { color: #e9b26b; }
   .home-card { transition: none; }
 }
 html[data-theme="dark"] .home-card:hover { border-color: #4a5f52; }
+html[data-theme="dark"] .need-chip:hover { border-color: #4a5f52; }
+@media (prefers-reduced-motion: reduce) {
+  .need-chip { transition: none; }
+}

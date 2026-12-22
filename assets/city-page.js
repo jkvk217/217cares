@@ -3,12 +3,15 @@
  * Keeps the same controls as the Springfield home page: the city picker, the
  * search box, the service-type chips and the local clock. The listings are in
  * the HTML already, so the page works without this script; the script only
- * fills the rest of the city list and filters the cards.
+ * fills the rest of the city list and filters the cards. It also records the
+ * page's city in localStorage ("217cares.city") so the home, food and
+ * resources pages keep the same city as the reader moves through the site.
  */
 (function () {
   "use strict";
 
   var TZ = "America/Chicago";
+  var KEY = "217cares.city";
   var IL_CITIES = [
     "Addison", "Algonquin", "Alton", "Arlington Heights", "Aurora", "Bartlett", "Batavia",
     "Belleville", "Belvidere", "Berwyn", "Bloomingdale", "Bloomington", "Blue Island",
@@ -31,6 +34,17 @@
     "Villa Park", "Waukegan", "West Chicago", "Westmont", "Wheaton", "Wheeling", "Wilmette",
     "Woodridge", "Woodstock", "Yorkville", "Zion"
   ];
+
+  function readStoredCity() {
+    try {
+      var value = localStorage.getItem(KEY);
+      return value && IL_CITIES.indexOf(value) !== -1 ? value : "";
+    } catch (e) { return ""; }
+  }
+
+  function saveCity(name) {
+    try { if (name) localStorage.setItem(KEY, name); } catch (e) { /* ignore */ }
+  }
 
   function citySlug(name) {
     return String(name || "").toLowerCase()
@@ -81,9 +95,11 @@
       select.appendChild(opt);
     });
     select.value = current;
+    if (current && readStoredCity() !== current) saveCity(current);
     select.addEventListener("change", function () {
       var name = select.value;
       if (!name || name === current) return;
+      saveCity(name);
       if (name === "Springfield") { window.location.href = home; return; }
       window.location.href = (lang === "es" ? "/es/pantries/" : "/pantries/") + citySlug(name);
     });

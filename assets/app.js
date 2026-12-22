@@ -5,6 +5,7 @@
   var TZ = "America/Chicago";
   var LOOKAHEAD_DAYS = 21;
   var LANG_KEY = "217cares.lang";
+  var CITY_KEY = "217cares.city";
 
   var DAY_SHORT = [];
   var DAY_FULL = [];
@@ -2210,6 +2211,17 @@
 
   /* ---------------- city picker ---------------- */
 
+  function readStoredCity() {
+    try {
+      var value = localStorage.getItem(CITY_KEY);
+      return value && IL_CITIES.indexOf(value) !== -1 ? value : "";
+    } catch (e) { return ""; }
+  }
+
+  function saveCity(name) {
+    try { localStorage.setItem(CITY_KEY, name); } catch (e) { /* ignore */ }
+  }
+
   function citySlug(name) {
     return String(name || "").toLowerCase()
       .replace(/['.]/g, "")
@@ -2228,6 +2240,7 @@
 
   function setCity(city) {
     var name = city || "Springfield";
+    saveCity(name);
     if (name !== "Springfield") {
       window.location.href = cityPageUrl(name);
       return;
@@ -2521,6 +2534,17 @@
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     } catch (e) { /* older browsers */ }
     if (!location.hash) window.scrollTo(0, 0);
+
+    // The chosen city follows the reader from page to page. A link that lands
+    // on the Springfield food page with no listing anchor opens the chosen
+    // city's own page instead. Links to a listing (#pantry-id) stay here.
+    var storedCity = readStoredCity();
+    if (storedCity && storedCity !== "Springfield" && !location.hash) {
+      var bootLang = readStoredLang();
+      window.location.replace((bootLang === "es" ? "es/pantries/" : "pantries/") + citySlug(storedCity));
+      return;
+    }
+    if (location.hash !== "#contact" && storedCity !== "Springfield") saveCity("Springfield");
 
     var retryBtn = document.getElementById("offline-retry");
     if (retryBtn) retryBtn.addEventListener("click", retry);

@@ -9,6 +9,7 @@
   "use strict";
 
   var LANG_KEY = "217cares.lang";
+  var CITY_KEY = "217cares.city";
   var EMAIL = "217cares@gmail.com";
   var IL_CITIES = [
     "Addison", "Algonquin", "Alton", "Arlington Heights", "Aurora", "Bartlett", "Batavia",
@@ -307,6 +308,23 @@
 
   /* ---------------- city picker ---------------- */
 
+  function readStoredCity() {
+    try {
+      var value = localStorage.getItem(CITY_KEY);
+      return value && IL_CITIES.indexOf(value) !== -1 ? value : "";
+    } catch (e) { return ""; }
+  }
+
+  function saveCity(name) {
+    try { localStorage.setItem(CITY_KEY, name); } catch (e) { /* ignore */ }
+  }
+
+  function currentPageCity(mainEl) {
+    var select = document.getElementById("city-select");
+    mainEl = mainEl || document.getElementById("main");
+    return (select && select.getAttribute("data-city")) || (mainEl && mainEl.getAttribute("data-city")) || "Springfield";
+  }
+
   function citySlug(name) {
     return String(name || "").toLowerCase()
       .replace(/['.]/g, "")
@@ -332,8 +350,7 @@
   function bindCity() {
     var select = document.getElementById("city-select");
     if (!select) return;
-    var main = document.getElementById("main");
-    currentCity = select.getAttribute("data-city") || (main && main.getAttribute("data-city")) || "Springfield";
+    currentCity = currentPageCity();
     var names = IL_CITIES.slice();
     if (names.indexOf(currentCity) === -1) names.unshift(currentCity);
     select.innerHTML = "";
@@ -345,9 +362,11 @@
       select.appendChild(opt);
     });
     select.value = currentCity;
+    if (readStoredCity() !== currentCity) saveCity(currentCity);
     select.addEventListener("change", function () {
       var name = select.value;
       if (!name || name === currentCity) return;
+      saveCity(name);
       window.location.href = resourcesPageUrl(name);
     });
   }
@@ -984,11 +1003,16 @@
   }
 
   function readQuery() {
-    var q = "";
-    try { q = new URLSearchParams(location.search).get("q") || ""; } catch (e) { q = ""; }
+    var params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var q = params ? params.get("q") || "" : "";
     if (q) {
       state.q = q;
       els.search.value = q;
+    }
+    var cat = params ? params.get("cat") || "" : "";
+    if (cat && DATA && DATA.categories.some(function (c) { return c.id === cat; })) {
+      state.category = cat;
     }
   }
 
@@ -1033,10 +1057,20 @@
     if (!els.search || !els.cards) return;
     lang = readLang();
     document.documentElement.lang = lang;
+    var mainEl = document.getElementById("main");
+    // The chosen city follows the reader from page to page. On the Springfield
+    // resources page, open the chosen city's page instead (keep the search
+    // query; links with a resource anchor stay here).
+    var pageCity = currentPageCity(mainEl);
+    var storedCity = readStoredCity();
+    if (pageCity === "Springfield" && storedCity && storedCity !== "Springfield" && !location.hash) {
+      window.location.replace(resourcesPageUrl(storedCity) + location.search);
+      return;
+    }
+    if (pageCity === "Springfield" && storedCity !== "Springfield") saveCity("Springfield");
     bindDialog();
     bind();
     applyStatic();
-    var mainEl = document.getElementById("main");
     var dataUrl = (mainEl && mainEl.getAttribute("data-resources-src")) || "data/resources.json";
     fetch(dataUrl, { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
