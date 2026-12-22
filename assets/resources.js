@@ -996,7 +996,10 @@
     Array.prototype.forEach.call(document.querySelectorAll(".res-card.is-target"), function (c) {
       c.classList.remove("is-target");
     });
-    var card = document.getElementById("resource-" + id.replace(/[^a-z0-9-]/g, ""));
+    /* Accept #resource-<id> (links from the food page and home search) as well
+     * as the bare #<id>. */
+    var key = id.replace(/[^a-z0-9-]/g, "");
+    var card = document.getElementById(key) || document.getElementById("resource-" + key);
     if (!card) return;
     card.classList.add("is-target");
     if (card.scrollIntoView) card.scrollIntoView({ block: "center" });

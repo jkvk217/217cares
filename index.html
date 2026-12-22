@@ -20,6 +20,7 @@
   <script src="assets/scroll-top.js"></script>
   <script src="assets/theme.js"></script>
   <script src="assets/lang-sync.js"></script>
+  <script src="assets/install.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to the main content</a>
@@ -79,6 +80,10 @@
             <a href="es/" lang="es" hreflang="es">Español</a>
           </div>
           <img class="hero-mark" src="assets/logo.png" alt="Illinois Help Network" width="512" height="512" />
+          <button type="button" class="install-btn" id="install-btn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" /></svg>
+            <span id="install-label">Install app</span>
+          </button>
         </div>
       </div>
     </div>
@@ -86,6 +91,20 @@
 
   <main id="main" class="home">
     <div class="wrap">
+      <section class="home-search" aria-labelledby="home-search-title">
+        <h2 id="home-search-title">Search all resources</h2>
+        <form class="home-search-form" id="home-search-form" role="search" action="resources" method="get">
+          <div class="home-search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="M16.5 16.5 21 21" /></svg>
+            <input id="home-search-input" name="q" type="search" placeholder="Try “food pantry”, “rent help”, or “Chicago”…" autocomplete="off" aria-label="Search all resources" aria-controls="home-search-results" />
+          </div>
+          <button type="submit" class="home-search-btn">Search</button>
+        </form>
+        <p class="home-search-hint">Search every food pantry, free meal, and community resource in Springfield and 120 more Illinois cities.</p>
+        <p class="home-search-status" id="home-search-status" role="status" aria-live="polite"></p>
+        <ul class="home-search-results" id="home-search-results" hidden></ul>
+      </section>
+
       <section class="home-paths" aria-labelledby="home-paths-title">
         <h2 id="home-paths-title">Find help near you</h2>
         <div class="home-cards">
@@ -189,5 +208,6 @@
     </div>
   </footer>
   <script src="assets/home-city.js"></script>
+  <script src="assets/home-search.js"></script>
 </body>
 </html>

@@ -30,6 +30,11 @@
   var words = TEXT[(document.documentElement.lang || "en").indexOf("es") === 0 ? "es" : "en"];
   var deferred = null;
   var timer = null;
+  var btnTimer = null;
+
+  function isWebView() {
+    return /; wv\)|FBAN\/|FBAV\/|FB_IAB\/|Instagram/i.test(navigator.userAgent || "");
+  }
 
   function isIOS() {
     return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -44,10 +49,54 @@
   window.addEventListener("beforeinstallprompt", function (event) {
     event.preventDefault();
     deferred = event;
+    var btn = document.getElementById("install-btn");
+    if (btn) btn.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferred = null;
+    var btn = document.getElementById("install-btn");
+    if (btn) btn.hidden = true;
   });
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     navigator.serviceWorker.register("/service-worker.js").catch(function () { /* page still works */ });
+  }
+
+  /* Same button as on the food directory: the real prompt when the browser
+   * offers one, otherwise the menu guidance on the button itself. */
+  function bindInstallButton() {
+    var btn = document.getElementById("install-btn");
+    if (!btn) return;
+    var label = document.getElementById("install-label");
+    var original = label ? label.textContent : "";
+    if (standalone() || isWebView()) return;
+    if (isIOS()) btn.classList.add("is-ios");
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function () {
+          deferred = null;
+          btn.hidden = true;
+        }, function () { /* dismissed */ });
+        return;
+      }
+      if (!label) return;
+      label.textContent = standalone() ? words.installed : (isIOS() ? words.ios : words.hint);
+      btn.classList.add("is-hint");
+      clearTimeout(btnTimer);
+      btnTimer = setTimeout(function () {
+        label.textContent = original;
+        btn.classList.remove("is-hint");
+      }, 7000);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindInstallButton);
+  } else {
+    bindInstallButton();
   }
 
   document.querySelectorAll("[data-install]").forEach(function (link) {

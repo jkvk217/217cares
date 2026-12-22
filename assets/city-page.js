@@ -119,6 +119,13 @@
     var someTpl = countEl ? (countEl.getAttribute("data-some") || "") : "";
     var city = main.getAttribute("data-city") || "";
 
+    /* Links from the home page search arrive as ?q=<listing name>. */
+    if (search) {
+      var preset = "";
+      try { preset = new URLSearchParams(window.location.search).get("q") || ""; } catch (e) { preset = ""; }
+      if (preset) search.value = preset;
+    }
+
     function apply() {
       var q = search ? search.value.trim().toLowerCase() : "";
       var shown = 0;
