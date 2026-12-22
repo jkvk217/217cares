@@ -236,7 +236,13 @@ a { color: inherit; }
 }
 
 /* Language choice on the text pages, centred above the heading. */
-.doc-lang { display: flex; justify-content: center; margin: 0 0 1.2rem; }
+.doc-lang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 1.2rem;
+}
 
 .eyebrow {
   margin: 0;
@@ -1829,6 +1835,31 @@ body.has-dialog { overflow: hidden; }
 html[data-theme="dark"] .theme-toggle .theme-icon--moon { display: none; }
 html[data-theme="dark"] .theme-toggle .theme-icon--sun { display: block; }
 
+/* Desktop: the theme button sits above the English / Español pill and looks
+   like one of its buttons. Phones keep the round button in the header. */
+.theme-toggle--hero { display: none; }
+@media (min-width: 761px) {
+  .site-nav .theme-toggle { display: none; }
+  .theme-toggle--hero {
+    display: inline-flex;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    gap: .4rem;
+    padding: .34rem 1rem;
+    border-radius: 999px;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--muted);
+    background: rgba(255, 255, 255, .72);
+  }
+  .theme-toggle--hero:hover { color: var(--green); }
+  .theme-toggle--hero svg { width: 16px; height: 16px; }
+}
+.theme-toggle-label { white-space: nowrap; }
+
 /* ---------- dark mode ---------- */
 
 html[data-theme="dark"] {
@@ -1853,6 +1884,8 @@ html[data-theme="dark"] .hero {
     var(--paper);
 }
 html[data-theme="dark"] .lang-switch { background: rgba(255, 255, 255, .07); }
+html[data-theme="dark"] .theme-toggle--hero { background: rgba(255, 255, 255, .07); }
+html[data-theme="dark"] .theme-toggle--hero:hover { color: var(--green); border-color: #4a5f52; }
 html[data-theme="dark"] .social-links a { background: #f4f7f4; border-color: #d9e2da; }
 html[data-theme="dark"] .social-links a:hover { background: #fff; border-color: #fff; }
 
@@ -1969,3 +2002,64 @@ html[data-theme="dark"] .res-facts dd.is-unknown { color: #8ba092; }
 html[data-theme="dark"] .card-meta .quick-exit--card { color: #f2a892; }
 html[data-theme="dark"] .res-match-item { background: #1b2621; border-color: #2a3a31; }
 html[data-theme="dark"] .res-matches-food { color: #e9b26b; }
+
+/* ---------- home page ---------- */
+
+.home { padding: clamp(1.8rem, 4vw, 3.2rem) 0 clamp(2.2rem, 4vw, 3.4rem); }
+.home h2 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem);
+  letter-spacing: -.01em;
+}
+.home-paths { margin-bottom: clamp(2rem, 5vw, 3.4rem); }
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: 1.3rem 1.4rem 1.35rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: border-color .15s, transform .15s;
+}
+.home-card:hover { border-color: #c9bda6; transform: translateY(-2px); }
+.home-card:focus-visible { outline: 2px solid var(--green-2); outline-offset: 2px; }
+.home-card-kicker {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.home-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, .6vw + 1.05rem, 1.55rem);
+  line-height: 1.2;
+}
+.home-card p { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.home-card-link { margin-top: .35rem; font-weight: 600; color: var(--green); }
+.home-mission { max-width: 74ch; }
+.home-mission p {
+  margin: 0 0 .95rem;
+  font-size: clamp(1rem, .28vw + .95rem, 1.15rem);
+  line-height: 1.6;
+}
+.home-mission .home-more { margin-top: 1.1rem; font-weight: 600; }
+.home-more a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .home-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-card { transition: none; }
+}
+html[data-theme="dark"] .home-card:hover { border-color: #4a5f52; }

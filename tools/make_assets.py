@@ -54,14 +54,15 @@ def save_qr(url, path, scale=10):
 
 
 def make_qr():
-    save_qr(SITE, os.path.join(ROOT, "assets", "qr-site.png"), scale=8)
+    food = SITE + "food"
+    save_qr(food, os.path.join(ROOT, "assets", "qr-site.png"), scale=8)
 
     out = os.path.join(ROOT, "qr")
     os.makedirs(out, exist_ok=True)
     pantries = json.load(open(DATA, encoding="utf-8"))["pantries"]
     for p in pantries:
-        save_qr(SITE + "#" + p["id"], os.path.join(out, p["id"] + ".png"), scale=6)
-    print("qr: assets/qr-site.png + %d pantry codes -> %s" % (len(pantries), SITE))
+        save_qr(food + "#" + p["id"], os.path.join(out, p["id"] + ".png"), scale=6)
+    print("qr: assets/qr-site.png + %d pantry codes -> %s" % (len(pantries), food))
 
 
 if __name__ == "__main__":

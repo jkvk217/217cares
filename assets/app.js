@@ -2298,6 +2298,13 @@
 
   function readStoredLang() {
     try {
+      var asked = new URLSearchParams(location.search).get("lang");
+      if (asked === "es" || asked === "en") {
+        try { localStorage.setItem(LANG_KEY, asked); } catch (e) { /* ignore */ }
+        return asked;
+      }
+    } catch (e) { /* ignore */ }
+    try {
       var stored = localStorage.getItem(LANG_KEY);
       if (stored === "es" || stored === "en") return stored;
     } catch (e) { /* storage can be blocked */ }
@@ -2457,7 +2464,7 @@
     highlightTarget();
     startQuietLocation();
 
-    // A link from the About or Privacy page: /#contact opens the contact form
+    // A link from the About or Privacy page: /food#contact opens the contact form
     // directly, so "Contact Us" there does something instead of dumping you at
     // the top of the list.
     if (location.hash === "#contact") {

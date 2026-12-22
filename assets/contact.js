@@ -6,7 +6,7 @@
  * wording in both languages, so the link behaves the way it does there.
  *
  * If JavaScript is off or this file fails to load, the links still point at
- * /#contact, which app.js opens from there.
+ * /food#contact, which app.js opens from there.
  */
 (function () {
   "use strict";
@@ -54,7 +54,7 @@
     }
   };
 
-  /* Same structure, ids and classes as the dialog in index.html, so the styles
+  /* Same structure, ids and classes as the dialog in food.html, so the styles
    * in styles.css apply unchanged. */
   var MARKUP =
     '<div class="map-shell">' +

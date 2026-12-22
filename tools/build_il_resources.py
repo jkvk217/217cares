@@ -317,6 +317,7 @@ def page(city, slug, counties, data_src, build):
           </p>
         </div>
         <div class="hero-aside">
+          <button type="button" class="theme-toggle theme-toggle--hero" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg><span class="theme-toggle-label">Dark mode</span></button>
           <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
             <button type="button" data-lang="en" class="is-active" aria-pressed="true">English</button>
             <button type="button" data-lang="es" aria-pressed="false">Español</button>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Food Pantries of Springfield, IL — what's open right now</title>
+  <meta name="description" content="Every pantry, hot meal, and food giveaway in Springfield, Illinois — one page sorted by what is open right now, with hours, distance and directions." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#14503c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Illinois Help Network" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="canonical" href="https://217cares.freebuff.site/food" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/scroll-top.js"></script>
+  <script src="assets/theme.js"></script>
+  <!-- SCHEMA -->
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="skip">Skip to the listings</a>
+
+  <nav class="site-nav" aria-label="Site" data-i18n-aria="nav.label">
+    <div class="wrap">
+      <a class="site-nav-mark" href="./"><img src="assets/icon-192.png" alt="Illinois Help Network" width="52" height="52" /></a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg></button>
+      <ul class="social-links site-nav-social" aria-label="Follow Illinois Help Network" data-i18n-aria="social.label">
+        <li><a href="https://www.facebook.com/217CaresOfficial" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on Facebook" data-i18n-aria="social.facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a></li>
+        <li><a href="https://www.youtube.com/@217CaresOfficial" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on YouTube" data-i18n-aria="social.youtube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></li>
+      </ul>
+      <ul class="site-nav-links">
+        <li><a href="food" aria-current="page" data-i18n="nav.directory">Food Resources</a></li>
+        <li><a href="resources" aria-label="Community Resources" data-i18n-aria="nav.resources"><span class="nav-long" data-i18n="nav.resources">Community Resources</span><span class="nav-short" data-i18n="nav.resourcesShort">Resources</span></a></li>
+        <li><a href="about" data-i18n="nav.about">About</a></li>
+        <li><a href="privacy" data-i18n="nav.privacy">Privacy</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="city-band" aria-labelledby="city-label">
+    <div class="wrap">
+      <div class="city-bar">
+        <label class="city-field" for="city-select">
+          <span id="city-label" data-i18n="city.label">Choose your city in Illinois (cities with 20,000+ residents)</span>
+          <select id="city-select">
+            <option value="Springfield" data-i18n="city.springfield">Springfield — food pantries listed below</option>
+          </select>
+        </label>
+        <p class="city-hint" data-i18n="city.hint">Illinois Help Network lists food pantries in Springfield on this page. Pick another city to open its food pantry page.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="offline-bar" id="offline-bar" role="status" hidden>
+    <span id="offline-text"></span>
+    <button type="button" class="offline-retry" id="offline-retry" data-i18n="offline.retry">Retry</button>
+  </div>
+
+  <div class="geo-bar" id="geo-bar" role="region" aria-live="polite" aria-labelledby="geo-text" hidden>
+    <span id="geo-text"></span>
+    <button type="button" class="primary" id="geo-allow" data-i18n="geo.allow">Show distances</button>
+    <button type="button" id="geo-dismiss" data-i18n="geo.dismiss">Not now</button>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Springfield, Illinois</p>
+          <h1 data-i18n="hero.title" data-i18n-html>Food pantries <em>&amp;</em> free meals</h1>
+          <p class="lede" data-i18n="hero.lede">
+            Every pantry, hot meal, and food giveaway in Springfield — one page sorted by what's
+            open right now, when the next one opens, which is closest to you, and how to get there.
+            Search by street, pick a day, or scan the whole week.
+          </p>
+          <p class="hero-note">
+            <span data-i18n="footer.note">Hours and rules may change without notice — check with the pantry before you make the trip.</span>
+            <span data-i18n="footer.disclaimer">This page is unofficial and not run by any of the organizations listed.</span>
+            <a class="hero-note-link" href="poster.html" data-i18n="footer.poster">Print a poster</a>
+          </p>
+        </div>
+        <div class="hero-aside">
+          <button type="button" class="theme-toggle theme-toggle--hero" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg><span class="theme-toggle-label">Dark mode</span></button>
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+            <button type="button" data-lang="en" class="is-active" aria-pressed="true">English</button>
+            <button type="button" data-lang="es" aria-pressed="false">Español</button>
+          </div>
+          <img class="hero-mark" src="assets/logo.png" alt="Illinois Help Network" width="512" height="512" />
+          <button type="button" class="install-btn" id="install-btn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" /></svg>
+            <span id="install-label" data-i18n="install.label">Install app</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="live-bar" aria-labelledby="live-title">
+    <div class="wrap">
+      <div class="live-head">
+        <h2 id="live-title">
+          <span class="pulse" id="pulse" aria-hidden="true"></span>
+          <span id="live-label" data-i18n="live.checking">Checking hours…</span>
+        </h2>
+        <div class="live-meta">
+          <p class="clock" id="clock"></p>
+          <p class="live-contact">
+            <span data-i18n="live.contactAsk">Know of additional resources?</span>
+            <button type="button" class="live-contact-link" id="contact-link" aria-haspopup="dialog" data-i18n="live.contactLink">Contact us</button>
+          </p>
+        </div>
+      </div>
+      <ul class="live-list" id="live-list" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="stats" id="stats"></div>
+
+      <section class="cal-updates" id="calendar-updates" aria-labelledby="cal-updates-title" hidden>
+        <h2 id="cal-updates-title" data-i18n="cal.title">Calendar updates</h2>
+        <ul class="cal-list" id="cal-list"></ul>
+        <p class="cal-synced" id="cal-synced"></p>
+      </section>
+
+      <section class="controls" aria-label="Filter the listings">
+        <div class="search-row">
+          <div class="search" id="search-box">
+            <label class="search-field" for="search">
+              <span class="visually-hidden" data-i18n="search.placeholder">Search pantries</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.2-4.2" /></svg>
+              <input id="search" type="search" placeholder="Search a pantry, street or neighborhood…" autocomplete="off" />
+            </label>
+            <button type="button" id="search-toggle" class="search-toggle" aria-expanded="false" aria-controls="search" data-i18n-aria="search.open">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4.2-4.2" /></svg>
+            </button>
+            <button type="button" id="search-close" class="search-close" data-i18n-aria="search.close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+          <button type="button" id="near-btn" class="tool-btn" aria-pressed="false">Near me</button>
+          <button type="button" id="map-all" class="tool-btn">Map</button>
+          <div class="view-toggle" role="group" aria-label="View">
+            <button type="button" id="view-cards" class="is-active" aria-pressed="true">List</button>
+            <button type="button" id="view-week" aria-pressed="false">Week</button>
+          </div>
+        </div>
+
+        <p class="near-note" id="near-note" role="status" hidden></p>
+
+        <div class="days" id="days" role="group" aria-label="Day of the week"></div>
+
+        <div class="chips" id="chips" role="group" aria-label="What you need"></div>
+      </section>
+
+      <p class="result-count" id="count" aria-live="polite"></p>
+
+      <section id="cards" class="cards" aria-label="Pantries"></section>
+      <section id="week" class="week-view" aria-label="This week's schedule" hidden></section>
+      <p class="empty" id="empty" hidden></p>
+
+      <section class="res-matches" id="resource-matches" hidden aria-labelledby="res-matches-title">
+        <h2 id="res-matches-title" data-i18n="res.heading">Community resources &amp; support</h2>
+        <p class="res-matches-sub" data-i18n="res.sub">These organizations may help with what you searched for.</p>
+        <p class="res-matches-food" id="res-matches-food" data-i18n="res.food" hidden>Looking for food? The pantry list above shows what is open now.</p>
+        <ul class="res-match-list" id="res-match-list"></ul>
+        <a class="res-more" id="res-more" href="resources"><span data-i18n="res.more">See matching resources on the Community Resources page</span> →</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <span data-i18n="footer.note">Hours and rules may change without notice — check with the pantry before you make the trip.</span>
+        <span data-i18n="footer.disclaimer">This page is unofficial and not run by any of the organizations listed.</span>
+      </p>
+      <p class="footer-social-label" data-i18n="social.follow">Follow us</p>
+      <ul class="social-links social-links--footer" aria-label="Follow Illinois Help Network" data-i18n-aria="social.label">
+        <li><a href="https://www.facebook.com/217CaresOfficial" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on Facebook" data-i18n-aria="social.facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg></a></li>
+        <li><a href="https://www.youtube.com/@217CaresOfficial" target="_blank" rel="noopener noreferrer" aria-label="Follow Illinois Help Network on YouTube" data-i18n-aria="social.youtube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg></a></li>
+      </ul>
+      <p class="footer-links">
+        <a href="resources" data-i18n="nav.resources">Community Resources</a>
+        <a href="about" data-i18n="nav.about">About</a>
+        <a href="privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="poster.html" data-i18n="footer.poster">Print a poster</a>
+        <a href="#top" data-i18n="footer.top">Back to top</a>
+      </p>
+      <p class="copyright">© 2026 Illinois Help Network. An independently maintained community resource directory. Not affiliated with any government agency or registered nonprofit organization.</p>
+    </div>
+  </footer>
+
+  <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title">
+    <div class="map-shell">
+      <header class="map-head">
+        <div>
+          <h2 id="map-title">Map</h2>
+          <p class="map-addr" id="map-addr"></p>
+        </div>
+        <button type="button" class="map-close" id="map-close" aria-label="Close map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div class="map-frame" id="map-frame"></div>
+      <footer class="map-foot">
+        <p class="map-note" id="map-note">Drag and zoom to explore the neighborhood.</p>
+        <div class="map-actions">
+          <button type="button" class="btn btn-ghost" id="map-locate">Use my location</button>
+          <a class="btn btn-primary" id="map-directions" href="#" target="_blank" rel="noopener">Directions ↗</a>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="report-dialog" class="map-dialog report-dialog" aria-labelledby="report-title">
+    <div class="map-shell">
+      <header class="map-head">
+        <div>
+          <h2 id="report-title">Report a problem</h2>
+          <p class="map-addr" id="report-sub"></p>
+        </div>
+        <button type="button" class="map-close" id="report-close" aria-label="Close report form">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div class="report-body">
+        <label class="report-label" id="report-label" for="report-text" data-i18n="report.label">Tell us what is wrong with this listing</label>
+        <textarea id="report-text" class="report-text" rows="7" spellcheck="true"></textarea>
+        <label class="report-email-label" for="report-email" data-i18n="report.emailLabel">Your email — optional, only if you want a reply</label>
+        <input id="report-email" class="report-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" />
+        <input id="report-website" class="report-trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="report-hint" id="report-hint" data-i18n="report.hint">Add the detail we need — closed, different hours, wrong address, new ID rules — then send or copy it.</p>
+      </div>
+      <footer class="map-foot">
+        <p class="map-note" id="report-note" role="status" aria-live="polite"></p>
+        <div class="map-actions">
+          <button type="button" class="btn btn-ghost" id="report-copy">Copy details</button>
+          <button type="button" class="btn btn-primary" id="report-send" data-i18n="report.send">Send</button>
+        </div>
+        <p class="report-fallback" id="report-fallback" hidden>
+          <a id="report-mailto" href="#" data-i18n="report.fallbackLink">Open it in your mail app instead</a>
+        </p>
+      </footer>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="wrap empty" data-i18n="noscript">This page needs JavaScript to sort hours by day and by what's open now.</p>
+  </noscript>
+
+  <script src="assets/emailjs-config.js?v=123"></script>
+  <script src="assets/report-send.js?v=123"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

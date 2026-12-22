@@ -7,7 +7,8 @@
  *
  * On load: if a language has been chosen and this page is the other one, go to
  * the matching page instead. Choosing a language with the pill on a text page
- * records it, so the next page keeps the same language.
+ * records it, so the next page keeps the same language. The home page has an
+ * English and a Spanish copy (/ and /es/).
  *
  * City pantry pages (/pantries/<city> and /es/pantries/<city>) use the same
  * pair rule. Share pages (p/*.html) and the poster have no Spanish version, so
@@ -18,6 +19,8 @@
 
   var KEY = "217cares.lang";
   var PAIRS = {
+    "/": "/es/",
+    "/es": "/",
     "/about": "/es/about",
     "/es/about": "/about",
     "/privacy": "/es/privacy",

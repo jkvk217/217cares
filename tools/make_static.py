@@ -117,12 +117,12 @@ def page(pantry, checked):
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content="{desc}" />
-<link rel="canonical" href="{site}#{pid}" />
+<link rel="canonical" href="{site}food#{pid}" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Illinois Help Network — Food Pantries of Springfield" />
 <meta property="og:title" content="{name} — {hours}" />
 <meta property="og:description" content="{desc}" />
-<meta property="og:url" content="{site}#{pid}" />
+<meta property="og:url" content="{site}food#{pid}" />
 <meta property="og:image" content="{site}assets/icon-512.png" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" />
@@ -172,7 +172,7 @@ def page(pantry, checked):
 <body>
 <div class="wrap">
   <nav class="nav" aria-label="Site">
-    <a href="../">Food Resources</a>
+    <a href="../food">Food Resources</a>
     <a href="../resources">Resources</a>
     <a href="../about">About</a>
     <a href="../privacy">Privacy</a>
@@ -192,7 +192,7 @@ def page(pantry, checked):
   </table>
   {limit}{id_line}
   <ul>{notes}</ul>
-  <a class="cta" href="../#{pid}">See this pantry and what's open now →</a>
+  <a class="cta" href="../food#{pid}">See this pantry and what's open now →</a>
   <footer>
     <p class="disclaimer"><strong>Hours and rules may change without notice — check with the pantry before you make the trip.</strong></p>
     <p class="disclaimer"><strong>This page is unofficial and not run by any of the organizations listed.</strong></p>
@@ -260,7 +260,7 @@ def structured_data(pantries, checked):
                 "addressRegion": "IL",
                 "addressCountry": "US",
             },
-            "url": "%s#%s" % (SITE, p["id"]),
+            "url": "%sfood#%s" % (SITE, p["id"]),
             "description": summary(p),
         }
         if "geo" not in p and isinstance(p.get("lat"), (int, float)):
@@ -295,6 +295,8 @@ def main():
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
                "  <url><loc>%s</loc></url>" % SITE,
+               "  <url><loc>%sfood</loc></url>" % SITE,
+               "  <url><loc>%ses/</loc></url>" % SITE,
                "  <url><loc>%sabout</loc></url>" % SITE,
                "  <url><loc>%sprivacy</loc></url>" % SITE,
                "  <url><loc>%sresources</loc></url>" % SITE,

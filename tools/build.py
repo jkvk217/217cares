@@ -15,6 +15,7 @@ DIST = os.path.join(ROOT, "dist")
 COPY = ["assets", "data", "cal", "qr", "p", "pantries", "resources", "es"]
 FILES = [
     "index.html",
+    "food.html",
     "about.html",
     "privacy.html",
     "resources.html",
@@ -27,7 +28,7 @@ FILES = [
 
 # The EmailJS scripts are linked with ?v=<build>, so a cached page asks for a new
 # URL after a release. These pages must agree with the service worker's shell.
-PAGES = ["index.html", "resources.html", "about.html", "privacy.html", "es/about.html", "es/privacy.html"]
+PAGES = ["food.html", "resources.html", "about.html", "privacy.html", "es/about.html", "es/privacy.html"]
 VERSIONED = ["assets/emailjs-config.js", "assets/report-send.js"]
 
 
@@ -66,7 +67,7 @@ def main():
     with open(os.path.join(ROOT, "data", "schema.jsonld"), encoding="utf-8") as fh:
         schema = fh.read()
 
-    page_path = os.path.join(DIST, "index.html")
+    page_path = os.path.join(DIST, "food.html")
     with open(page_path, encoding="utf-8") as fh:
         html = fh.read()
     marker = "<!-- SCHEMA -->"
@@ -77,7 +78,7 @@ def main():
         with open(page_path, "w", encoding="utf-8") as fh:
             fh.write(html)
     else:
-        raise SystemExit("index.html is missing the <!-- SCHEMA --> marker")
+        raise SystemExit("food.html is missing the <!-- SCHEMA --> marker")
 
     total = 0
     for base, _dirs, files in os.walk(DIST):

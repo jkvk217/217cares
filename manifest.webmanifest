@@ -1,7 +1,7 @@
 {
-  "name": "Illinois Help Network — Food Pantries of Springfield",
+  "name": "Illinois Help Network",
   "short_name": "Illinois Help Network",
-  "description": "Every pantry, hot meal and food giveaway in Springfield, Illinois — sorted by what is open right now.",
+  "description": "A free directory of food pantries, free meals, and community resources across Illinois. Find the nearest open door.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

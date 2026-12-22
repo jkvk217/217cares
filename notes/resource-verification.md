@@ -68,8 +68,8 @@ categories to the same entry instead of making a second card for the same servic
 - Only public services from official provider or government sources. News articles,
   directories, and 211 listings can point to a source, but the source URL in the data
   should be the official page whenever one exists.
-- Do not claim an organization is affiliated with, endorses, or partners with 217 Cares.
-- 217 Cares is a directory. It does not give emergency help, health care, or legal
+- Do not claim an organization is affiliated with, endorses, or partners with Illinois Help Network.
+- Illinois Help Network is a directory. It does not give emergency help, health care, or legal
   advice, and the page says so.
 - No paid APIs and no live scraping at page load. Research happens by hand when data is
   updated; the page reads one static JSON file.

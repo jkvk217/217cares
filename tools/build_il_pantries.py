@@ -4,9 +4,9 @@ Reads the 211 Illinois directory in data/il_pantries.json and writes:
     pantries/<city>.html        English page
     es/pantries/<city>.html     Spanish page
 
-Each page uses the same layout as the Springfield home page: hero, green help
+Each page uses the same layout as the Springfield food page: hero, green help
 bar, city picker, stats row, search, service-type chips and pantry cards, with
-the city name in place of Springfield. The city drop-down on the home page opens
+the city name in place of Springfield. The city drop-down on the food page opens
 these pages. Run this after changing data/il_pantries.json, then tools/build.py:
 
     py -3 tools/build_il_pantries.py
@@ -74,6 +74,7 @@ LANG = {
         "nav_about": "About",
         "nav_privacy": "Privacy",
         "lang_label": "Language",
+        "theme_label": "Dark mode",
         "follow_aria": "Follow Illinois Help Network",
         "fb_aria": "Follow Illinois Help Network on Facebook",
         "yt_aria": "Follow Illinois Help Network on YouTube",
@@ -138,6 +139,7 @@ LANG = {
         "nav_about": "Acerca de",
         "nav_privacy": "Privacidad",
         "lang_label": "Idioma",
+        "theme_label": "Modo oscuro",
         "follow_aria": "Sigue a Illinois Help Network",
         "fb_aria": "Sigue a Illinois Help Network en Facebook",
         "yt_aria": "Sigue a Illinois Help Network en YouTube",
@@ -344,18 +346,19 @@ def page(m, dataset, lang):
     if lang == "en":
         base = "../resources" if slug == "springfield" else "../resources/%s" % slug
         p = {
-            "assets": "../assets", "home": "../", "resources": base,
+            "assets": "../assets", "home": "../", "food": "../food", "resources": base,
             "resources_q": base + "?q=food",
             "about": "../about", "privacy": "../privacy",
-            "contact": "../?city=%s#contact" % quote(name, safe=""),
+            "contact": "../food?city=%s#contact" % quote(name, safe=""),
         }
     else:
         base = "../../resources" if slug == "springfield" else "../../resources/%s" % slug
         p = {
-            "assets": "../../assets", "home": "../../", "resources": base + "?lang=es",
+            "assets": "../../assets", "home": "../../", "food": "../../food?lang=es",
+            "resources": base + "?lang=es",
             "resources_q": base + "?lang=es&q=food",
             "about": "../about", "privacy": "../privacy",
-            "contact": "../../?city=%s#contact" % quote(name, safe=""),
+            "contact": "../../food?lang=es&city=%s#contact" % quote(name, safe=""),
         }
     p["canonical"] = "%spantries/%s" % (SITE, slug) if lang == "en" else "%ses/pantries/%s" % (SITE, slug)
 
@@ -493,7 +496,7 @@ def page(m, dataset, lang):
         <li><a href="{yt_url}" target="_blank" rel="noopener noreferrer" aria-label="{yt_aria}">{yt}</a></li>
       </ul>
       <ul class="site-nav-links">
-        <li><a href="{home}" aria-current="page">{nav_food}</a></li>
+        <li><a href="{food}" aria-current="page">{nav_food}</a></li>
         <li><a href="{resources}" aria-label="{nav_res}"><span class="nav-long">{nav_res}</span><span class="nav-short">{nav_res_short}</span></a></li>
         <li><a href="{about}">{nav_about}</a></li>
         <li><a href="{privacy}">{nav_privacy}</a></li>
@@ -506,7 +509,7 @@ def page(m, dataset, lang):
       <div class="city-bar">
         <label class="city-field" for="city-select">
           <span id="city-label">{city_label}</span>
-          <select id="city-select" data-city="{city_attr}" data-lang="{lang}" data-home="{home}" data-current-label="{city_current}">
+          <select id="city-select" data-city="{city_attr}" data-lang="{lang}" data-home="{food}" data-current-label="{city_current}">
             <option value="{city_attr}" selected>{city_current}</option>
           </select>
         </label>
@@ -529,6 +532,7 @@ def page(m, dataset, lang):
           </p>
         </div>
         <div class="hero-aside">
+          <button type="button" class="theme-toggle theme-toggle--hero" aria-label="{theme_label}" aria-pressed="false" title="{theme_label}"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" /></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" /></svg><span class="theme-toggle-label">{theme_label}</span></button>
           <div class="lang-switch" role="group" aria-label="{lang_label}">
             <a href="/pantries/{slug}" lang="en" hreflang="en"{en_active}>English</a>
             <a href="/es/pantries/{slug}" lang="es" hreflang="es"{es_active}>Español</a>
@@ -620,6 +624,7 @@ def page(m, dataset, lang):
         nav_about=t["nav_about"],
         nav_privacy=t["nav_privacy"],
         lang_label=t["lang_label"],
+        theme_label=esc(t["theme_label"]),
         follow_aria=t["follow_aria"],
         fb_aria=t["fb_aria"],
         yt_aria=t["yt_aria"],
@@ -628,6 +633,7 @@ def page(m, dataset, lang):
         fb=FB_SVG,
         yt=YT_SVG,
         home=p["home"],
+        food=p["food"],
         resources=p["resources"],
         resources_q=p["resources_q"],
         about=p["about"],
