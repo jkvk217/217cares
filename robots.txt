@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://217cares.freebuff.site/sitemap.xml
+Sitemap: https://illinoishelpnetwork.freebuff.site/sitemap.xml

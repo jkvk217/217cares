@@ -20,7 +20,7 @@ from urllib.parse import quote, quote_plus, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "il_pantries.json")
-SITE = "https://217cares.freebuff.site/"
+SITE = "https://illinoishelpnetwork.freebuff.site/"
 
 FB_URL = "https://www.facebook.com/217CaresOfficial"
 YT_URL = "https://www.youtube.com/@217CaresOfficial"
@@ -484,6 +484,21 @@ def page(m, dataset, lang):
   <link rel="manifest" href="{assets}/manifest.webmanifest" />
   <meta name="theme-color" content="#14503c" />
   <link rel="canonical" href="{canonical}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Illinois Help Network" />
+  <meta property="og:locale" content="{og_locale}" />
+  <meta property="og:locale:alternate" content="{og_locale_alt}" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:image" content="{site}assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{og_alt}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{title}" />
+  <meta name="twitter:description" content="{desc}" />
+  <meta name="twitter:image" content="{site}assets/og-image.png" />
   <link rel="alternate" hreflang="en" href="{site}pantries/{slug}" />
   <link rel="alternate" hreflang="es" href="{site}es/pantries/{slug}" />
   <link rel="stylesheet" href="{assets}/styles.css" />
@@ -623,6 +638,9 @@ def page(m, dataset, lang):
         canonical=p["canonical"],
         site=SITE,
         slug=slug,
+        og_locale="en_US" if lang == "en" else "es_ES",
+        og_locale_alt="es_ES" if lang == "en" else "en_US",
+        og_alt=esc("Illinois Help Network — food pantries and community resources in Illinois" if lang == "en" else "Illinois Help Network — despensas de comida y recursos comunitarios en Illinois"),
         skip=t["skip"],
         nav_label=t["nav_label"],
         nav_food=t["nav_food"],

@@ -8,7 +8,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://217cares.freebuff.site/"
+SITE = "https://illinoishelpnetwork.freebuff.site/"
 FB_SVG = (
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1877F2" '
     'd="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 '
@@ -123,8 +123,14 @@ def page(pantry, checked):
 <meta property="og:title" content="{name} — {hours}" />
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{site}food#{pid}" />
-<meta property="og:image" content="{site}assets/icon-512.png" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="{site}assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{name} — {hours}" />
+<meta name="twitter:description" content="{desc}" />
+<meta name="twitter:image" content="{site}assets/og-image.png" />
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" />
 <style>
   :root {{ --ink:#16241d; --muted:#5c6b62; --green:#14503c; --cream:#faf7f0; --line:#ddd6c6; }}

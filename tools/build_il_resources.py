@@ -25,7 +25,7 @@ IL = os.path.join(ROOT, "data", "il_pantries.json")
 OUT_PAGES = os.path.join(ROOT, "resources")
 OUT_DATA = os.path.join(ROOT, "data", "il-resources")
 SW = os.path.join(ROOT, "service-worker.js")
-SITE = "https://217cares.freebuff.site/"
+SITE = "https://illinoishelpnetwork.freebuff.site/"
 
 SCOPES = ["local", "regional", "statewide", "national"]
 SCOPE_MAP = {"local": "local", "regional": "regional", "statewide": "statewide",
@@ -262,6 +262,20 @@ def page(city, slug, counties, data_src, build):
   <meta name="apple-mobile-web-app-title" content="Illinois Help Network" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="canonical" href="{site}resources/{slug}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Illinois Help Network" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="{title}" />
+  <meta property="og:description" content="{desc}" />
+  <meta property="og:url" content="{site}resources/{slug}" />
+  <meta property="og:image" content="{site}assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Illinois Help Network — food pantries and community resources in Illinois" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{title}" />
+  <meta name="twitter:description" content="{desc}" />
+  <meta name="twitter:image" content="{site}assets/og-image.png" />
   <link rel="stylesheet" href="../assets/styles.css" />
   <script src="../assets/scroll-top.js"></script>
   <script src="../assets/theme.js"></script>
