@@ -268,14 +268,14 @@ def page(city, slug, counties, data_src, build):
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:url" content="{site}resources/{slug}" />
-  <meta property="og:image" content="{site}assets/og-image.png?v=2" />
+  <meta property="og:image" content="{site}assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Illinois Help Network — food pantries and community resources in Illinois" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{title}" />
   <meta name="twitter:description" content="{desc}" />
-  <meta name="twitter:image" content="{site}assets/og-image.png?v=2" />
+  <meta name="twitter:image" content="{site}assets/og-preview.png" />
   <link rel="stylesheet" href="../assets/styles.css" />
   <script src="../assets/scroll-top.js"></script>
   <script src="../assets/theme.js"></script>

@@ -491,14 +491,14 @@ def page(m, dataset, lang):
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:url" content="{canonical}" />
-  <meta property="og:image" content="{site}assets/og-image.png?v=2" />
+  <meta property="og:image" content="{site}assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="{og_alt}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{title}" />
   <meta name="twitter:description" content="{desc}" />
-  <meta name="twitter:image" content="{site}assets/og-image.png?v=2" />
+  <meta name="twitter:image" content="{site}assets/og-preview.png" />
   <link rel="alternate" hreflang="en" href="{site}pantries/{slug}" />
   <link rel="alternate" hreflang="es" href="{site}es/pantries/{slug}" />
   <link rel="stylesheet" href="{assets}/styles.css" />
