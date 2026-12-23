@@ -16,3 +16,6 @@ android-app/build/
 
 # Local secret files and templates — never commit anything placed here
 keys/
+
+# Video studio: separate repo (jkvk217/illinois-help-network-video-studio)
+youtube/
