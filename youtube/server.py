@@ -10,6 +10,7 @@ only on a network you trust).
 """
 
 import argparse
+import io
 import json
 import mimetypes
 import os
@@ -26,11 +27,20 @@ import pipeline
 import references as refs_mod
 import social as social_mod
 import storage
+import visuals
 import voice as voice_mod
 from storage import BASE, LOCK, TOPICS_PATH, now_iso, slugify
 
 DASH = os.path.join(BASE, "dashboard")
 MAX_BODY = 1_500_000
+MAX_UPLOAD = 250_000_000
+PRESENTER_EXTS = {
+    "photo": (".jpg", ".jpeg", ".png", ".webp"),
+    "clip": (".mp4", ".mov", ".m4v", ".webm"),
+    "watermark": (".jpg", ".jpeg", ".png", ".webp"),
+}
+PRESENTER_LABELS = {"photo": "Photo", "clip": "Talking clip", "watermark": "Watermark image"}
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 
 CURATED_VOICES = [
     "en-US-AvaMultilingualNeural",
@@ -119,8 +129,6 @@ def _clean_config_patch(patch):
         src = patch["video"]
         if "imageStyle" in src:
             vc["imageStyle"] = str(src["imageStyle"] or "").strip()[:400]
-        if "musicFile" in src:
-            vc["musicFile"] = os.path.basename(str(src["musicFile"] or "").strip())[:120]
         if "musicVolume" in src:
             vc["musicVolume"] = _num(src["musicVolume"], "Music volume", 0, 0.5)
         if "scenePause" in src:
@@ -171,6 +179,16 @@ def _clean_config_patch(patch):
                 if not (0.0 <= tr <= 0.8):
                     raise ApiError("Watermark transparency must be between 0 and 0.8 (0 is solid).")
                 wm["transparency"] = round(tr, 2)
+            if "image" in wm_in:
+                name = os.path.basename(str(wm_in["image"] or "").strip())[:120]
+                if name and not name.lower().endswith(IMAGE_EXTS):
+                    raise ApiError("The watermark image must be a PNG, JPG, or WebP file.")
+                wm["image"] = name
+            if "shape" in wm_in:
+                shape = str(wm_in["shape"] or "original").strip().lower()
+                if shape not in storage.WATERMARK_SHAPES:
+                    raise ApiError("Watermark shape must be original, square, or circle.")
+                wm["shape"] = shape
             vc["watermark"] = wm
         if "imageProvider" in src and str(src["imageProvider"]) != "pollinations":
             raise ApiError("Only the 'pollinations' image provider is supported. Local brand cards are the automatic fallback.")
@@ -409,6 +427,50 @@ class Handler(BaseHTTPRequestHandler):
                 return self._file(os.path.join(DASH, rel))
             if path == "/favicon.ico":
                 return self._send(204, b"", "image/x-icon")
+            if path == "/api/watermark/file":
+                qs = urllib.parse.parse_qs(parsed.query)
+                name = os.path.basename(urllib.parse.unquote(str((qs.get("name") or [""])[0])))
+                path_file = os.path.join(storage.WATERMARKS, name)
+                if not name or not name.lower().endswith(IMAGE_EXTS) or not os.path.isfile(path_file):
+                    return self._json(404, {"error": "File not found."})
+                return self._send_media_file(path_file)
+            if path == "/api/watermark/preview":
+                qs = urllib.parse.parse_qs(parsed.query)
+                qv = lambda k, d="": str((qs.get(k) or [d])[0])
+                name = os.path.basename(urllib.parse.unquote(qv("name")))
+                if name and (not name.lower().endswith(IMAGE_EXTS)
+                             or not os.path.isfile(os.path.join(storage.WATERMARKS, name))):
+                    return self._json(404, {"error": "Watermark image not found."})
+                cfg = pipeline.load_config()
+                vcfg = cfg.setdefault("video", {})
+                wm = dict(vcfg.get("watermark") or {})
+                wm["enabled"] = True
+                wm["image"] = name
+                shape = qv("shape").strip().lower()
+                if shape in storage.WATERMARK_SHAPES:
+                    wm["shape"] = shape
+                size_key = qv("size").strip().lower()
+                if size_key in ("small", "medium", "large"):
+                    wm["size"] = size_key
+                if qv("transparency"):
+                    try:
+                        wm["transparency"] = max(0.0, min(0.8, float(qv("transparency"))))
+                    except ValueError:
+                        pass
+                scale = 1.0
+                try:
+                    scale = float(qv("scale", "1") or 1)
+                except ValueError:
+                    pass
+                scale = max(0.1, min(1.0, scale))
+                pw, ph = max(108, int(1080 * scale)), max(192, int(1920 * scale))
+                vcfg["watermark"] = wm
+                buf = io.BytesIO()
+                try:
+                    visuals.make_watermark(cfg, buf, pw, ph)
+                except Exception as e:  # noqa: BLE001 - Pillow or file error
+                    return self._json(400, {"error": str(e)})
+                return self._send(200, buf.getvalue(), "image/png")
             if path == "/api/overview":
                 return self._json(200, pipeline.overview())
             if path == "/api/topics":
@@ -466,6 +528,8 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         try:
+            if path == "/api/presenter/upload":
+                return self._json(200, self._presenter_upload(parsed.query))
             body = self._body()
             if path == "/api/projects":
                 return self._json(200, self._create_project(body))
@@ -548,6 +612,84 @@ class Handler(BaseHTTPRequestHandler):
         return [{"name": n, "note": VOICE_NOTES.get(n, "Current voice" if n == current else "Edge TTS voice"),
                  "gender": VOICE_GENDERS.get(n, "")} for n in names]
 
+    def _presenter_upload(self, query):
+        qs = urllib.parse.parse_qs(query)
+        kind = str((qs.get("kind") or [""])[0]).strip().lower()
+        exts = PRESENTER_EXTS.get(kind)
+        raw_name = str((qs.get("name") or [""])[0]).strip()
+        name = os.path.basename(urllib.parse.unquote(raw_name))
+        name = re.sub(r'[\\/:*?"<>|\x00-\x1f]', "", name).strip(" .")
+        base, ext = os.path.splitext(name)
+        ext = ext.lower()
+        error, status = "", 400
+        if not exts:
+            error = "Upload kind must be photo, clip, or watermark."
+        elif not base or ext not in exts:
+            error = PRESENTER_LABELS[kind] + " must be one of: " + ", ".join(e.lstrip(".").upper() for e in exts) + "."
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0:
+            raise ApiError(error or "Choose a file to upload.")
+        if not error and length > MAX_UPLOAD:
+            error, status = "That file is too large. The limit is 250 MB.", 413
+        path = tmp = ""
+        fh = None
+        if not error:
+            base = re.sub(r"\s+", " ", base)[:80].strip(" .") or kind
+            folder = storage.WATERMARKS if kind == "watermark" else storage.PRESENTER
+            os.makedirs(folder, exist_ok=True)
+            candidate = base + ext
+            n = 2
+            while os.path.exists(os.path.join(folder, candidate)):
+                candidate = "%s-%d%s" % (base, n, ext)
+                n += 1
+            path = os.path.join(folder, candidate)
+            tmp = path + ".upload"
+            fh = open(tmp, "wb")
+        remaining = length
+        try:
+            while remaining > 0:
+                chunk = self.rfile.read(min(65536, remaining))
+                if not chunk:
+                    break
+                if fh is not None:
+                    fh.write(chunk)
+                remaining -= len(chunk)
+        finally:
+            if fh is not None:
+                fh.close()
+        if error:
+            if tmp:
+                try:
+                    os.remove(tmp)
+                except OSError:
+                    pass
+            raise ApiError(error, status)
+        if remaining > 0:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+            self.close_connection = True
+            raise ApiError("The upload did not finish. Try again.")
+        if kind in ("photo", "watermark"):
+            try:
+                from PIL import Image
+                with Image.open(tmp) as im:
+                    im.verify()
+            except Exception:
+                try:
+                    os.remove(tmp)
+                except OSError:
+                    pass
+                if kind == "watermark":
+                    raise ApiError("That watermark image could not be read. Use a PNG, JPG, or WebP image.") from None
+                raise ApiError("That photo could not be read. Use a JPG, PNG, or WebP image.") from None
+        os.replace(tmp, path)
+        return {"name": candidate, "kind": kind}
+
     def _presenter_files(self):
         pres_dir = storage.PRESENTER
         present = sorted(os.listdir(pres_dir)) if os.path.isdir(pres_dir) else []
@@ -557,14 +699,17 @@ class Handler(BaseHTTPRequestHandler):
                  and os.path.isfile(os.path.join(pres_dir, f))]
         return {"photos": photos, "clips": clips}
 
+    def _watermark_files(self):
+        folder = storage.WATERMARKS
+        present = sorted(os.listdir(folder)) if os.path.isdir(folder) else []
+        return [f for f in present if f.lower().endswith(IMAGE_EXTS)
+                and os.path.isfile(os.path.join(folder, f))]
+
     def _config_payload(self):
         cfg = pipeline.load_config()
-        music_dir = os.path.join(BASE, "music")
-        music_files = sorted(f for f in os.listdir(music_dir) if os.path.isfile(os.path.join(music_dir, f))
-                             and f.lower().endswith((".mp3", ".m4a", ".aac", ".wav", ".ogg", ".flac"))
-                             ) if os.path.isdir(music_dir) else []
         return {"config": cfg, "health": pipeline.health(cfg), "voices": self._voices_payload(),
-                "musicFiles": music_files, "presenterFiles": self._presenter_files(),
+                "presenterFiles": self._presenter_files(),
+                "watermarkFiles": self._watermark_files(),
                 "resources": pipeline.load_resources()}
 
     def _topics_payload(self):
@@ -679,6 +824,12 @@ class Handler(BaseHTTPRequestHandler):
             publish_at = str(body.get("publishAt") or "")
             job = pipeline.start_upload_job(pid, privacy, publish_at)
             return {"jobId": job["id"], "job": pipeline.get_job(job["id"])}
+        if action == "library/remove":
+            p = pipeline.set_project_library(pid, False)
+            return {"project": p, "removed": pid}
+        if action == "library/restore":
+            p = pipeline.set_project_library(pid, True)
+            return {"project": p, "restored": pid}
         if action == "delete":
             pipeline.delete_project(pid)
             return {"deleted": pid}
@@ -701,6 +852,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main(argv=None):
     cfg = pipeline.load_config()
+    pipeline.clear_connection_upload_errors()
     srv = cfg.get("server") or {}
     ap = argparse.ArgumentParser(description="Illinois Help Network video studio dashboard")
     ap.add_argument("--host", default=os.environ.get("CARES_HOST") or srv.get("host") or "127.0.0.1")

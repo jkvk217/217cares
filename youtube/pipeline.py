@@ -75,7 +75,7 @@ def load_config():
     cfg.setdefault("video", {})
     cfg["video"].setdefault("orientation", "vertical")
     cfg["video"].setdefault("presenter", {"mode": "off", "photo": "", "clip": ""})
-    cfg["video"].setdefault("watermark", {"enabled": False, "position": "top-right", "size": "medium", "transparency": 0.25})
+    cfg["video"].setdefault("watermark", {"enabled": False, "position": "top-right", "size": "medium", "transparency": 0.25, "image": "", "shape": "original"})
     cfg.setdefault("ai", {"provider": "auto", "ollama": {"url": "http://127.0.0.1:11434", "model": "qwen2.5:7b"}})
     cfg["ai"].setdefault("ollama", {"url": "http://127.0.0.1:11434", "model": "qwen2.5:7b"})
     cfg.setdefault("upload", {"privacy": "private", "categoryId": "22", "defaultTags": []})
@@ -176,6 +176,7 @@ def summary(p):
         "topicId": p.get("topicId", ""),
         "status": p.get("status", ""),
         "statusLabel": STATUS_LABELS.get(p.get("status", ""), p.get("status", "")),
+        "inLibrary": p.get("inLibrary", True) is not False,
         "createdAt": p.get("createdAt", ""),
         "updatedAt": p.get("updatedAt", ""),
         "error": p.get("error"),
@@ -324,6 +325,19 @@ def delete_project(pid):
         shutil.rmtree(project_dir(pid), ignore_errors=True)
 
 
+def set_project_library(pid, in_library):
+    """Hide a project from the library (files kept) or put it back."""
+    p = load_project(pid)
+    if _active_for(pid):
+        raise PipelineError("A task is running for this project. Wait for it to finish first.")
+    with LOCK:
+        p["inLibrary"] = bool(in_library)
+        p["removedFromLibraryAt"] = "" if in_library else now_iso()
+        _proj_log(p, "Project restored to the library." if in_library else "Project removed from the library (files kept).")
+        save_project(p)
+    return p
+
+
 def project_validation(p, cfg=None):
     cfg = cfg or load_config()
     if not p.get("script"):
@@ -332,7 +346,7 @@ def project_validation(p, cfg=None):
 
 
 AUDIO_DEFAULTS = {"narration": True, "music": False, "musicTone": musicgen.DEFAULT_TONE,
-                  "orientation": "vertical"}
+                  "orientation": "vertical", "narrator": "ai"}
 ORIENTATIONS = {
     "vertical": {"label": "Vertical", "note": "1080 × 1920 (9:16, Shorts)",
                  "width": 1080, "height": 1920, "srcWidth": 720, "srcHeight": 1280},
@@ -342,6 +356,7 @@ ORIENTATIONS = {
                "width": 1080, "height": 1080, "srcWidth": 1024, "srcHeight": 1024},
 }
 PRESENTER_MODES = ("voice", "photo", "clip")
+NARRATOR_MODES = ("ai", "me")
 WATERMARK_POSITIONS = ("top-left", "top-right", "bottom-left", "bottom-right")
 WATERMARK_SIZES = ("small", "medium", "large")
 VOICE_RE = r"^[a-z]{2}-[A-Z]{2}-[A-Za-z0-9]+Neural$"
@@ -379,6 +394,8 @@ def project_audio(p, cfg=None):
         out["presenter"] = pmode
     else:
         out["presenter"] = gmode if gmode in ("photo", "clip") else "voice"
+    nmode = str(a.get("narrator") or "ai").strip().lower()
+    out["narrator"] = nmode if nmode in NARRATOR_MODES else "ai"
 
     gwm = vcfg.get("watermark") if isinstance(vcfg.get("watermark"), dict) else {}
     wm_in = a.get("watermark") if isinstance(a.get("watermark"), dict) else {}
@@ -388,11 +405,19 @@ def project_audio(p, cfg=None):
         transparency = float(wm_in.get("transparency", gwm.get("transparency", 0.25)))
     except (TypeError, ValueError):
         transparency = 0.25
+    wm_image = os.path.basename(str(gwm.get("image") or "").strip())
+    if wm_image and not wm_image.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+        wm_image = ""
+    wm_shape = str(wm_in.get("shape", gwm.get("shape")) or "original").strip().lower()
+    if wm_shape not in storage.WATERMARK_SHAPES:
+        wm_shape = "original"
     out["watermark"] = {
         "enabled": bool(wm_in.get("enabled", gwm.get("enabled", False))),
         "position": pos if pos in WATERMARK_POSITIONS else "top-right",
         "size": size if size in WATERMARK_SIZES else "medium",
         "transparency": round(max(0.0, min(0.8, transparency)), 2),
+        "image": wm_image,
+        "shape": wm_shape,
     }
     return out
 
@@ -517,8 +542,13 @@ def set_project_audio(pid, patch):
     if "presenter" in patch:
         pm = str(patch["presenter"] or "").strip().lower()
         if pm not in PRESENTER_MODES:
-            raise PipelineError("Presenter style must be voice (voice only), photo, or clip.")
+            raise PipelineError("Presenter style must be scene images (voice), photo, or clip.")
         cur["presenter"] = pm
+    if "narrator" in patch:
+        nm = str(patch["narrator"] or "").strip().lower()
+        if nm not in NARRATOR_MODES:
+            raise PipelineError("Narrator must be ai (AI voice) or me (my voice).")
+        cur["narrator"] = nm
     if "watermark" in patch and isinstance(patch["watermark"], dict):
         wsrc = patch["watermark"]
         wm = cur["watermark"]
@@ -542,6 +572,11 @@ def set_project_audio(pid, patch):
             if not (0.0 <= tr <= 0.8):
                 raise PipelineError("Watermark transparency must be between 0 and 0.8 (0 is solid).")
             wm["transparency"] = round(tr, 2)
+        if "shape" in wsrc:
+            shape = str(wsrc["shape"] or "original").strip().lower()
+            if shape not in storage.WATERMARK_SHAPES:
+                raise PipelineError("Watermark shape must be original, square, or circle.")
+            wm["shape"] = shape
     p["audio"] = cur
     _refresh_output_state(p, cfg, "Video options changed after the video was made. Produce the video again before approval.")
     if cur != old:
@@ -556,7 +591,9 @@ def set_project_audio(pid, patch):
         if cur["voice"] != old["voice"]:
             parts.append("voice " + cur["voice"])
         if cur["presenter"] != old["presenter"]:
-            parts.append("presenter " + ("voice only" if cur["presenter"] == "voice" else cur["presenter"]))
+            parts.append("presenter " + ("scene images only" if cur["presenter"] == "voice" else cur["presenter"]))
+        if cur["narrator"] != old["narrator"]:
+            parts.append("narrator " + ("my voice (cloned from the talking clip)" if cur["narrator"] == "me" else "AI voice"))
         if cur["watermark"] != old["watermark"]:
             w = cur["watermark"]
             parts.append("watermark " + (("on (%s, %s, %d%% see-through)" % (
@@ -888,16 +925,19 @@ def job_produce(job, project_id):
     vrun["watermark"] = dict(aopts["watermark"])
     try:
         pres = render_mod.presenter_choice(run_cfg)
+        if aopts["narrator"] == "me" and aopts["narration"]:
+            render_mod.narrator_clip(run_cfg)
     except render_mod.RenderError as e:
         raise PipelineError(str(e)) from None
     p["status"] = "producing"
     p["error"] = None
     p["validationErrors"] = []
     _proj_log(p, "Production started (version %d)." % version)
-    _proj_log(p, "Video options: %s (%d × %d), voice %s, presenter %s, watermark %s." % (
+    _proj_log(p, "Video options: %s (%d × %d), voice %s, narrator %s, presenter %s, watermark %s." % (
         ofmt["label"].lower(), ofmt["width"], ofmt["height"],
         aopts["voice"],
-        "voice only" if aopts["presenter"] == "voice" else ("me (%s: %s)" % (pres["mode"], pres["name"])),
+        "my voice (cloned from the talking clip)" if aopts["narrator"] == "me" else "AI voice",
+        "scene images only" if aopts["presenter"] == "voice" else ("me (%s: %s)" % (pres["mode"], pres["name"])),
         ("on (%s, %s, %d%% see-through)" % (aopts["watermark"]["position"], aopts["watermark"]["size"],
                                             int(round(aopts["watermark"]["transparency"] * 100)))) if aopts["watermark"]["enabled"] else "off"))
     save_project(p)
@@ -909,10 +949,18 @@ def job_produce(job, project_id):
         return cb
 
     if aopts["narration"]:
-        _job_set(job, stage="voice", percent=3, message="Narrating scenes")
-        audio = voice_mod.narrate(run_cfg, p["script"], pdir, log=log, progress=prog(3, 25))
-        p = load_project(project_id)
-        _proj_log(p, "Narration ready: %d scenes, %.1f seconds." % (len(audio.get("scenes") or []), audio.get("duration", 0)))
+        if aopts["narrator"] == "me":
+            _job_set(job, stage="voice", percent=3, message="Cloning your voice from the talking clip")
+            clip_path = render_mod.narrator_clip(run_cfg)
+            audio = voice_mod.narrate_clone(run_cfg, p["script"], pdir, clip_path, log=log, progress=prog(3, 25))
+            p = load_project(project_id)
+            _proj_log(p, "My voice narration ready: %d scenes, %.1f seconds (cloned from %s)." % (
+                len(audio.get("scenes") or []), audio.get("duration", 0), os.path.basename(clip_path)))
+        else:
+            _job_set(job, stage="voice", percent=3, message="Narrating scenes")
+            audio = voice_mod.narrate(run_cfg, p["script"], pdir, log=log, progress=prog(3, 25))
+            p = load_project(project_id)
+            _proj_log(p, "Narration ready: %d scenes, %.1f seconds." % (len(audio.get("scenes") or []), audio.get("duration", 0)))
     else:
         _job_set(job, stage="voice", percent=20, message="Narration is off: timing the captions")
         audio = voice_mod.fixed_timing(run_cfg, p["script"])
@@ -957,6 +1005,7 @@ def job_produce(job, project_id):
         "music": rinfo["music"],
         "musicTone": rinfo.get("musicTone", ""),
         "captionsShown": rinfo["captionsShown"],
+        "narrator": rinfo.get("narrator", "ai"),
         "presenter": rinfo.get("presenter", ""),
         "watermark": rinfo.get("watermark", "off"),
         "images": [{"file": im["file"], "source": im["source"]} for im in images],
@@ -1038,10 +1087,34 @@ def job_upload(job, project_id, privacy="private", publish_at=""):
     return {"videoId": res["videoId"], "url": res["url"], "status": p["status"], "publishAt": publish_iso}
 
 
+def clear_connection_upload_errors():
+    """Clear old upload errors that only said YouTube was not connected."""
+    if not youtube_upload.status().get("connected") or not os.path.isdir(PROJECTS):
+        return 0
+    cleared = 0
+    for name in os.listdir(PROJECTS):
+        path = os.path.join(PROJECTS, name, "project.json")
+        if not os.path.isfile(path):
+            continue
+        try:
+            p = storage.load_json(path)
+        except Exception:  # noqa: BLE001 - keep the cleanup best-effort
+            continue
+        err = p.get("error")
+        msg = str(err.get("message") or "") if isinstance(err, dict) else ""
+        if isinstance(err, dict) and err.get("stage") == "upload" and ("not connected" in msg.lower() or "Connect YouTube" in msg):
+            p["error"] = None
+            _proj_log(p, "Cleared old upload error because YouTube is connected.")
+            save_project(p)
+            cleared += 1
+    return cleared
+
+
 def job_connect(job):
     _job_set(job, stage="youtube-connect", percent=10, message="Waiting for Google sign-in in the browser")
     log = lambda m: _job_log(job, m)
     res = youtube_upload.connect(log=log)
+    clear_connection_upload_errors()
     _job_set(job, percent=95, message="Connected")
     return res
 
@@ -1103,14 +1176,17 @@ def health(cfg=None):
 def overview():
     cfg = load_config()
     state = load_state()
+    h = health(cfg)
     projects = list_projects()
+    in_library = [p for p in projects if p.get("inLibrary", True)]
+    removed = [p for p in projects if not p.get("inLibrary", True)]
     running = {}
     for j in active_jobs():
         if j.get("projectId"):
             running[j["projectId"]] = {"id": j["id"], "kind": j["kind"], "stage": j["stage"],
                                        "percent": j["percent"], "message": j["message"]}
     counts = {}
-    for p in projects:
+    for p in in_library:
         counts[p["status"]] = counts.get(p["status"], 0) + 1
     resources = load_resources()
     return {
@@ -1118,7 +1194,8 @@ def overview():
         "channel": cfg.get("channel", {}),
         "categories": cfg.get("categories", []),
         "categoryLabels": cfg.get("categoryLabels", {}),
-        "projects": projects,
+        "projects": in_library,
+        "removedProjects": removed,
         "counts": counts,
         "activeJobs": active_jobs(),
         "recentJobs": recent_jobs(),
@@ -1130,9 +1207,9 @@ def overview():
         "resources": [{"id": r["id"], "name": r["name"], "how": r.get("how") or [], "url": r.get("url", ""),
                        "tags": r.get("tags") or [], "note": r.get("note", ""), "lastChecked": r.get("lastChecked", "")}
                       for r in resources],
-        "health": health(cfg),
+        "health": h,
         "statusLabels": STATUS_LABELS,
-        "ai": llm.status(cfg),
+        "ai": h["ai"],
     }
 
 

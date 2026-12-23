@@ -22,6 +22,7 @@ Notes:
 import glob
 import json
 import os
+import re
 
 from storage import BASE, now_iso
 
@@ -142,6 +143,26 @@ def _http_detail(err):
         return str(err)
 
 
+def _api_disabled_message(status, detail):
+    """Plain next step when YouTube Data API v3 is off in the Google Cloud project."""
+    low = detail.lower()
+    if status == 403 and ("accessnotconfigured" in low or "has not been used in project" in low or "is disabled" in low):
+        m = re.search(r"https?://console\.developers\.google\.com/\S+", detail)
+        url = m.group(0).rstrip(".,;)") if m else ""
+        msg = "The YouTube Data API v3 is turned off in your Google Cloud project. "
+        if url:
+            msg += "Open " + url + " and click Enable. "
+        else:
+            msg += "Turn on YouTube Data API v3 in Google Cloud Console. "
+        msg += "Wait 2 minutes, then try the upload again. You do not need to reconnect YouTube."
+        return msg
+    return ""
+
+
+def _reject_message(status, detail):
+    return _api_disabled_message(status, detail) or ("YouTube rejected the upload: %s" % detail)
+
+
 def _insert(service, body, media, log, progress):
     from googleapiclient.errors import HttpError
     request = service.videos().insert(part="snippet,status", body=body, media_body=media)
@@ -214,9 +235,9 @@ def upload(cfg, script, video_path, thumb_path, privacy="private", publish_at=""
                 media = MediaFileUpload(video_path, mimetype="video/mp4", chunksize=-1, resumable=True)
                 response = _insert(service, body, media, log, progress)
             else:
-                raise UploadError("YouTube rejected the upload: %s" % detail) from None
+                raise UploadError(_reject_message(e.resp.status, detail)) from None
     except HttpError as e:
-        raise UploadError("YouTube rejected the upload: %s" % _http_detail(e)) from None
+        raise UploadError(_reject_message(e.resp.status, _http_detail(e))) from None
     except UploadError:
         raise
     except Exception as e:  # noqa: BLE001

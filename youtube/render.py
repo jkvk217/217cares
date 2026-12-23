@@ -13,7 +13,7 @@ import os
 import musicgen
 import visuals
 from media import MediaError, ffmpeg, ffprobe_stream
-from storage import MUSIC, PRESENTER
+from storage import MUSIC, PRESENTER, WATERMARK_SHAPES
 
 MUSIC_EXTS = (".mp3", ".m4a", ".aac", ".wav", ".ogg", ".flac")
 PHOTO_EXTS = (".jpg", ".jpeg", ".png", ".webp")
@@ -54,7 +54,24 @@ def presenter_choice(cfg):
     path = os.path.join(PRESENTER, name)
     if not os.path.isfile(path):
         raise RenderError("Presenter clip not found: put %s in youtube/presenter/." % name)
-        return {"mode": "clip", "file": path, "name": name}
+    return {"mode": "clip", "file": path, "name": name}
+
+
+def narrator_clip(cfg):
+    """Path to the talking clip used as the voice sample for 'My voice'."""
+    vcfg = cfg.get("video") or {}
+    pr = vcfg.get("presenter") if isinstance(vcfg.get("presenter"), dict) else {}
+    name = os.path.basename(str(pr.get("clip") or "").strip())
+    if not name:
+        raise RenderError("My voice needs a talking clip with sound as its voice sample. Upload one in Settings → Presenter files, or pick the AI voice.")
+    if not name.lower().endswith(CLIP_EXTS):
+        raise RenderError("The talking clip must be an MP4, MOV, M4V, or WebM video: " + name)
+    path = os.path.join(PRESENTER, name)
+    if not os.path.isfile(path):
+        raise RenderError("Talking clip not found: put %s in youtube/presenter/." % name)
+    if not ffprobe_stream(path).get("hasAudio"):
+        raise RenderError("The talking clip has no sound. Add a clip with sound to use it as your voice sample, or pick the AI voice.")
+    return path
 
 
 def watermark_choice(cfg):
@@ -72,7 +89,14 @@ def watermark_choice(cfg):
     except (TypeError, ValueError):
         tr = 0.25
     tr = round(max(0.0, min(0.8, tr)), 2)
-    return {"enabled": bool(wm.get("enabled", False)), "position": pos, "size": size, "transparency": tr}
+    image = os.path.basename(str(wm.get("image") or "").strip())
+    if image and not image.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+        image = ""
+    shape = str(wm.get("shape") or "original").strip().lower()
+    if shape not in WATERMARK_SHAPES:
+        shape = "original"
+    return {"enabled": bool(wm.get("enabled", False)), "position": pos, "size": size,
+            "transparency": tr, "image": image, "shape": shape}
 
 
 def find_music(cfg):
@@ -110,6 +134,7 @@ def render_video(cfg, project_dir, script, images, audio, chunks, caption_dir, l
     narration_on = bool(aopts.get("narration", True))
     music_on = bool(aopts.get("music", False))
     music_tone = musicgen.normalize_tone(aopts.get("musicTone"))
+    narrator_me = bool(narration_on and aopts.get("narrator") == "me")
     narration = os.path.join(project_dir, audio.get("file") or "narration.mp3")
     if narration_on and not os.path.isfile(narration):
         raise RenderError("narration.mp3 is missing. Run the narration step again.")
@@ -139,10 +164,12 @@ def render_video(cfg, project_dir, script, images, audio, chunks, caption_dir, l
                 visuals.make_presenter_card(cfg, presenter["file"], card, W, H, visuals.brand_colors(cfg))
             except Exception as e:  # noqa: BLE001 - image read or Pillow error
                 raise RenderError("Could not prepare the presenter photo: %s" % e) from None
-            zexpr = "min(1.08,1+0.00025*on)"
+            zexpr = "min(1.14,1+0.00035*on)"
+            xexpr = "iw/2-(iw/zoom/2)+sin(on/55)*iw*0.012"
+            yexpr = "ih/2-(ih/zoom/2)+cos(on/70)*ih*0.008"
             vf = ("scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,"
-                  "zoompan=z='%s':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=%dx%d:fps=%d,"
-                  "format=yuv420p") % (pre_w, pre_h, pre_w, pre_h, zexpr, W, H, fps)
+                  "zoompan=z='%s':x='%s':y='%s':d=1:s=%dx%d:fps=%d,"
+                  "format=yuv420p") % (pre_w, pre_h, pre_w, pre_h, zexpr, xexpr, yexpr, W, H, fps)
             try:
                 ffmpeg(["-loop", "1", "-framerate", str(fps), "-i", card, "-vf", vf,
                         "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast",
@@ -303,16 +330,22 @@ def render_video(cfg, project_dir, script, images, audio, chunks, caption_dir, l
         presenter_label = "me in the video (talking clip: %s)" % presenter["name"]
     else:
         presenter_label = "off — scene images"
-    watermark_label = ("on — %s, %s, %d%% see-through" % (wm["position"].replace("-", " "), wm["size"],
-                                                          int(round(wm["transparency"] * 100)))) if wm["enabled"] else "off"
+    wm_name = ("custom image: " + wm["image"]) if wm.get("image") else "channel-name pill"
+    if wm.get("image") and wm.get("shape", "original") != "original":
+        wm_name += " (" + wm["shape"] + ")"
+    watermark_label = ("on — %s, %s, %s, %d%% see-through" % (
+        wm_name,
+        wm["position"].replace("-", " "), wm["size"],
+        int(round(wm["transparency"] * 100)))) if wm["enabled"] else "off"
     log("    Video ready: %dx%d, %.1f seconds, %d caption cards, %s, %s, presenter: %s, watermark: %s." % (
         info["width"], info["height"], info["duration"], len(cap_inputs),
-        "narration on" if narration_on else "narration off",
+        ("my voice (cloned from your clip)" if narrator_me else ("narration on" if narration_on else "narration off")),
         ("music: " + music_desc) if music_on else "no music", presenter_label, watermark_label))
     return {
         "width": info["width"], "height": info["height"],
         "duration": round(info["duration"], 2),
         "music": music_desc, "musicTone": music_tone if music_on else "",
         "narrationOn": narration_on, "captionsShown": len(cap_inputs),
+        "narrator": "me" if narrator_me else "ai",
         "presenter": presenter_label, "watermark": watermark_label,
     }

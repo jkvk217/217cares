@@ -12,3 +12,6 @@ cache/
 
 # Personal presenter photo and talking clip
 presenter/
+
+# Custom watermark images
+watermarks/

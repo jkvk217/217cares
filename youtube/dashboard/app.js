@@ -4,12 +4,54 @@
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const linkify = (s) => esc(s).replace(/https?:\/\/[^\s<>"']+/g, (url) => {
+  const trail = (url.match(/[.,;:)\]]+$/) || [''])[0];
+  const core = trail ? url.slice(0, -trail.length) : url;
+  return `<a href="${core}" target="_blank" rel="noopener">${core}</a>${trail}`;
+});
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const pad2 = (n) => String(n).padStart(2, '0');
 const TITLES = { overview: 'Overview', ideas: 'Ideas', studio: 'Studio', schedule: 'Schedule', settings: 'Settings' };
 const STAGE_NAMES = { script: 'Script writing', voice: 'Narration', visuals: 'Scene visuals', captions: 'Captions', render: 'Video rendering', thumbnail: 'Thumbnail', upload: 'YouTube upload', 'youtube-connect': 'YouTube connection', produce: 'Production' };
 const JOB_NAMES = { ideas: 'Generating ideas', script: 'Writing script', produce: 'Producing video', upload: 'Uploading to YouTube', connect: 'Waiting for YouTube sign-in' };
+const WM_SHAPE_CHOICES = [['original', 'Original shape'], ['square', 'Square (1:1)'], ['circle', 'Circle']];
+const wmShapeOptions = (cur) => WM_SHAPE_CHOICES.map(([v, l]) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`).join('');
+function wmPreviewSrc(image, shape, size, transparency, scale) {
+  const q = new URLSearchParams();
+  if (image) q.set('name', image);
+  q.set('shape', shape || 'original');
+  q.set('size', size || 'medium');
+  q.set('transparency', String(transparency != null ? transparency : 0.25));
+  q.set('scale', String(scale || 1));
+  return '/api/watermark/preview?' + q.toString();
+}
+function refreshSettingsWmPreview() {
+  const img = document.getElementById('s-wm-preview');
+  if (!img) return;
+  const imgSel = document.getElementById('s-wm-image');
+  const shapeSel = document.getElementById('s-wm-shape');
+  const image = imgSel ? imgSel.value : '';
+  if (shapeSel) shapeSel.disabled = !image;
+  const wm = (((state.configData || {}).config || {}).video || {}).watermark || {};
+  const size = ['small', 'medium', 'large'].includes(wm.size) ? wm.size : 'medium';
+  const tr = Number(wm.transparency != null ? wm.transparency : 0.25);
+  img.src = wmPreviewSrc(image, shapeSel ? shapeSel.value : 'original', size, tr, 0.5);
+}
+function refreshStudioWmPreview() {
+  const img = document.getElementById('studio-wm-preview');
+  if (!img) return;
+  const au = (state.projectPayload && state.projectPayload.audio) || {};
+  const wm = au.watermark || {};
+  const val = (id, d) => { const e = document.getElementById(id); return e ? e.value : d; };
+  img.src = wmPreviewSrc(
+    String(wm.image || ''),
+    val('studio-wm-shape', wm.shape || 'original'),
+    val('studio-wm-size', wm.size || 'medium'),
+    Number(val('studio-wm-trans', wm.transparency != null ? wm.transparency : 0.25)),
+    0.3
+  );
+}
 
 const state = {
   view: 'overview', ov: null,
@@ -143,19 +185,22 @@ function updateChrome() {
   const active = ov.activeJobs || [];
   const pill = $('#job-pill');
   if (active.length) {
-    pill.hidden = false;
+    if (pill.hidden) pill.hidden = false;
     const first = active[0];
-    $('#job-pill-text').textContent = jobLabel(first) + (active.length > 1 ? ' (+' + (active.length - 1) + ' more)' : '');
-  } else pill.hidden = true;
+    const pillText = jobLabel(first) + (active.length > 1 ? ' (+' + (active.length - 1) + ' more)' : '');
+    const pillTextEl = $('#job-pill-text');
+    if (pillTextEl.textContent !== pillText) pillTextEl.textContent = pillText;
+  } else if (!pill.hidden) pill.hidden = true;
   const ready = (ov.counts && ov.counts.ready_for_review) || 0;
   const b = $('#badge-ready');
-  b.hidden = !ready;
-  b.textContent = ready;
+  if (b.hidden !== !ready) b.hidden = !ready;
+  if (b.textContent !== String(ready)) b.textContent = String(ready);
   const chip = $('#ai-chip');
   const ai = ov.ai || {};
-  if (ai.active === 'gemini') { chip.textContent = 'AI: Gemini ready'; chip.className = 'chip ok'; }
-  else if (ai.active === 'ollama') { chip.textContent = 'AI: Ollama ready'; chip.className = 'chip ok'; }
-  else { chip.textContent = 'AI: template mode'; chip.className = 'chip warn'; }
+  const chipText = ai.active === 'gemini' ? 'AI: Gemini ready' : ai.active === 'ollama' ? 'AI: Ollama ready' : 'AI: template mode';
+  const chipCls = 'chip ' + ((ai.active === 'gemini' || ai.active === 'ollama') ? 'ok' : 'warn');
+  if (chip.textContent !== chipText) chip.textContent = chipText;
+  if (chip.className !== chipCls) chip.className = chipCls;
 }
 
 function handleFinishedJobs(ov) {
@@ -178,25 +223,37 @@ function handleFinishedJobs(ov) {
       else if (j.projectId) delete state.uploadError[j.projectId];
     } else if (j.kind === 'connect') {
       if (j.status === 'error') state.connectError = j.error || 'Connection failed.';
-      else { state.connectError = ''; }
+      else {
+        state.connectError = '';
+        for (const pid of Object.keys(state.uploadError)) {
+          if (/not connected|Connect YouTube/i.test(state.uploadError[pid])) delete state.uploadError[pid];
+        }
+      }
     }
   }
   if (ideasChanged && state.view === 'ideas') loadIdeas();
   if (state.view === 'ideas' && ideasChanged) renderIdeas();
 }
 
-async function refreshOverview() {
-  let ov;
-  try { ov = await api('/api/overview'); } catch (e) { setBanner('The local server is not answering. ' + e.message, true); return; }
-  setBanner('');
-  state.ov = ov;
-  updateChrome();
-  handleFinishedJobs(ov);
-  if (state.view === 'overview') renderOverview();
-  else if (state.view === 'studio') studioTick(ov);
-  else if (state.view === 'ideas') ideasTick(ov);
-  else if (state.view === 'schedule') scheduleTick(ov);
-  else if (state.view === 'settings') settingsYtTick(ov);
+let overviewBusy = false;
+async function refreshOverview(skipIfBusy) {
+  if (skipIfBusy && overviewBusy) return;
+  overviewBusy = true;
+  try {
+    let ov;
+    try { ov = await api('/api/overview'); } catch (e) { setBanner('The local server is not answering. ' + e.message, true); return; }
+    setBanner('');
+    state.ov = ov;
+    updateChrome();
+    handleFinishedJobs(ov);
+    if (state.view === 'overview') renderOverview();
+    else if (state.view === 'studio') studioTick(ov);
+    else if (state.view === 'ideas') ideasTick(ov);
+    else if (state.view === 'schedule') scheduleTick(ov);
+    else if (state.view === 'settings') settingsYtTick(ov);
+  } finally {
+    overviewBusy = false;
+  }
 }
 
 function showView(view) {
@@ -229,13 +286,17 @@ function renderOverview() {
   const c = ov.counts || {};
   const ch = ov.channel || {};
   const projects = ov.projects || [];
+  const hasYt = (p) => Boolean(p.youtube && p.youtube.videoId);
+  const ytProjects = projects.filter((p) => hasYt(p) || ['scheduled', 'uploaded', 'published'].includes(p.status));
+  const reviewProjects = projects.filter((p) => p.status === 'ready_for_review' && !hasYt(p));
+  const approvedProjects = projects.filter((p) => p.status === 'approved' && !hasYt(p));
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
   const stats = [
-    { label: 'Ready for review', value: c.ready_for_review || 0, sub: 'Watch, then approve or reject', view: 'studio', filter: 'review', tone: 'amber' },
+    { label: 'Ready for review', value: reviewProjects.length, sub: 'Watch, then approve or reject', view: 'studio', filter: 'review', tone: 'amber' },
     { label: 'Scripts to check', value: c.script_ready || 0, sub: 'Edit, then produce the video', view: 'studio', filter: 'scripts', tone: 'green' },
-    { label: 'Approved', value: c.approved || 0, sub: 'Ready to upload or schedule', view: 'schedule', tone: 'green' },
-    { label: 'On YouTube', value: (c.scheduled || 0) + (c.uploaded || 0) + (c.published || 0), sub: 'Scheduled, uploaded, or public', view: 'schedule', tone: 'ink' },
+    { label: 'Approved', value: approvedProjects.length, sub: 'Ready to upload or schedule', view: 'schedule', tone: 'green' },
+    { label: 'On YouTube', value: ytProjects.length, sub: 'Scheduled, uploaded, or public', view: 'schedule', tone: 'ink' },
     { label: 'Ideas waiting', value: (ov.topics && ov.topics.unused) || 0, sub: 'of ' + ((ov.topics && ov.topics.total) || 0) + ' topics in the queue', view: 'ideas', tone: 'amber' },
   ];
   const running = ov.activeJobs || [];
@@ -524,12 +585,21 @@ async function enterStudio() {
   try { await loadProject(state.projectId); } catch (e) { toast(e.message, true); state.projectId = ''; state.project = null; renderStudio(); }
 }
 
+function allProjects() {
+  const ov = state.ov || {};
+  return (ov.projects || []).concat(ov.removedProjects || []);
+}
+
 function fitFilter(p) {
+  const removed = p.inLibrary === false;
+  if (state.filter === 'removed') return removed;
+  if (removed) return false;
   if (state.filter === 'all') return true;
-  if (state.filter === 'review') return p.status === 'ready_for_review';
+  const onYt = Boolean(p.youtube && p.youtube.videoId);
+  if (state.filter === 'review') return p.status === 'ready_for_review' && !onYt;
   if (state.filter === 'scripts') return p.status === 'script_ready' || p.status === 'writing' || p.status === 'queued';
-  if (state.filter === 'approved') return p.status === 'approved';
-  if (state.filter === 'youtube') return ['scheduled', 'uploaded', 'published'].includes(p.status);
+  if (state.filter === 'approved') return p.status === 'approved' && !onYt;
+  if (state.filter === 'youtube') return onYt || ['scheduled', 'uploaded', 'published'].includes(p.status);
   if (state.filter === 'stopped') return ['failed', 'rejected', 'producing'].includes(p.status);
   return true;
 }
@@ -537,15 +607,18 @@ function fitFilter(p) {
 function projectListHtml(projects) {
   const running = (state.ov && state.ov.running) || {};
   const shown = projects.filter(fitFilter);
+  const inLibrary = projects.filter((p) => p.inLibrary !== false);
+  const removedCount = projects.length - inLibrary.length;
   return `<div class="plist-head">
       <div class="spread"><h3 style="margin:0;font-size:18px">Projects</h3><button class="btn tiny primary" data-action="quick-new">+ New</button></div>
       <select id="studio-filter" aria-label="Filter projects">
-        <option value="all" ${state.filter === 'all' ? 'selected' : ''}>All projects (${projects.length})</option>
-        <option value="review" ${state.filter === 'review' ? 'selected' : ''}>Waiting for review (${projects.filter((p) => p.status === 'ready_for_review').length})</option>
+        <option value="all" ${state.filter === 'all' ? 'selected' : ''}>All projects (${inLibrary.length})</option>
+        <option value="review" ${state.filter === 'review' ? 'selected' : ''}>Waiting for review (${inLibrary.filter((p) => p.status === 'ready_for_review' && !(p.youtube && p.youtube.videoId)).length})</option>
         <option value="scripts" ${state.filter === 'scripts' ? 'selected' : ''}>Scripts in progress</option>
         <option value="approved" ${state.filter === 'approved' ? 'selected' : ''}>Approved, not uploaded</option>
         <option value="youtube" ${state.filter === 'youtube' ? 'selected' : ''}>On YouTube</option>
         <option value="stopped" ${state.filter === 'stopped' ? 'selected' : ''}>Failed, rejected, or interrupted</option>
+        <option value="removed" ${state.filter === 'removed' ? 'selected' : ''}>Removed from library (${removedCount})</option>
       </select>
     </div>
     <div class="plist-scroll">
@@ -563,11 +636,11 @@ function projectListHtml(projects) {
 function renderStudio() {
   const el = $('#view-studio');
   if (!el) return;
-  const projects = (state.ov && state.ov.projects) || [];
+  const projects = allProjects();
   const mobilePick = projects.length ? `<div class="studio-mobile-pick"><label class="field"><span>Project</span>
-      <select id="mobile-project">${projects.map((p) => `<option value="${esc(p.id)}" ${p.id === state.projectId ? 'selected' : ''}>${esc(short(p.title, 40))} — ${esc(p.statusLabel)}</option>`).join('')}</select></label></div>` : '';
+      <select id="mobile-project">${projects.map((p) => `<option value="${esc(p.id)}" ${p.id === state.projectId ? 'selected' : ''}>${esc(short(p.title, 40))} — ${esc(p.statusLabel)}${p.inLibrary === false ? ' (removed from library)' : ''}</option>`).join('')}</select></label></div>` : '';
   if (!state.project) {
-    el.innerHTML = `${mobilePick}<div class="card empty">
+    const emptyCard = `<div class="card empty">
       <h3>Studio</h3>
       <p>Create a project from the next unused topic, or choose an idea in the Ideas tab.</p>
       <div class="row" style="justify-content:center;margin-top:14px">
@@ -575,6 +648,9 @@ function renderStudio() {
         <button class="btn ghost" data-view="ideas">Browse ideas</button>
       </div>
     </div>`;
+    el.innerHTML = projects.length
+      ? `${mobilePick}<div class="studio-grid"><aside class="project-list">${projectListHtml(projects)}</aside><div class="workspace">${emptyCard}</div></div>`
+      : `${mobilePick}${emptyCard}`;
     return;
   }
   const ws = workspaceHtml();
@@ -595,6 +671,7 @@ function workspaceHtml() {
   const running = (ov.activeJobs || []).find((j) => j.projectId === p.id);
   const freshProducing = p.status === 'producing' && (Date.now() - new Date(p.updatedAt || 0).getTime()) < 120000;
   const busy = !!running || freshProducing;
+  const inLibrary = p.inLibrary !== false;
   const errs = pay.validationErrors || [];
   const out = p.output || {};
   const hasOutput = !!(out.video && !out.stale);
@@ -602,7 +679,7 @@ function workspaceHtml() {
   const vcfg = pay.video || {};
   const minScenes = vcfg.minScenes || 5, maxScenes = vcfg.maxScenes || 8;
   const minSW = lim.minSceneWords || 8, maxSW = lim.maxSceneWords || 36;
-  const minW = lim.minWords || 95, maxW = lim.maxWords || 185;
+  const minW = lim.minWords || 50, maxW = lim.maxWords || 185;
 
   const produceLabel = out.stale ? 'Produce again (script or options changed)' : out.version ? 'Produce video again' : 'Produce video';
   const au = pay.audio || { narration: true, music: false, musicTone: 'calm' };
@@ -624,7 +701,7 @@ function workspaceHtml() {
   let presHint = '';
   if (presAu === 'photo') {
     const f = presCfg.photo || '';
-    presHint = f && (presFiles.photos || []).includes(f) ? 'Using your photo: ' + f : 'No photo chosen yet. Add one in Settings → Presenter files.';
+    presHint = f && (presFiles.photos || []).includes(f) ? 'Using your photo: ' + f + ' (gentle zoom and sway)' : 'No photo chosen yet. Add one in Settings → Presenter files.';
   } else if (presAu === 'clip') {
     const f = presCfg.clip || '';
     presHint = f && (presFiles.clips || []).includes(f) ? 'Using your talking clip: ' + f : 'No talking clip chosen yet. Add one in Settings → Presenter files.';
@@ -634,6 +711,8 @@ function workspaceHtml() {
   const wmPos = ['top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(wm.position) ? wm.position : 'top-right';
   const wmSize = ['small', 'medium', 'large'].includes(wm.size) ? wm.size : 'medium';
   const wmT = Number(wm.transparency != null ? wm.transparency : 0.25);
+  const wmShape = WM_SHAPE_CHOICES.some(([v]) => v === wm.shape) ? wm.shape : 'original';
+  const wmImage = String(wm.image || '');
   const wmTList = [0, 0.15, 0.25, 0.4, 0.55, 0.7];
   if (!wmTList.some((x) => Math.abs(x - wmT) < 0.001)) wmTList.push(wmT);
   const wmTLabel = (x) => x === 0 ? '0% — solid' : Math.round(x * 100) + '% see-through';
@@ -643,8 +722,11 @@ function workspaceHtml() {
       <select id="studio-wm-pos" aria-label="Watermark placement">${[['top-right', 'Top right'], ['top-left', 'Top left'], ['bottom-right', 'Bottom right'], ['bottom-left', 'Bottom left']].map(([v, l]) => `<option value="${v}" ${wmPos === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <label class="audio-tone"><span>Watermark size</span>
       <select id="studio-wm-size" aria-label="Watermark size">${[['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']].map(([v, l]) => `<option value="${v}" ${wmSize === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="audio-tone"><span>Watermark image shape</span>
+      <select id="studio-wm-shape" aria-label="Watermark image shape"${wmImage ? '' : ' disabled'}>${wmShapeOptions(wmShape)}</select></label>
     <label class="audio-tone"><span>Watermark transparency</span>
-      <select id="studio-wm-trans" aria-label="Watermark transparency">${wmTOpts}</select></label>` : '';
+      <select id="studio-wm-trans" aria-label="Watermark transparency">${wmTOpts}</select></label>
+    <img id="studio-wm-preview" class="wm-preview" src="${esc(wmPreviewSrc(wmImage, wmShape, wmSize, wmT, 0.3))}" alt="Watermark preview">` : '';
   const pTone = pay.scriptTone || ((p.topic && p.topic.tone === 'light') ? 'light' : 'standard');
   const toneLocked = !!pay.toneLocked || (((p.topic || {}).category || p.category) === 'mind');
   const tonePicker = toneLocked
@@ -661,23 +743,39 @@ function workspaceHtml() {
       <select id="studio-orientation" aria-label="Video orientation">${orientOpts}</select></label>
     <span class="hint audio-hint">Pick the shape and size for this video. Vertical is for YouTube Shorts.</span>
   </div>`;
+  const narratorAu = au.narrator === 'me' ? 'me' : 'ai';
+  const voiceOff = narratorAu === 'me' ? ' disabled' : '';
+  const voiceToneCls = narratorAu === 'me' ? 'audio-tone is-disabled' : 'audio-tone';
+  const voiceTitle = narratorAu === 'me' ? ' title="Not used while your voice is the narrator."' : '';
+  const clipFile = presCfg.clip || '';
+  const narratorHint = narratorAu === 'me'
+    ? (clipFile && (presFiles.clips || []).includes(clipFile)
+      ? 'My voice clones your voice from your talking clip (' + clipFile + ') and reads the script for each scene with it. This runs on this computer and takes about 1–2 minutes.'
+      : 'My voice needs a talking clip with sound as its voice sample. Add one in Settings → Presenter files.')
+    : '';
+  const voiceHints = [narratorHint, presHint].filter(Boolean).map((t) => `<span class="hint audio-hint">${esc(t)}</span>`).join('');
   const audioBar = `<div class="audio-bar">
     <span class="audio-tag">Voice</span>
     <button class="btn small ${au.narration !== false ? 'ghost' : 'primary'}" data-action="toggle-narration" title="Turn the spoken voice on or off for this video">${au.narration !== false ? 'Remove narration' : 'Add narration'}</button>
-    <label class="audio-tone"><span>Voice gender</span>
-      <select id="studio-voice-gender" aria-label="Voice gender">
+    <label class="audio-tone"><span>Narrator</span>
+      <select id="studio-narrator" aria-label="Narrator">
+        <option value="ai" ${narratorAu === 'ai' ? 'selected' : ''}>AI voice</option>
+        <option value="me" ${narratorAu === 'me' ? 'selected' : ''}>My voice</option>
+      </select></label>
+    <label class="${voiceToneCls}"${voiceTitle}><span>Voice gender</span>
+      <select id="studio-voice-gender" aria-label="Voice gender"${voiceOff}>
         <option value="female" ${vGender === 'female' ? 'selected' : ''}>Female voice</option>
         <option value="male" ${vGender === 'male' ? 'selected' : ''}>Male voice</option>
       </select></label>
-    <label class="audio-tone"><span>Narration voice</span>
-      <select id="studio-voice-name" aria-label="Narration voice">${vOpts}</select></label>
+    <label class="${voiceToneCls}"${voiceTitle}><span>Narration voice</span>
+      <select id="studio-voice-name" aria-label="Narration voice"${voiceOff}>${vOpts}</select></label>
     <label class="audio-tone"><span>Presenter</span>
       <select id="studio-presenter" aria-label="Presenter">
-        <option value="voice" ${presAu === 'voice' ? 'selected' : ''}>Voice only — scene images</option>
-        <option value="photo" ${presAu === 'photo' ? 'selected' : ''}>Me — my photo</option>
-        <option value="clip" ${presAu === 'clip' ? 'selected' : ''}>Me — my talking clip</option>
+        <option value="voice" ${presAu === 'voice' ? 'selected' : ''}>Scene images only</option>
+        <option value="photo" ${presAu === 'photo' ? 'selected' : ''}>My photo</option>
+        <option value="clip" ${presAu === 'clip' ? 'selected' : ''}>My talking clip</option>
       </select></label>
-    ${presHint ? `<span class="hint audio-hint">${esc(presHint)}</span>` : ''}
+    ${voiceHints}
   </div>
   <div class="audio-bar">
     <span class="audio-tag">Video</span>
@@ -702,11 +800,17 @@ function workspaceHtml() {
       <button class="btn amber" data-action="produce" ${(busy || !p.script || !d) ? 'disabled' : ''}>${esc(produceLabel)}</button>
       ${tonePicker}
       <button class="btn ghost" data-action="regenerate" ${busy ? 'disabled' : ''} title="Ask the AI writer for a fresh draft. Falls back to the built-in template draft when AI is not available.">${p.script ? 'Regenerate with AI' : 'Write script with AI'}</button>
-      ${p.status !== 'uploaded' && p.status !== 'scheduled' && p.status !== 'published' ? `<button class="btn danger small right" data-action="delete-project" ${busy ? 'disabled' : ''}>Delete</button>` : ''}
+      <span class="row right" style="margin-left:auto;gap:6px">
+        ${inLibrary
+          ? `<button class="btn ghost small" data-action="remove-from-library" ${busy ? 'disabled' : ''} title="Remove this project from the library. The files stay on this computer.">Remove from library</button>`
+          : `<button class="btn ghost small" data-action="restore-to-library" title="Put this project back in the library.">Restore to library</button>`}
+        ${p.status !== 'uploaded' && p.status !== 'scheduled' && p.status !== 'published' ? `<button class="btn danger small" data-action="delete-project" ${busy ? 'disabled' : ''} title="Delete the project folder on this computer. This cannot be undone.">Delete</button>` : ''}
+      </span>
     </div>
     <div id="studio-progress" class="progress-card" ${running ? '' : 'hidden'}>${running ? progressHtml(running) : ''}</div>
     <div id="studio-notice" class="alert warn" ${state.studioNotice ? '' : 'hidden'}>${esc(state.studioNotice)} <button class="btn tiny" data-action="force-reload">Reload editor</button></div>
-    ${p.error ? `<div class="alert error"><strong>${esc(STAGE_NAMES[p.error.stage] || p.error.stage || 'Task')} failed.</strong> ${esc(p.error.message)} <button class="btn tiny ghost" data-action="retry" data-stage="${esc(p.error.stage || '')}">Retry</button></div>` : ''}
+    ${!inLibrary ? `<div class="alert warn"><strong>This project is removed from the library.</strong> Its files are still on this computer. <button class="btn tiny ghost" data-action="restore-to-library">Restore to library</button></div>` : ''}
+    ${p.error ? `<div class="alert error"><strong>${esc(STAGE_NAMES[p.error.stage] || p.error.stage || 'Task')} failed.</strong> ${linkify(p.error.message)} <button class="btn tiny ghost" data-action="retry" data-stage="${esc(p.error.stage || '')}">Retry</button></div>` : ''}
     ${(!running && p.status === 'producing' && !freshProducing) ? `<div class="alert warn"><strong>Production was interrupted.</strong> The server may have restarted while the video was rendering. Click "${esc(produceLabel)}" to run it again.</div>` : ''}
     ${(p.scriptMeta && p.scriptMeta.warning) ? `<div class="alert warn">${esc(p.scriptMeta.warning)} You can edit this draft freely, or add an AI key in Settings and regenerate it.</div>` : ''}
     ${out.stale ? '<div class="alert warn"><strong>The script or video options changed after the video was made.</strong> Produce the video again before you approve it.</div>' : ''}
@@ -852,7 +956,7 @@ function workspaceHtml() {
             <li>${out.width} × ${out.height}, ${aspectText}</li>
             <li>${out.captionsShown || 0} timed caption cards burned into the video</li>
             <li>${aiN} AI scene image(s), ${cardN} branded card(s), 1 outro card</li>
-            <li>Narration: ${out.narrationOn === false ? 'off — viewers read the captions' : 'on (' + esc(((out.audio || {}).voice) || '') + ')'}</li>
+            <li>Narration: ${out.narrationOn === false ? 'off — viewers read the captions' : (out.narrator === 'me' ? 'my voice (cloned from my talking clip)' : 'on (' + esc(((out.audio || {}).voice) || '') + ')')}</li>
             <li>Presenter: ${out.presenter ? esc(out.presenter) : 'off — scene images'}</li>
             <li>Watermark: ${out.watermark && out.watermark !== 'off' ? esc(out.watermark) : 'off'}</li>
             <li>Background music: ${out.music ? esc(out.music) : 'none'}</li>
@@ -863,7 +967,7 @@ function workspaceHtml() {
             <a class="btn ghost small" href="${base}video.mp4" download="${esc(p.id)}-video.mp4">Download video (MP4)</a>
             <a class="btn ghost small" href="${base}thumbnail.jpg" download="${esc(p.id)}-thumbnail.jpg" target="_blank" rel="noopener">Open thumbnail</a>
             <a class="btn ghost small" href="${base}captions.srt" target="_blank" rel="noopener">Captions (SRT)</a>
-            <a class="btn ghost small" href="${base}narration.mp3" target="_blank" rel="noopener">Narration (MP3)</a>
+            ${out.narration && out.narrationOn !== false ? `<a class="btn ghost small" href="${base}narration.mp3" target="_blank" rel="noopener">Narration (MP3)</a>` : ''}
           </div>
         </div>
       </div>
@@ -871,7 +975,19 @@ function workspaceHtml() {
   }
 
   let approval = '';
-  if (p.status === 'ready_for_review' && hasOutput) {
+  const uploaded = p.youtube && p.youtube.videoId ? p.youtube : null;
+  const uploadedStatus = ['uploaded', 'scheduled', 'published'].includes(p.status);
+  if (uploaded) {
+    const outv = p.output || {};
+    const heading = uploaded.publishAt ? 'Scheduled on YouTube' : (p.status === 'published' && uploaded.privacy === 'public' ? 'Published on YouTube' : 'Uploaded to YouTube (not public)');
+    approval = `<div class="card approval ok stack">
+      <div><h3>${heading}</h3>
+        <p class="hint">Video id <span class="mono">${esc(uploaded.videoId)}</span> · privacy ${esc(uploaded.privacy)}${uploaded.publishAt ? ' · publishes ' + esc(fmtLocal(uploaded.publishAt)) + ' (your local time)' : ''}${uploaded.uploadedAt ? ' · uploaded ' + esc(fmtLocal(uploaded.uploadedAt)) : ''}${uploaded.thumbnailSet ? ' · thumbnail set' : ' · thumbnail not set, add it in YouTube Studio'}.</p>
+        ${uploadedStatus ? '' : `<p class="hint">A newer local version${outv.version ? ' (version ' + esc(String(outv.version)) + ')' : ''} is ${esc((((state.ov || {}).statusLabels) || {})[p.status] || p.statusLabel || p.status)}. This project is already on YouTube, so it cannot be uploaded again. Use <strong>Download video (MP4)</strong> in Preview if you want to replace the video in YouTube Studio.</p>`}
+      </div>
+      <div class="row"><a class="btn primary" href="${esc(uploaded.url)}" target="_blank" rel="noopener">Open on YouTube</a></div>
+    </div>`;
+  } else if (p.status === 'ready_for_review' && hasOutput) {
     approval = `<div class="card approval stack">
       <div><h3>Review and approve</h3><p class="hint">Watch the preview and read the script and listing. Approval unlocks upload. You can add an optional note for your records, or write what must change to reject it.</p></div>
       <textarea id="review-note" rows="2" maxlength="500" placeholder="Optional note (required to reject)"></textarea>
@@ -890,13 +1006,6 @@ function workspaceHtml() {
     approval = `<div class="card approval bad stack">
       <div><h3>Rejected</h3><p class="hint">${esc(p.rejectionNote || 'Not approved.')} Edit the script or image prompts, produce the video again, then request review again.</p></div>
       <div class="row"><button class="btn" data-action="reopen">Reopen for editing</button></div>
-    </div>`;
-  } else if (['scheduled', 'uploaded', 'published'].includes(p.status) && p.youtube && p.youtube.videoId) {
-    const yt = p.youtube;
-    approval = `<div class="card approval ok stack">
-      <div><h3>${p.status === 'scheduled' ? 'Scheduled on YouTube' : p.status === 'published' ? 'Published on YouTube' : 'Uploaded to YouTube (not public)'}</h3>
-        <p class="hint">Video id <span class="mono">${esc(yt.videoId)}</span> · privacy ${esc(yt.privacy)}${yt.publishAt ? ' · publishes ' + esc(fmtLocal(yt.publishAt)) + ' (your local time)' : ''}${yt.thumbnailSet ? ' · thumbnail set' : ' · thumbnail not set, add it in YouTube Studio'}.</p></div>
-      <div class="row"><a class="btn primary" href="${esc(yt.url)}" target="_blank" rel="noopener">Open on YouTube</a></div>
     </div>`;
   }
 
@@ -994,7 +1103,7 @@ async function studioTick(ov) {
     if (box) { box.hidden = false; box.innerHTML = progressHtml(active); }
     if (!state.dirty && (!state._logTick || Date.now() - state._logTick > 3000)) { state._logTick = Date.now(); refreshStudioLog(); }
   }
-  const sum = (ov.projects || []).find((p) => p.id === pid);
+  const sum = allProjects().find((p) => p.id === pid);
   const sig = sum ? sigOf(sum) : 'gone';
   if (sig !== state.studioSig && !state.saving) {
     const editorFocused = document.activeElement && document.activeElement.closest && document.activeElement.closest('.editor-card');
@@ -1008,19 +1117,45 @@ async function studioTick(ov) {
 }
 
 /* ------------------------------------------------------------------ schedule */
+function scheduleSigOf(ov) {
+  ov = ov || state.ov || {};
+  const projects = ov.projects || [];
+  const yt = (ov.health && ov.health.youtube) || {};
+  const active = (ov.activeJobs || []).filter((j) => j.kind === 'upload' || j.kind === 'connect');
+  const rows = projects
+    .filter((p) => ['approved', 'scheduled', 'uploaded', 'published', 'ready_for_review'].includes(p.status) || (p.youtube && p.youtube.videoId))
+    .map((p) => {
+      const y = p.youtube || {};
+      const e = p.error || {};
+      return [p.id, p.title, p.status, p.updatedAt, p.duration || '', p.version || 1, p.category || '',
+        y.videoId || '', y.privacy || '', y.publishAt || '', y.uploadedAt || '', y.url || '',
+        e.at || '', e.message || ''].join('~');
+    }).join(',');
+  const errs = Object.keys(state.uploadError || {}).sort().map((k) => k + '=' + state.uploadError[k]).join(';');
+  const jobs = active.map((j) => (j.projectId || '') + '~' + j.kind + '~' + j.id).sort().join(',');
+  return [rows, jobs, errs, state.connectError || '', yt.connected ? 1 : 0, yt.clientSecret ? 1 : 0, yt.libraries ? 1 : 0].join('|');
+}
+
 async function renderSchedule() {
   const el = $('#view-schedule');
   if (!state.ov) { el.innerHTML = '<div class="empty">Loading…</div>'; return; }
   if (!state.configData) { try { state.configData = await api('/api/config'); } catch (e) { /* keep going */ } }
   const projects = state.ov.projects || [];
   const yt = (state.ov.health && state.ov.health.youtube) || {};
-  const approved = projects.filter((p) => p.status === 'approved');
-  const onYt = projects.filter((p) => ['scheduled', 'uploaded', 'published'].includes(p.status));
-  const waiting = projects.filter((p) => p.status === 'ready_for_review');
+  const hasYt = (p) => Boolean(p.youtube && p.youtube.videoId);
+  const approved = projects.filter((p) => p.status === 'approved' && !hasYt(p));
+  const onYt = projects.filter((p) => hasYt(p) || ['scheduled', 'uploaded', 'published'].includes(p.status));
+  const waiting = projects.filter((p) => p.status === 'ready_for_review' && !hasYt(p));
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'local time';
   const defPrivacy = (state.configData && state.configData.config.upload && state.configData.config.upload.privacy) || 'private';
   const active = (state.ov.activeJobs || []).filter((j) => j.kind === 'upload' || j.kind === 'connect');
-  state.scheduleSig = [approved.map((p) => p.id + p.updatedAt + ((p.error && p.error.at) || '')).join(','), onYt.map((p) => p.id + p.status + ((p.youtube && p.youtube.videoId) || '')).join(','), active.length, waiting.length, yt.connected ? 1 : 0].join('|');
+  /* Keep the privacy and publish-time choices the owner already made. */
+  const keep = {};
+  $$('.up-row', el).forEach((row) => {
+    const pr = row.querySelector('.up-privacy');
+    const wh = row.querySelector('.up-when');
+    keep[row.dataset.pid] = { privacy: pr ? pr.value : '', when: wh ? wh.value : '' };
+  });
 
   el.innerHTML = `
     <div class="card yt-card" style="margin-bottom:16px">
@@ -1035,9 +1170,9 @@ async function renderSchedule() {
               <li>Click <strong>Connect YouTube</strong> and sign in with the channel's Google account in the browser window that opens.</li>
             </ol>
             ${!yt.libraries ? '<div class="alert error">The Google API libraries are missing from youtube/.venv.</div>' : ''}`}
-        ${state.connectError ? `<div class="alert error"><strong>Could not connect.</strong> ${esc(state.connectError)}</div>` : ''}
+        ${state.connectError ? `<div class="alert error"><strong>Could not connect.</strong> ${linkify(state.connectError)}</div>` : ''}
         <div class="row">
-          <button class="btn ${yt.connected ? 'ghost' : 'primary'}" data-action="youtube-connect" ${active.some((j) => j.kind === 'connect') ? 'disabled' : ''}>${yt.connected ? 'Reconnect YouTube' : 'Connect YouTube'}</button>
+          ${yt.connected ? '' : `<button class="btn primary" data-action="youtube-connect" ${active.some((j) => j.kind === 'connect') ? 'disabled' : ''}>Connect YouTube</button>`}
           ${yt.connected ? '<span class="hint">Sign-in is saved locally in token files that are never committed.</span>' : ''}
         </div>
       </div>
@@ -1045,6 +1180,7 @@ async function renderSchedule() {
         <h4>Good to know</h4>
         <ul class="steps-list">
           <li><strong>Quota:</strong> uploads use their own daily bucket: default 100 uploads per day per Google Cloud project, 100 per minute.</li>
+          <li><strong>API disabled error:</strong> if an upload says YouTube Data API v3 is turned off, open the link in the error and click <strong>Enable</strong>. Wait 2 minutes, then upload again. No need to reconnect.</li>
           <li><strong>New API projects:</strong> until your project passes YouTube's API audit, API uploads may stay private. You can still publish from YouTube Studio.</li>
           <li><strong>Approval first:</strong> only videos you approved in Studio appear here.</li>
           <li><strong>Publish time:</strong> uses your browser's time zone (${esc(tz)}) and is converted to UTC for YouTube.</li>
@@ -1063,10 +1199,11 @@ async function renderSchedule() {
       <h3>Approved, ready to upload (${approved.length})</h3>
       ${approved.length ? approved.map((p) => {
         const running = active.find((j) => j.projectId === p.id);
-        const err = state.uploadError[p.id] || (p.error && p.error.stage === 'upload' ? p.error.message : '');
+        const rawErr = state.uploadError[p.id] || (p.error && p.error.stage === 'upload' ? p.error.message : '');
+        const err = yt.connected && /not connected|Connect YouTube/i.test(rawErr) ? '' : rawErr;
         return `<div class="up-row" data-pid="${esc(p.id)}">
           <div><strong>${esc(p.title)}</strong><div class="hint">${p.duration ? p.duration.toFixed(1) + ' seconds · ' : ''}version ${p.version || 1} · approved ${esc(fmtRelative(p.updatedAt))} · ${esc(catShort(p.category))}</div></div>
-          ${err ? `<div class="alert error"><strong>Upload did not finish.</strong> ${esc(err)}</div>` : ''}
+          ${err ? `<div class="alert error"><strong>Upload did not finish.</strong> ${linkify(err)}</div>` : ''}
           ${running ? `<div class="progress-card">${progressHtml(running)}</div>` : ''}
           <div class="up-controls">
             <label class="field"><span>Privacy</span>
@@ -1079,6 +1216,7 @@ async function renderSchedule() {
             <label class="field"><span>Publish time <em>— optional, your local time</em></span>
               <input type="datetime-local" class="up-when"></label>
             <button class="btn primary" data-action="upload" data-pid="${esc(p.id)}" ${running ? 'disabled' : ''}>${running ? 'Uploading…' : 'Upload to YouTube'}</button>
+            <button class="btn ghost small" data-action="unschedule" data-pid="${esc(p.id)}" ${running ? 'disabled' : ''} title="Take this video off the upload list. It goes back to Studio for review.">Remove from schedule</button>
             <button class="btn ghost small" data-action="open-project" data-pid="${esc(p.id)}">Open in Studio</button>
           </div>
           <p class="hint">Leave the publish time empty to upload with the privacy you chose. With a publish time, the video uploads as private and YouTube publishes it automatically at that moment.</p>
@@ -1089,10 +1227,11 @@ async function renderSchedule() {
     <div class="card">
       <h3>Uploaded and scheduled (${onYt.length})</h3>
       ${onYt.length ? onYt.map((p) => {
-        const yt = (p.youtube || {}).videoId ? p.youtube : p.youtube || {};
+        const yt = p.youtube || {};
         const when = yt.publishAt ? 'publishes ' + fmtLocal(yt.publishAt) : (yt.uploadedAt ? 'uploaded ' + fmtLocal(yt.uploadedAt) : '');
+        const newer = ['uploaded', 'scheduled', 'published'].includes(p.status) ? '' : ' · newer local version ' + esc(String(p.statusLabel || p.status || '').toLowerCase());
         return `<div class="yt-item">
-          <div class="grow"><strong>${esc(p.title)}</strong><div class="hint">${esc(catShort(p.category))} · ${esc(when)} · privacy ${esc(yt.privacy || '')}${yt.videoId ? ' · id ' + esc(yt.videoId) : ''}</div></div>
+          <div class="grow"><strong>${esc(p.title)}</strong><div class="hint">${esc(catShort(p.category))} · ${esc(when)} · privacy ${esc(yt.privacy || '')}${yt.videoId ? ' · id ' + esc(yt.videoId) : ''}${newer}</div></div>
           ${badge(p.status, p.statusLabel)}
           ${yt.url ? `<a class="btn small primary" href="${esc(yt.url)}" target="_blank" rel="noopener">Open on YouTube</a>` : ''}
           <button class="btn small ghost" data-action="open-project" data-pid="${esc(p.id)}">Open in Studio</button>
@@ -1100,6 +1239,15 @@ async function renderSchedule() {
       }).join('') : '<div class="empty"><p>Nothing uploaded yet. Connected uploads and scheduled videos appear here with their YouTube links.</p></div>'}
     </div>`;
 
+  $$('.up-row', el).forEach((row) => {
+    const k = keep[row.dataset.pid];
+    if (!k) return;
+    const pr = row.querySelector('.up-privacy');
+    if (pr && k.privacy) pr.value = k.privacy;
+    const wh = row.querySelector('.up-when');
+    if (wh && k.when) wh.value = k.when;
+  });
+  state.scheduleSig = scheduleSigOf(state.ov);
   const sel = $('#studio-filter');
   if (sel) sel.value = state.filter;
 }
@@ -1108,15 +1256,24 @@ function scheduleTick(ov) {
   const active = (ov.activeJobs || []).filter((j) => j.kind === 'upload' || j.kind === 'connect');
   const box = document.getElementById('schedule-progress');
   if (box) {
-    box.hidden = active.length === 0;
-    box.innerHTML = active.map((j) => `<div class="progress-card">${progressHtml(j)}</div>`).join('');
+    const html = active.map((j) => `<div class="progress-card">${progressHtml(j)}</div>`).join('');
+    if (box.hidden !== !active.length) box.hidden = active.length === 0;
+    if (box.innerHTML !== html) box.innerHTML = html;
   }
-  const yt = (ov.health && ov.health.youtube) || {};
-  const sig = [
-    (ov.projects || []).filter((p) => ['approved', 'scheduled', 'uploaded', 'published', 'ready_for_review'].includes(p.status)).map((p) => p.id + p.status + p.updatedAt + ((p.youtube && p.youtube.videoId) || '') + ((p.error && p.error.at) || '')).join(','),
-    active.length, Object.keys(state.uploadError).length, yt.connected ? 1 : 0,
-  ].join('|');
-  if (state.scheduleSig !== sig) renderSchedule();
+  for (const j of active) {
+    if (!j.projectId) continue;
+    const row = $$('.up-row').find((r) => r.dataset.pid === j.projectId);
+    const card = row ? row.querySelector('.progress-card') : null;
+    if (!card) continue;
+    const html = progressHtml(j);
+    if (card.innerHTML !== html) card.innerHTML = html;
+  }
+  const sig = scheduleSigOf(ov);
+  if (state.scheduleSig === sig) return;
+  const view = document.getElementById('view-schedule');
+  const sel = window.getSelection ? window.getSelection() : null;
+  if (sel && !sel.isCollapsed && sel.anchorNode && view && view.contains(sel.anchorNode)) return;
+  renderSchedule();
 }
 
 /* ------------------------------------------------------------------ settings */
@@ -1138,8 +1295,13 @@ function renderSettings() {
   const connecting = ((state.ov && state.ov.activeJobs) || []).some((j) => j.kind === 'connect');
   const ytc = ytConnectInfo(hyt, connecting);
   state.settingsYtSig = [hyt.connected, hyt.clientSecret, hyt.libraries, connecting, state.connectError].join('|');
-  const music = data.musicFiles || [];
   const pr = video.presenter || {};
+  const wmCfg = video.watermark || {};
+  const wmFiles = data.watermarkFiles || [];
+  const wmImage = wmCfg.image || '';
+  const wmShapeCfg = WM_SHAPE_CHOICES.some(([v]) => v === wmCfg.shape) ? wmCfg.shape : 'original';
+  const wmSizeCfg = ['small', 'medium', 'large'].includes(wmCfg.size) ? wmCfg.size : 'medium';
+  const wmTCfg = Number(wmCfg.transparency != null ? wmCfg.transparency : 0.25);
   const pfiles = data.presenterFiles || {};
   const onDiskPhotos = pfiles.photos || [];
   const onDiskClips = pfiles.clips || [];
@@ -1151,27 +1313,18 @@ function renderSettings() {
     if (!list.length) return `<option value="">${esc(emptyText)}</option>`;
     return list.map((f) => `<option value="${esc(f)}" ${f === cur ? 'selected' : ''}>${esc(f)}${onDisk.includes(f) ? '' : ' (not found in youtube/presenter)'}</option>`).join('');
   };
+  const presFileNote = (cur) => cur ? 'Current file: ' + cur : 'No file uploaded yet';
 
   el.innerHTML = `
     <form id="settings-form" class="stack" onsubmit="return false">
       <div class="settings-grid">
+        <div class="settings-col">
         <div class="card stack">
           <h3>Channel</h3>
           <label class="field"><span>Channel name</span><input type="text" id="s-ch-name" maxlength="60" value="${esc(ch.name)}"></label>
           <label class="field"><span>Tagline</span><input type="text" id="s-ch-tagline" maxlength="120" value="${esc(ch.tagline)}"></label>
           <label class="field"><span>Website <em>— shown on the outro card</em></span><input type="text" id="s-ch-site" maxlength="200" value="${esc(ch.siteUrl)}"></label>
           <label class="field"><span>Channel handle <em>— optional, for your records</em></span><input type="text" id="s-ch-handle" maxlength="80" placeholder="@yourchannel" value="${esc(ch.handle)}"></label>
-        </div>
-
-        <div class="card stack">
-          <div class="spread"><h3 style="margin:0">YouTube connection</h3><span class="chip ${ytc.chip.cls}" id="s-yt-chip">${esc(ytc.chip.text)}</span></div>
-          <p class="hint" id="s-yt-note">${esc(ytc.note)}</p>
-          <div class="alert ok" id="s-yt-ok" ${ytc.connected ? '' : 'hidden'}>Signed in. Open Schedule to upload or schedule your approved videos.</div>
-          <div class="alert error" id="s-yt-error" ${state.connectError ? '' : 'hidden'}>${state.connectError ? '<strong>Could not connect.</strong> ' + esc(state.connectError) : ''}</div>
-          <div class="row">
-            <button class="btn ${ytc.btnCls}" id="s-yt-connect" data-action="youtube-connect" type="button" ${ytc.btnDisabled ? 'disabled' : ''}>${ytc.btn}</button>
-            <button class="btn ghost small" data-view="schedule" type="button">Open Schedule</button>
-          </div>
         </div>
 
         <div class="card stack">
@@ -1207,29 +1360,63 @@ function renderSettings() {
         </div>
 
         <div class="card stack">
-          <h3 style="margin-bottom:0">Presenter files <span class="hint">— you in the video, optional</span></h3>
+          <h3 style="margin-bottom:0">Presenter files</h3>
           <div class="form-grid">
-            <label class="field"><span>Presenter photo <em>— used with "Me — my photo"</em></span>
-              <select id="s-pres-photo">${presOpt(presPhotoOpts, pr.photo || '', onDiskPhotos, 'No photo in youtube/presenter yet')}</select></label>
-            <label class="field"><span>Talking clip <em>— used with "Me — my talking clip"</em></span>
-              <select id="s-pres-clip">${presOpt(presClipOpts, pr.clip || '', onDiskClips, 'No clip in youtube/presenter yet')}</select></label>
+            <label class="field"><span>Presenter photo</span>
+              <select id="s-pres-photo">${presOpt(presPhotoOpts, pr.photo || '', onDiskPhotos, 'No photo uploaded yet')}</select></label>
+            <div class="field"><span>Upload presenter photo</span>
+              <span class="file-pick">
+                <label class="btn ghost small file-btn">Choose file<input type="file" id="s-pres-photo-upload" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" /></label>
+                <span class="hint" id="s-pres-photo-status">${esc(presFileNote(pr.photo))}</span>
+              </span></div>
+            <label class="field"><span>Talking clip</span>
+              <select id="s-pres-clip">${presOpt(presClipOpts, pr.clip || '', onDiskClips, 'No clip uploaded yet')}</select></label>
+            <div class="field"><span>Upload talking clip</span>
+              <span class="file-pick">
+                <label class="btn ghost small file-btn">Choose file<input type="file" id="s-pres-clip-upload" accept=".mp4,.mov,.m4v,.webm,video/mp4,video/quicktime,video/webm" /></label>
+                <span class="hint" id="s-pres-clip-status">${esc(presFileNote(pr.clip))}</span>
+              </span></div>
           </div>
-          <p class="hint">Put a clear, front-facing photo (JPG, PNG, or WebP) and/or a talking clip (MP4, MOV, M4V, or WebM) in <span class="mono">youtube/presenter/</span>, then pick them here. Choose who is on screen for each video at the top of Studio (<strong>Presenter</strong>): <strong>Voice only</strong> uses scene images plus voice, no person on screen. <strong>Me — my photo</strong> puts your photo on a branded card with the same voice and captions. <strong>Me — my talking clip</strong> uses a lip-synced video of you (the outro card stays). Make the clip outside the studio from the project's <span class="mono">narration.mp3</span> and your photo, for example with SadTalker on Google Colab or a web talking-photo tool. This laptop cannot make a talking clip by itself.</p>
+          <p class="hint">Upload a clear, front-facing photo (JPG, PNG, WebP) and a talking clip (MP4, MOV, M4V, WebM) here. Files are saved in <span class="mono">youtube/presenter/</span> on this computer and are never committed. In Studio, pick who speaks (<strong>Narrator</strong>: AI voice or My voice) and who is on screen (<strong>Presenter</strong>: scene images, my photo, or my talking clip). The talking clip is also the voice sample for Narrator: My voice. My photo gets a slow zoom and gentle sway. Make the clip outside the studio from the project's <span class="mono">narration.mp3</span> and your photo, for example with SadTalker on Google Colab or a web talking-photo tool. This laptop cannot make a talking clip by itself.</p>
+        </div>
+        </div>
+
+        <div class="settings-col">
+        <div class="card stack">
+          <div class="spread"><h3 style="margin:0">YouTube connection</h3><span class="chip ${ytc.chip.cls}" id="s-yt-chip">${esc(ytc.chip.text)}</span></div>
+          <p class="hint" id="s-yt-note">${esc(ytc.note)}</p>
+          <div class="alert ok" id="s-yt-ok" ${ytc.connected ? '' : 'hidden'}>Signed in. Open Schedule to upload or schedule your approved videos.</div>
+          <div class="alert error" id="s-yt-error" ${state.connectError ? '' : 'hidden'}>${state.connectError ? '<strong>Could not connect.</strong> ' + linkify(state.connectError) : ''}</div>
+          <div class="row">
+            <button class="btn ${ytc.btnCls}" id="s-yt-connect" data-action="youtube-connect" type="button" ${ytc.btnDisabled ? 'disabled' : ''} ${ytc.connected ? 'hidden' : ''}>${ytc.btn}</button>
+            <button class="btn ghost small" data-view="schedule" type="button">Open Schedule</button>
+          </div>
         </div>
 
         <div class="card stack">
           <h3>Video and images</h3>
           <label class="field"><span>Image style <em>— added to every scene image prompt</em></span><textarea id="s-v-style" rows="3" maxlength="400">${esc(video.imageStyle || '')}</textarea></label>
           <div class="form-grid">
-            <label class="field"><span>Background music file <em>— in youtube/music</em></span>
-              <select id="s-v-music"><option value="">No music (narration only)</option>${music.map((f) => `<option value="${esc(f)}" ${video.musicFile === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select></label>
             <label class="field"><span>Music volume <em>— 0 to 0.5 under the voice</em></span><input type="number" id="s-v-vol" step="0.01" min="0" max="0.5" value="${esc(video.musicVolume != null ? video.musicVolume : 0.1)}"></label>
             <label class="field"><span>Pause after each scene <em>— seconds</em></span><input type="number" id="s-v-pause" step="0.05" min="0" max="2" value="${esc(video.scenePause != null ? video.scenePause : 0.35)}"></label>
             <label class="field"><span>Outro length <em>— seconds</em></span><input type="number" id="s-v-outro-sec" step="0.5" min="1" max="8" value="${esc(video.outroSeconds != null ? video.outroSeconds : 3)}"></label>
           </div>
           <label class="check"><input type="checkbox" id="s-v-outro" ${video.outro !== false ? 'checked' : ''}><span>Add the Illinois Help Network outro card at the end</span></label>
-          <p class="hint">Turn the watermark on or off for each video at the top of Studio (Video): pick its placement, size, and transparency there. The watermark is a pill with your channel name, drawn into the video, so it also shows in the preview and on YouTube.</p>
-          <p class="hint">Pick the orientation and size for each video at the top of Studio (Format): Vertical 1080×1920 (9:16, Shorts), Horizontal 1920×1080 (16:9), or Square 1080×1080 (1:1). Put music you have the legal right to use in <span class="mono">youtube/music/</span> (for example tracks from the YouTube Audio Library or a Creative Commons source with attribution). No music is bundled. The free image service returns about 720×1280 images (or the matching shape for the video) that are upscaled to the chosen size, and its small corner mark is cropped off.</p>
+          <p class="hint">Background music uses the free built-in loops with four tones: Calm, Hopeful, Warm, and Light. Turn background music on or off and pick its tone for each video at the top of Studio (Video).</p>
+          <div class="form-grid">
+            <label class="field"><span>Watermark image</span>
+              <select id="s-wm-image"><option value="">Channel-name pill (default)</option>${wmFiles.map((f) => `<option value="${esc(f)}" ${wmImage === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select></label>
+            <div class="field"><span>Upload watermark image</span>
+              <span class="file-pick">
+                <label class="btn ghost small file-btn">Choose file<input type="file" id="s-wm-upload" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" /></label>
+                <span class="hint" id="s-wm-status">${esc(wmImage ? 'Current file: ' + wmImage : 'Using the channel-name pill')}</span>
+              </span></div>
+            <label class="field"><span>Watermark image shape</span>
+              <select id="s-wm-shape"${wmImage ? '' : ' disabled'}>${wmShapeOptions(wmShapeCfg)}</select></label>
+            <div class="field"><span>Watermark preview</span><img id="s-wm-preview" class="wm-preview" src="${esc(wmPreviewSrc(wmImage, wmShapeCfg, wmSizeCfg, wmTCfg, 0.5))}" alt="Watermark preview"></div>
+          </div>
+          <p class="hint">Turn the watermark on or off for each video at the top of Studio (Video): pick its placement, size, shape, and transparency there. Pick a PNG, JPG, or WebP watermark image here (transparent PNG works best), or keep the channel-name pill. Your upload replaces the pill when the watermark is on. Shape trims your image to fit (Square or Circle) and never stretches it.</p>
+          <p class="hint">Pick the orientation and size for each video at the top of Studio (Format): Vertical 1080×1920 (9:16, Shorts), Horizontal 1920×1080 (16:9), or Square 1080×1080 (1:1). The free image service returns about 720×1280 images (or the matching shape for the video) that are upscaled to the chosen size, and its small corner mark is cropped off.</p>
         </div>
 
         <div class="card stack">
@@ -1246,6 +1433,7 @@ function renderSettings() {
             <label class="field"><span>Default tags <em>— comma separated</em></span><input type="text" id="s-up-tags" value="${esc((up.defaultTags || []).join(', '))}"></label>
           </div>
           <p class="hint">Titles must be 90 characters or fewer and descriptions must include the AI disclosure and general-information lines. Content checks enforce both before rendering.</p>
+        </div>
         </div>
 
         <div class="card stack wide">
@@ -1388,7 +1576,7 @@ function saveAudio(patch) {
       const tone = (pay.musicTones || []).find((t) => t.id === a.musicTone);
       const w = a.watermark || {};
       const orient = (pay.orientations || []).find((o) => o.id === a.orientation);
-      toast('Video options saved: ' + (orient ? orient.label + ' ' + orient.width + '×' + orient.height + ', ' : '') + 'narration ' + (a.narration === false ? 'off' : 'on') + ', background music ' + (a.music ? 'on (' + (tone ? tone.label : a.musicTone) + ')' : 'off') + ', watermark ' + (w.enabled ? 'on' : 'off') + '.');
+      toast('Video options saved: ' + (orient ? orient.label + ' ' + orient.width + '×' + orient.height + ', ' : '') + 'narration ' + (a.narration === false ? 'off' : 'on') + ', background music ' + (a.music ? 'on (' + (tone ? tone.label : a.musicTone) + ')' : 'off') + ', watermark ' + (w.enabled ? 'on (' + Math.round((w.transparency != null ? w.transparency : 0.25) * 100) + '% see-through)' : 'off') + '.');
       refreshOverview();
     } catch (e) { if (state.projectId === pid) toast(e.message, true); }
   });
@@ -1421,6 +1609,7 @@ async function produce() {
     if (!pay) return;
     if ((pay.validationErrors || []).length) { toast('Fix the content checks before producing the video.', true); return; }
   }
+  await audioSaveQueue.catch(() => {});
   try {
     await api('/api/projects/' + encodeURIComponent(p.id) + '/produce', { method: 'POST', body: {} });
     const box = document.getElementById('studio-progress');
@@ -1471,6 +1660,19 @@ async function reject() {
   } catch (e) { toast(e.message, true); }
 }
 
+async function unschedule(pid) {
+  const p = allProjects().find((x) => x.id === pid);
+  const msg = 'Remove "' + ((p && p.title) || 'this video') + '" from the schedule?\n\nIt goes back to Studio for review. It will not upload until you approve it again.';
+  if (!confirm(msg)) return;
+  try {
+    await api('/api/projects/' + encodeURIComponent(pid) + '/reopen', { method: 'POST', body: {} });
+    delete state.uploadError[pid];
+    toast('Removed from the schedule. The project is back in Studio for review.');
+    await refreshOverview();
+    renderSchedule();
+  } catch (e) { toast(e.message, true); }
+}
+
 async function reopen() {
   const p = state.project; if (!p) return;
   try {
@@ -1481,9 +1683,36 @@ async function reopen() {
   } catch (e) { toast(e.message, true); }
 }
 
+async function removeFromLibrary() {
+  const p = state.project; if (!p) return;
+  const msg = (state.dirty || state.postsDirty)
+    ? 'Remove this project from the library? Unsaved edits will be lost. The project files stay on this computer.'
+    : 'Remove this project from the library? The files stay on this computer. You can find it again under "Removed from library".';
+  if (!confirm(msg)) return;
+  try {
+    await api('/api/projects/' + encodeURIComponent(p.id) + '/library/remove', { method: 'POST', body: {} });
+    state.projectId = ''; state.project = null; state.projectPayload = null; state.draft = null;
+    state.dirty = false; state.postsDirty = false;
+    try { localStorage.removeItem('cares.projectId'); } catch (e) { /* ignore */ }
+    toast('Removed from library. The files are kept.');
+    await refreshOverview();
+    enterStudio();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function restoreToLibrary() {
+  const p = state.project; if (!p) return;
+  try {
+    await api('/api/projects/' + encodeURIComponent(p.id) + '/library/restore', { method: 'POST', body: {} });
+    toast('Project restored to the library.');
+    await refreshOverview();
+    try { await loadProject(p.id); } catch (e) { toast(e.message, true); }
+  } catch (e) { toast(e.message, true); }
+}
+
 async function deleteProject() {
   const p = state.project; if (!p) return;
-  if (!confirm('Delete this project and its generated files? This cannot be undone.')) return;
+  if (!confirm('Delete this project and its generated files from this computer? This cannot be undone. To keep the files and only hide the project, use Remove from library instead.')) return;
   try {
     await api('/api/projects/' + encodeURIComponent(p.id) + '/delete', { method: 'POST', body: {} });
     state.projectId = ''; state.project = null; state.projectPayload = null; state.draft = null;
@@ -1506,6 +1735,11 @@ function removeScene(i) {
   const d = state.draft; if (!d) return;
   const minScenes = (state.projectPayload.video || {}).minScenes || 5;
   if (d.scenes.length <= minScenes) { toast('This format needs at least ' + minScenes + ' scenes.', true); return; }
+  const sc = d.scenes[i] || {};
+  const snippet = short(String(sc.narration || '').replace(/\s+/g, ' ').trim(), 70);
+  const msg = 'Remove scene ' + (i + 1) + '?' + (snippet ? '\n\n"' + snippet + '"' : '')
+    + '\n\nThe scenes after it move up one number. Save the script to keep this change.';
+  if (!confirm(msg)) return;
   d.scenes.splice(i, 1);
   markDirtyAndRender();
 }
@@ -1608,6 +1842,13 @@ function ytConnectInfo(yt, connecting) {
 }
 
 function settingsYtTick(ov) {
+  const view = document.getElementById('view-settings');
+  if (!view) return;
+  /* Never touch the Settings page while the owner is typing, pasting, or selecting text in it. */
+  const activeEl = document.activeElement;
+  if (activeEl && view.contains(activeEl) && /^(INPUT|TEXTAREA|SELECT)$/.test(activeEl.tagName)) return;
+  const sel = window.getSelection ? window.getSelection() : null;
+  if (sel && !sel.isCollapsed && sel.anchorNode && view.contains(sel.anchorNode)) return;
   const yt = (ov && ov.health && ov.health.youtube) || {};
   const connecting = ((ov && ov.activeJobs) || []).some((j) => j.kind === 'connect');
   const sig = [yt.connected, yt.clientSecret, yt.libraries, connecting, state.connectError].join('|');
@@ -1616,22 +1857,34 @@ function settingsYtTick(ov) {
   if (!chip) return;
   state.settingsYtSig = sig;
   const c = ytConnectInfo(yt, connecting);
-  chip.textContent = c.chip.text;
+  if (chip.textContent !== c.chip.text) chip.textContent = c.chip.text;
   chip.className = 'chip ' + c.chip.cls;
   const note = document.getElementById('s-yt-note');
-  if (note) note.textContent = c.note;
+  if (note && note.textContent !== c.note) note.textContent = c.note;
   const ok = document.getElementById('s-yt-ok');
-  if (ok) ok.hidden = !c.connected;
+  if (ok && ok.hidden !== !c.connected) ok.hidden = !c.connected;
   const err = document.getElementById('s-yt-error');
-  if (err) { err.hidden = !state.connectError; err.innerHTML = state.connectError ? '<strong>Could not connect.</strong> ' + esc(state.connectError) : ''; }
+  if (err) {
+    const errHtml = state.connectError ? '<strong>Could not connect.</strong> ' + linkify(state.connectError) : '';
+    if (err.hidden !== !state.connectError) err.hidden = !state.connectError;
+    if (err.innerHTML !== errHtml) err.innerHTML = errHtml;
+  }
   const btn = document.getElementById('s-yt-connect');
-  if (btn) { btn.textContent = c.btn; btn.className = 'btn ' + c.btnCls; btn.disabled = c.btnDisabled; }
+  if (btn) {
+    const btnText = c.connected ? 'Connect YouTube' : c.btn;
+    if (btn.textContent !== btnText) btn.textContent = btnText;
+    btn.className = 'btn ' + c.btnCls;
+    btn.disabled = c.btnDisabled;
+    if (btn.hidden !== c.connected) btn.hidden = c.connected;
+  }
   const aiAlert = document.getElementById('s-ai-alert');
   const ai = (ov && ov.health && ov.health.ai) || {};
   if (aiAlert) {
-    aiAlert.className = 'alert ' + (ai.active ? 'ok' : 'warn');
-    aiAlert.innerHTML = ai.active === 'gemini' ? '<strong>Gemini is ready.</strong> A key was found. The model list is tried in order until one answers.'
-      : ai.active === 'ollama' ? '<strong>Ollama is ready.</strong> Local model: ' + esc((ai.ollama && ai.ollama.model) || '') : aiAlert.innerHTML;
+    const aiCls = 'alert ' + (ai.active ? 'ok' : 'warn');
+    const aiHtml = ai.active === 'gemini' ? '<strong>Gemini is ready.</strong> A key was found. The model list is tried in order until one answers.'
+      : ai.active === 'ollama' ? '<strong>Ollama is ready.</strong> Local model: ' + esc((ai.ollama && ai.ollama.model) || '') : '';
+    if (aiAlert.className !== aiCls) aiAlert.className = aiCls;
+    if (aiHtml && aiAlert.innerHTML !== aiHtml) aiAlert.innerHTML = aiHtml;
   }
 }
 
@@ -1661,7 +1914,34 @@ async function uploadProject(pid) {
   }
 }
 
-async function saveSettings() {
+async function uploadPresenterFile(kind, file, inputEl) {
+  if (!file) return;
+  if (file.size > 250 * 1024 * 1024) throw new Error('That file is too large. The limit is 250 MB.');
+  const labels = { photo: 'Photo', clip: 'Talking clip', watermark: 'Watermark image' };
+  const targets = { photo: 's-pres-photo', clip: 's-pres-clip', watermark: 's-wm-image' };
+  toast('Uploading ' + file.name + '…');
+  let res, data = null;
+  try {
+    res = await fetch('/api/presenter/upload?kind=' + kind + '&name=' + encodeURIComponent(file.name), {
+      method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file,
+    });
+  } catch (e) { throw new Error('Upload failed. The server did not answer. Try again.'); }
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok) throw new Error((data && data.error) || 'Upload failed.');
+  const sel = document.getElementById(targets[kind]);
+  if (sel) {
+    if (!Array.from(sel.options).some((o) => o.value === data.name)) sel.add(new Option(data.name, data.name));
+    sel.value = data.name;
+  }
+  if (inputEl) inputEl.value = '';
+  const saved = await saveSettings(true);
+  const sel2 = document.getElementById(targets[kind]);
+  if (sel2) sel2.value = data.name;
+  if (!saved) throw new Error(labels[kind] + ' uploaded, but settings were not saved. Click Save settings.');
+  toast(labels[kind] + ' uploaded and selected: ' + data.name);
+}
+
+async function saveSettings(silent) {
   const v = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
   const outroEl = document.getElementById('s-v-outro');
   const patch = {
@@ -1669,15 +1949,16 @@ async function saveSettings() {
     ai: { provider: v('s-ai-provider'), ollama: { url: v('s-ol-url'), model: v('s-ol-model') } },
     models: { script: v('s-models-script'), research: v('s-models-research') },
     voice: { rate: v('s-voice-rate'), pitch: v('s-voice-pitch') },
-    video: { imageStyle: v('s-v-style'), musicFile: v('s-v-music'), musicVolume: Number(v('s-v-vol')), scenePause: Number(v('s-v-pause')), outro: !!(outroEl && outroEl.checked), outroSeconds: Number(v('s-v-outro-sec')), presenter: { photo: v('s-pres-photo'), clip: v('s-pres-clip') } },
+    video: { imageStyle: v('s-v-style'), musicVolume: Number(v('s-v-vol')), scenePause: Number(v('s-v-pause')), outro: !!(outroEl && outroEl.checked), outroSeconds: Number(v('s-v-outro-sec')), presenter: { photo: v('s-pres-photo'), clip: v('s-pres-clip') }, watermark: { image: v('s-wm-image'), shape: v('s-wm-shape') } },
     upload: { privacy: v('s-up-privacy'), categoryId: v('s-up-cat'), defaultTags: v('s-up-tags') },
   };
   try {
     state.configData = await api('/api/config', { method: 'PUT', body: patch });
     renderSettings();
-    toast('Settings saved.');
+    if (!silent) toast('Settings saved.');
     refreshOverview();
-  } catch (e) { toast(e.message, true); }
+    return true;
+  } catch (e) { toast(e.message, true); return false; }
 }
 
 const ACTIONS = {
@@ -1711,7 +1992,10 @@ const ACTIONS = {
   'approve': () => approve(),
   'reject': () => reject(),
   'reopen': () => reopen(),
+  'unschedule': (ds) => unschedule(ds.pid),
   'delete-project': () => deleteProject(),
+  'remove-from-library': () => removeFromLibrary(),
+  'restore-to-library': () => restoreToLibrary(),
   'add-scene': () => addScene(),
   'remove-scene': (ds) => removeScene(Number(ds.i)),
   'force-reload': async () => { if (state.projectId) { try { await loadProject(state.projectId); } catch (e) { toast(e.message, true); } } },
@@ -1814,9 +2098,11 @@ function bindEvents() {
     if (el.id === 'studio-orientation') { saveAudio({ orientation: el.value }); return; }
     if (el.id === 'studio-voice-name') { saveAudio({ voice: el.value }); return; }
     if (el.id === 'studio-presenter') { saveAudio({ presenter: el.value }); return; }
+    if (el.id === 'studio-narrator') { saveAudio({ narrator: el.value }); return; }
     if (el.id === 'studio-wm-pos') { saveAudio({ watermark: { position: el.value } }); return; }
-    if (el.id === 'studio-wm-size') { saveAudio({ watermark: { size: el.value } }); return; }
-    if (el.id === 'studio-wm-trans') { saveAudio({ watermark: { transparency: Number(el.value) } }); return; }
+    if (el.id === 'studio-wm-size') { refreshStudioWmPreview(); saveAudio({ watermark: { size: el.value } }); return; }
+    if (el.id === 'studio-wm-shape') { refreshStudioWmPreview(); saveAudio({ watermark: { shape: el.value } }); return; }
+    if (el.id === 'studio-wm-trans') { refreshStudioWmPreview(); saveAudio({ watermark: { transparency: Number(el.value) } }); return; }
     if (el.id === 'script-tone') {
       const p = state.project; if (!p) return;
       try {
@@ -1826,6 +2112,24 @@ function bindEvents() {
         toast(el.value === 'light' ? 'Script tone saved: gentle humor. Click Regenerate with AI to rewrite the script in this tone.' : 'Script tone saved: standard. Click Regenerate with AI to rewrite the script.');
         refreshOverview();
       } catch (err) { toast(err.message, true); renderStudio(); }
+      return;
+    }
+    if (el.id === 's-pres-photo' || el.id === 's-pres-clip') {
+      const st = document.getElementById(el.id + '-status');
+      if (st) st.textContent = el.value ? 'Current file: ' + el.value : 'No file uploaded yet';
+      return;
+    }
+    if (el.id === 's-wm-image') {
+      const st = document.getElementById('s-wm-status');
+      if (st) st.textContent = el.value ? 'Current file: ' + el.value : 'Using the channel-name pill';
+      refreshSettingsWmPreview();
+      return;
+    }
+    if (el.id === 's-wm-shape') { refreshSettingsWmPreview(); return; }
+    if (el.id === 's-pres-photo-upload' || el.id === 's-pres-clip-upload' || el.id === 's-wm-upload') {
+      const kind = el.id === 's-pres-photo-upload' ? 'photo' : el.id === 's-pres-clip-upload' ? 'clip' : 'watermark';
+      try { await uploadPresenterFile(kind, el.files && el.files[0], el); }
+      catch (err) { el.value = ''; toast(err.message || String(err), true); }
       return;
     }
     if (el.id === 'idea-cat') { state.ideasCategory = el.value; return; }
@@ -1842,7 +2146,16 @@ async function boot() {
   await refreshOverview();
   const hash = (location.hash || '').replace('#', '');
   await switchView(TITLES[hash] ? hash : 'overview');
-  setInterval(() => { if (!document.hidden) refreshOverview(); }, 2000);
+  setInterval(() => {
+    if (document.hidden) return;
+    if (state.view === 'settings') {
+      /* The Settings page only needs a slow status check unless a YouTube job is running. */
+      const active = ((state.ov && state.ov.activeJobs) || []).length > 0;
+      if (Date.now() - (state._pollAt || 0) < (active ? 2000 : 15000)) return;
+    }
+    state._pollAt = Date.now();
+    refreshOverview(true);
+  }, 2000);
 }
 
 document.addEventListener('DOMContentLoaded', boot);

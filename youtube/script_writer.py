@@ -133,7 +133,7 @@ def template_script(cfg, topic, resources):
     style = vcfg.get("imageStyle", "")
     min_scenes = int(vcfg.get("minScenes", 5))
     max_scenes = int(vcfg.get("maxScenes", 8))
-    min_words = int(lim.get("minWords", 95))
+    min_words = int(lim.get("minWords", 50))
     max_words = int(lim.get("maxWords", 185))
     min_scene_words = int(lim.get("minSceneWords", 8))
     max_scene_words = int(lim.get("maxSceneWords", 36))

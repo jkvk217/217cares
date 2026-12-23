@@ -2,7 +2,7 @@
   "channel": {
     "name": "Illinois Help Network",
     "handle": "",
-    "siteUrl": "https://217cares.freebuff.site",
+    "siteUrl": "https://illinoishelpnetwork.freebuff.site",
     "tagline": "Connecting communities. Changing lives.",
     "referenceChannels": [
       {
@@ -458,14 +458,16 @@
     "maxScenes": 8,
     "presenter": {
       "mode": "off",
-      "photo": "",
-      "clip": ""
+      "photo": "1778634971960.png",
+      "clip": "Voice Sample.mp4"
     },
     "watermark": {
       "enabled": false,
       "position": "top-right",
       "size": "medium",
-      "transparency": 0.25
+      "transparency": 0.25,
+      "image": "Logo_noBG.png",
+      "shape": "original"
     },
     "outro": true,
     "outroSeconds": 3.0,
@@ -507,7 +509,7 @@
     ]
   },
   "limits": {
-    "minWords": 95,
+    "minWords": 50,
     "maxWords": 185,
     "maxSceneWords": 36,
     "minSceneWords": 8

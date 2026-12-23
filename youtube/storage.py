@@ -12,6 +12,8 @@ PROJECTS = os.path.join(BASE, "projects")
 CACHE = os.path.join(BASE, "cache")
 MUSIC = os.path.join(BASE, "music")
 PRESENTER = os.path.join(BASE, "presenter")
+WATERMARKS = os.path.join(BASE, "watermarks")
+WATERMARK_SHAPES = ("original", "square", "circle")
 
 CONFIG_PATH = os.path.join(BASE, "config.json")
 TOPICS_PATH = os.path.join(BASE, "topics.json")

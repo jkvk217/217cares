@@ -11,6 +11,8 @@ local HTTP API with JSON output mode.
 
 import json
 import os
+import threading
+import time
 import urllib.error
 import urllib.request
 
@@ -47,15 +49,29 @@ def ollama_model(cfg):
     return str((_ai(cfg).get("ollama") or {}).get("model") or "").strip()
 
 
+_OLLAMA_CACHE = {}
+_OLLAMA_LOCK = threading.Lock()
+_OLLAMA_TTL = 8.0
+
+
 def ollama_status(cfg, timeout=1.5):
+    """Check the local Ollama server. The answer is cached for a few seconds so status polls stay fast."""
     url = ollama_url(cfg)
+    now = time.monotonic()
+    with _OLLAMA_LOCK:
+        hit = _OLLAMA_CACHE.get(url)
+        if hit and now - hit[0] < _OLLAMA_TTL:
+            return dict(hit[1], models=list(hit[1].get("models") or []))
     try:
         with urllib.request.urlopen(url + "/api/tags", timeout=timeout) as res:
             data = json.loads(res.read().decode("utf-8"))
         models = [m.get("name", "") for m in (data.get("models") or []) if m.get("name")]
-        return {"ok": True, "url": url, "models": models, "error": ""}
+        out = {"ok": True, "url": url, "models": models, "error": ""}
     except Exception as e:  # noqa: BLE001 - any network failure means "not reachable"
-        return {"ok": False, "url": url, "models": [], "error": str(e)}
+        out = {"ok": False, "url": url, "models": [], "error": str(e)}
+    with _OLLAMA_LOCK:
+        _OLLAMA_CACHE[url] = (now, out)
+    return dict(out, models=list(out.get("models") or []))
 
 
 def status(cfg):

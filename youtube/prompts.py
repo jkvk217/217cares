@@ -95,7 +95,7 @@ def script_prompt(cfg, topic, resources, errors=None):
         "max_scenes": int(vcfg.get("maxScenes", 8)),
         "min_scene_words": int(lim.get("minSceneWords", 8)),
         "max_scene_words": int(lim.get("maxSceneWords", 36)),
-        "min_words": int(lim.get("minWords", 95)),
+        "min_words": int(lim.get("minWords", 50)),
         "max_words": int(lim.get("maxWords", 185)),
         "extra_rules": extra,
         "ai_disclosure": AI_DISCLOSURE,

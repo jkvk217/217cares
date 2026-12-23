@@ -43,8 +43,34 @@
     "housing-utilities": {
       "projectId": "20261222-063528-how-to-keep-the-lights-and-h",
       "at": "2026-12-22T12:35:28Z"
+    },
+    "own-this-is-a-test": {
+      "projectId": "20261222-155100-this-is-a-test",
+      "at": "2026-12-22T21:51:00Z"
     }
   },
-  "published": [],
+  "published": [
+    {
+      "projectId": "20261222-155100-this-is-a-test",
+      "videoId": "VLuUdbVXLBs",
+      "at": "2026-12-23T00:19:34Z",
+      "url": "https://youtu.be/VLuUdbVXLBs",
+      "status": "uploaded"
+    },
+    {
+      "projectId": "20261221-171740-help-with-alcohol-or-drugs-s",
+      "videoId": "hAVxSQEX7wc",
+      "at": "2026-12-23T01:36:40Z",
+      "url": "https://youtu.be/hAVxSQEX7wc",
+      "status": "uploaded"
+    },
+    {
+      "projectId": "20261221-112553-money-is-tight-this-week-her",
+      "videoId": "sNk-ievlVXc",
+      "at": "2026-12-23T01:57:04Z",
+      "url": "https://youtu.be/sNk-ievlVXc",
+      "status": "uploaded"
+    }
+  ],
   "categoryTurn": 0
 }

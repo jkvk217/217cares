@@ -14,7 +14,7 @@ import urllib.request
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-from storage import now_iso
+from storage import WATERMARKS, WATERMARK_SHAPES, now_iso
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) IllinoisHelpNetworkVideoBot/1.0"}
 
@@ -286,8 +286,46 @@ def make_watermark(cfg, dst, width=1080, height=1920):
     except (TypeError, ValueError):
         transparency = 0.25
     opacity = max(0.2, min(1.0, 1.0 - transparency))
-    scale = 2
     ref = min(width, height)
+    image_name = os.path.basename(str(wm.get("image") or "").strip())
+    if image_name:
+        src_path = os.path.join(WATERMARKS, image_name)
+        if not os.path.isfile(src_path):
+            raise ValueError("Watermark image not found: put %s in youtube/watermarks/ or choose the channel-name pill." % image_name)
+        shape_key = str(wm.get("shape") or "original").strip().lower()
+        if shape_key not in WATERMARK_SHAPES:
+            shape_key = "original"
+        with Image.open(src_path) as src_img:
+            custom = src_img.convert("RGBA")
+        mult = {"small": 0.16, "medium": 0.22, "large": 0.30}.get(size_key, 0.22)
+        max_w = max(24, int(width * 0.6))
+        max_h = max(24, int(height * 0.6))
+        if shape_key == "original":
+            box_w = min(max(24, int(ref * mult)), max_w)
+            ratio = box_w / float(max(1, custom.width))
+            box_h = max(1, int(round(custom.height * ratio)))
+            custom = custom.resize((box_w, box_h), Image.LANCZOS)
+        else:
+            box_w = box_h = int(ref * mult * 1.15)
+            box_w = max(24, min(box_w, max_w))
+            box_h = max(24, min(box_h, max_h))
+            # Cover-crop to the chosen shape. Proportions stay correct (no stretch).
+            scale_f = max(box_w / float(max(1, custom.width)), box_h / float(max(1, custom.height)))
+            new_w = max(box_w, int(round(custom.width * scale_f)))
+            new_h = max(box_h, int(round(custom.height * scale_f)))
+            custom = custom.resize((new_w, new_h), Image.LANCZOS)
+            left = (new_w - box_w) // 2
+            top = (new_h - box_h) // 2
+            custom = custom.crop((left, top, left + box_w, top + box_h))
+            if shape_key == "circle":
+                mask = Image.new("L", (box_w, box_h), 0)
+                ImageDraw.Draw(mask).ellipse((0, 0, box_w - 1, box_h - 1), fill=255)
+                custom.putalpha(Image.composite(custom.getchannel("A"), Image.new("L", (box_w, box_h), 0), mask))
+        if opacity < 0.999:
+            custom.putalpha(custom.getchannel("A").point(lambda a: int(a * opacity)))
+        custom.save(dst, "PNG")
+        return custom.size
+    scale = 2
     size = max(18, int(30 * ref / 1080.0 * scale_mult)) * scale
     fnt = font("semibold", size)
     probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))

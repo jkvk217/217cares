@@ -10,11 +10,11 @@ Nothing goes to YouTube without approval.
 | Part | Status | Cost | Notes |
 | --- | --- | --- | --- |
 | Script writing | Real, optional | Free with Gemini free tier or a local Ollama model | Without either, the tool writes a built-in template draft from the topic points and says so in the dashboard. |
-| Narration | Real, can be turned off per video | Free (Microsoft Edge text-to-speech, `edge-tts`) | Needs internet. About 10 s per scene. With narration off, captions are timed for reading instead. |
+| Narration | Real, can be turned off per video | Free (Microsoft Edge text-to-speech, `edge-tts`, or local My voice cloning with Sopro) | Edge needs internet and takes about 10 s per scene. My voice runs locally on the CPU with the open-source Sopro model (Apache-2.0): it reads each scene's script in a voice cloned from your talking clip and takes about 1–2 minutes for a video. The model downloads once (then works offline), and no voice audio leaves this computer. With narration off, captions are timed for reading instead. |
 | Background music | Real (simple generated loops) | Free (built with Python on this computer) | Four tones: calm, hopeful, warm, light. Turn music on or off and pick the tone at the top of Studio. These are simple loops, not finished songs. |
 | Scene images | Real, unreliable | Free (Pollinations, no key) | The free tier is often busy or rate limited (HTTP 402/503). When it fails, the scene gets a branded text card made with Pillow. |
-| Presenter (you in the video) | Real, optional | Free | Voice only by default (voice plus scene images). At the top of Studio, pick the presenter for each video: "Voice only", "Me — my photo", or "Me — my talking clip". Pick the photo and clip files in Settings → Presenter files (put them in `youtube/presenter/`). This laptop cannot make a lip-synced clip by itself; make it outside the studio (SadTalker on Colab or a web tool) from your photo and the project's `narration.mp3`. |
-| Watermark | Real, optional | Free | Off by default. At the top of Studio, add the watermark and pick its placement (top-right, top-left, bottom-right, bottom-left), size (small, medium, large), and transparency (0% solid to 70% see-through). A pill with the channel name is drawn into the video on the next production. |
+| Presenter and narrator (you in the video) | Real, optional | Free | Scene images and AI voice by default. At the top of Studio, pick the narrator (AI voice or My voice) and the presenter (scene images only, my photo, or my talking clip). Upload your photo and talking clip in Settings → Presenter files. My voice uses the talking clip as a voice sample and reads the script of every scene with Sopro, a local CPU voice-cloning model. This laptop cannot make a lip-synced talking clip by itself; make the clip outside the studio (SadTalker on Colab or a web tool) from the project's `narration.mp3`. |
+| Watermark | Real, optional | Free | Off by default. At the top of Studio, add the watermark and pick its placement (top-right, top-left, bottom-right, bottom-left), size (small, medium, large), and transparency (0% solid to 70% see-through). A pill with the channel name is drawn into the video on the next production. In Settings → Video and images, upload a PNG, JPG, or WebP watermark image to use instead of the pill. Pick a watermark shape (Original, Square, or Circle) in Studio or Settings. The image is trimmed to fit the shape, not stretched. |
 | Captions | Real | Free | Drawn as PNG overlays with Pillow plus a `captions.srt` file. Timed from the narration word boundaries. |
 | Video render | Real | Free (FFmpeg) | H.264 + AAC, slow zoom per scene, caption overlays, outro card. Vertical 1080x1920 (9:16, Shorts) by default; pick Horizontal 1920x1080 (16:9) or Square 1080x1080 (1:1) per video at the top of Studio. |
 | Orientation and resolution | Real, optional | Free | At the top of Studio, pick the format for each video: Vertical 1080×1920 (9:16, Shorts), Horizontal 1920×1080 (16:9), or Square 1080×1080 (1:1). Scene images, cards, captions, watermark, and outro adapt to the chosen size. |
@@ -60,15 +60,24 @@ Files:
 - `topics.json`, `resources.json`, `config.json`, `state.json` – topics, verified help resources, settings, topic progress.
 - `projects/<id>/` – one folder per video (script, narration, images, captions, `video.mp4`, log).
 
-## Presenter (you in the video)
+## Presenter and narrator (you in the video)
 
-At the top of Studio, the **Presenter** choice is part of the **Voice** options row and applies to each video:
+At the top of Studio, the **Voice** options row has two separate choices for each video:
 
-- **Voice only — scene images** (default): the current style, AI voice plus scene images and captions.
-- **Me — my photo**: your photo on a branded card, with the same voice, captions, music, and outro.
-- **Me — my talking clip**: a talking clip of you replaces the scene images (the outro card stays). The studio fits it to the chosen frame (blurred fill around clips that do not match its shape), loops it when it is shorter than the narration, and adds captions.
+**Narrator** (who speaks):
 
-The photo and clip files are picked in Settings → **Presenter files**. Put files in `youtube/presenter/` (not committed): a clear, front-facing photo (JPG, PNG, WebP) and/or a talking clip (MP4, MOV, M4V, WebM). To make a free talking clip, use your photo and the project's `narration.mp3` with SadTalker on Google Colab or a web talking-photo tool, then save the result in `youtube/presenter/`. The upload still sets YouTube's altered/synthetic content label.
+- **AI voice** (default): the Edge voice picked with Voice gender and Narration voice.
+- **My voice**: the studio clones your voice from your uploaded talking clip (up to 20 seconds of its sound, saved as `voice/voice_ref.wav`) with Sopro, then reads each scene's script words in that cloned voice. Each scene gets its own generated audio, so scene lengths and captions follow the spoken script (then the outro is silent). Voice gender and Narration voice are grayed out. The talking clip must exist and have sound. Voice cloning runs on this computer and needs no key; the first run downloads the Sopro model (about 650 MB) from Hugging Face, and later runs use the local cache. It takes about 15–35 seconds per scene on this CPU. Voice sample audio stays on this computer. The tool uses Sopro 2.2.0 (Apache-2.0) by Samuel Vitorino; the model is `samuel-vitorino/sopro-v2-turbo` (Apache-2.0).
+
+**Presenter** (who is on screen):
+
+- **Scene images only** (default): scene images plus voice and captions.
+- **My photo**: your photo on a branded card with a slow zoom and gentle sway, with captions, music, and outro.
+- **My talking clip**: a talking clip of you replaces the scene images (the outro card stays). The studio fits it to the chosen frame (blurred fill around clips that do not match its shape), loops it when it is shorter than the narration, and adds captions.
+
+You can combine them. For example, pick Narrator: My voice and Presenter: My talking clip to show your clip on screen while the cloned voice reads the script. To have the script read in the usual AI voice with your clip on screen, pick Narrator: AI voice and Presenter: My talking clip.
+
+Upload your photo and talking clip in Settings → **Presenter files**. Files are saved in `youtube/presenter/` (not committed): a clear, front-facing photo (JPG, PNG, WebP) and a talking clip (MP4, MOV, M4V, WebM). Each upload is selected in Settings. To make a free talking clip, use your photo and the project's `narration.mp3` with SadTalker on Google Colab or a web talking-photo tool, then upload the result here. The upload still sets YouTube's altered/synthetic content label.
 
 ## Run the dashboard
 
@@ -87,9 +96,9 @@ Views:
 
 - **Overview** – counts, health chips (FFmpeg, edge-tts, AI, Pollinations, YouTube, music), active jobs, recent projects.
 - **Ideas** – built-in topics with categories (some with gentle humor), add your own, and **Generate ideas**. The category field takes a built-in category (money, housing, mind, rebuild, community, or Inspirational humor) or your own word (for example food or sleep); your own word needs AI to write ideas. With Gemini or Ollama set up, the AI writes fresh ideas (about one in three light-hearted; all Inspirational humor ideas are light and hopeful). Without AI, the button adds unused ready-made ideas from a built-in list of 30 (5 per category, marked "Built-in idea"), and says so. The list is in `ideas.py` (`TEMPLATE_IDEAS`). Reference channels are checked with YouTube RSS/oEmbed.
-- **Studio** – at the top, three option rows for this video. **Format**: pick the orientation and standard resolution (Vertical 1080×1920, Horizontal 1920×1080, or Square 1080×1080). **Voice**: add or remove narration, pick **Female voice** or **Male voice**, pick the narration voice, and pick the presenter (Voice only, Me — my photo, Me — my talking clip). **Video**: add or remove background music and its tone (calm, hopeful, warm, light), and add or remove the watermark with its placement, size, and transparency. Then edit the script, run content checks, produce the video, watch the preview, then **Approve** or **Reject** (with a note). A **Script tone** picker (Standard or Gentle humor) sits beside the script buttons; the AI uses it when it writes or rewrites the script (mental health videos stay calm). If the script or the video options change, the old video is marked out of date until you produce it again. A **Description and social posts** card drafts the YouTube description and all social posts from the script (AI when set up, else a clearly labeled built-in template). You can edit each post, see its character limit, and copy it. Drafts say where they came from (`social.source`), and content checks block invented numbers, links, or promises.
+- **Studio** – at the top, three option rows for this video. The project list has a **Removed from library** filter. **Remove from library** hides a project without deleting its files; open it there and click **Restore to library** to put it back. **Delete** (with a confirmation prompt) removes the project folder from this computer for good. Removing a scene asks for confirmation before it is taken out of the script. **Format**: pick the orientation and standard resolution (Vertical 1080×1920, Horizontal 1920×1080, or Square 1080×1080). **Voice**: add or remove narration, pick the narrator (AI voice or My voice), pick **Female voice** or **Male voice** and the narration voice for the AI voice, and pick the presenter (Scene images only, My photo, My talking clip). **Video**: add or remove background music and its tone (calm, hopeful, warm, light), and add or remove the watermark with its placement, size, and transparency. Then edit the script, run content checks, produce the video, watch the preview, then **Approve** or **Reject** (with a note). A **Script tone** picker (Standard or Gentle humor) sits beside the script buttons; the AI uses it when it writes or rewrites the script (mental health videos stay calm). If the script or the video options change, the old video is marked out of date until you produce it again. A **Description and social posts** card drafts the YouTube description and all social posts from the script (AI when set up, else a clearly labeled built-in template). You can edit each post, see its character limit, and copy it. Drafts say where they came from (`social.source`), and content checks block invented numbers, links, or promises.
 - **Schedule** – approved videos, upload now or schedule (`publishAt`), YouTube connection state.
-- **Settings** – channel, voice speed and pitch, presenter photo and clip files, video size, AI provider/key, upload defaults. The voice, presenter style, and watermark choices are per video and sit at the top of Studio.
+- **Settings** – channel, voice speed and pitch, upload and pick presenter photo and talking clip files, watermark image, video size, AI provider/key, upload defaults. The voice, presenter style, and watermark choices are per video and sit at the top of Studio.
 
 ## Command line
 
@@ -119,10 +128,18 @@ youtube\.venv\Scripts\python.exe youtube\run.py --upload --privacy private
 2. **YouTube (for upload):** in Google Cloud Console enable "YouTube Data API
    v3", create an OAuth client ID of type "Desktop app", save the JSON as
    `keys/youtube-client.json`, then click **Connect YouTube** in Schedule (or
-   run `run.py --auth`). See `notes/youtube-setup.md`.
+   run `run.py --auth`). See `notes/youtube-setup.md`. If an upload says the
+   API is turned off (error `accessNotConfigured`), open the Console link in
+   the error and click **Enable**, wait 2 minutes, then upload again. Do not
+   reconnect YouTube.
 3. **Music:** built-in generated loops need no setup. Use **Add background music** and **Music tone** at the top of Studio. To use music you have the rights to (for example from the YouTube Audio Library), put it in `youtube/music/` and select it in Settings; older projects that never saved audio choices use that file automatically. The generated loops are stored in `youtube/cache/music/` and are not committed.
 4. **Thumbnail image for Pollinations:** no key is needed. If it keeps failing,
    videos still render with branded text cards.
+5. **My voice (optional, free):** the studio venv needs the `sopro` package
+   (`youtube\.venv\Scripts\python.exe -m pip install sopro`). The first My voice
+   production downloads the Sopro voice-clone model (about 650 MB) from
+   Hugging Face; later runs use the local cache and need no internet. My voice
+   uses the talking clip from Settings → Presenter files as its voice sample.
 
 Do not commit `keys/`, `youtube/token.json`, `youtube/.venv/`, `youtube/bin/`,
 `youtube/work/` or `youtube/projects/` (all are gitignored).
