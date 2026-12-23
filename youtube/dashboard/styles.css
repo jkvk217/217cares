@@ -260,6 +260,12 @@ label.check input { margin-top: 3px; accent-color: var(--green); }
 .prow-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .prow-title { font-weight: 600; font-size: 13.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .prow-sub { color: var(--muted); font-size: 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.library-block { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.library-scroll { max-height: 36vh; }
+.library-row { cursor: default; }
+.library-open { background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.library-open:hover { text-decoration: underline; }
+.library-row .btn.tiny { align-self: flex-start; }
 .mini-bar { height: 4px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
 .mini-bar span { display: block; height: 100%; background: var(--amber); border-radius: 4px; transition: width .4s; }
 .workspace { display: flex; flex-direction: column; gap: 16px; min-width: 0; }

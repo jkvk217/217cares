@@ -76,7 +76,6 @@ def _domain(url):
 
 def _url_ok(found, allowed_urls):
     found = found.rstrip(".,;:!?")
-    a, b = _domain(found), None
     for allowed in allowed_urls:
         if _domain(allowed) == _domain(found):
             return True
@@ -145,6 +144,9 @@ def validate_script(script, topic, resources, cfg):
         errs.append(f'description must include the line: "{DISCLAIMER}"')
     if AI_DISCLOSURE_TAIL not in desc.lower():
         errs.append('description must include the AI disclosure line: "Narration and visuals were made with AI tools."')
+    err = _site_link_error(desc, cfg)
+    if err:
+        errs.append(err)
 
     tags = script.get("tags")
     if not isinstance(tags, list) or not (3 <= len(tags) <= 15):
@@ -183,6 +185,18 @@ def validate_script(script, topic, resources, cfg):
     return errs
 
 
+def _has_site_link(desc, site):
+    """True when the description holds a full link to the channel website."""
+    return any(_url_ok(m.group(0).rstrip(".,;:!?)"), [site]) for m in URL_RE.finditer(str(desc or "")))
+
+
+def _site_link_error(desc, cfg):
+    site = str(((cfg or {}).get("channel") or {}).get("siteUrl") or "").strip()
+    if site and not _has_site_link(desc, site):
+        return f'description must include the website link: "{site}"'
+    return ""
+
+
 def validate_description(desc, topic, resources, cfg=None):
     """Check only the YouTube description text. Returns a list of problems."""
     errs = []
@@ -193,6 +207,9 @@ def validate_description(desc, topic, resources, cfg=None):
         errs.append(f'description must include the line: "{DISCLAIMER}"')
     if AI_DISCLOSURE_TAIL not in desc.lower():
         errs.append('description must include the AI disclosure line: "Narration and visuals were made with AI tools."')
+    err = _site_link_error(desc, cfg)
+    if err:
+        errs.append(err)
     low = desc.lower()
     for phrase in BANNED_PHRASES:
         if phrase in low:

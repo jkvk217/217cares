@@ -54,6 +54,7 @@ Script rules:
 Description rules:
 - 2 to 4 short sentences about the problem and what the video covers. Start with the title idea in plain words.
 - Then a line "Where to get help:" followed by one line per resource used, written exactly as listed in the prompt (name, how to reach it, and website).
+- Then one line with the channel website link exactly as given: {site_url}
 - Then one line: "{ai_disclosure}"
 - Then one line exactly: "{disclaimer}"
 
@@ -90,7 +91,9 @@ def script_prompt(cfg, topic, resources, errors=None):
                 url=r.get("url", ""), note=r.get("note", "")))
     points = "\n".join("- " + str(p) for p in (topic.get("points") or []))
     channel = cfg.get("channel", {})
+    site_url = str(channel.get("siteUrl") or "").strip()
     system = _fill(SCRIPT_SYSTEM, {
+        "site_url": site_url,
         "min_scenes": int(vcfg.get("minScenes", 5)),
         "max_scenes": int(vcfg.get("maxScenes", 8)),
         "min_scene_words": int(lim.get("minSceneWords", 8)),
@@ -111,7 +114,7 @@ Points to cover (use these as the backbone, in your own words):
 
 Resources you MAY mention (do not add any other phone number, text number, website, or program):
 {res_lines}
-Site to mention only if it appears in the resource list above: {site}
+Channel website link that every description must include: {site}
 
 Write the JSON object for this video now."""
     prompt = prompt.format(
@@ -122,7 +125,7 @@ Write the JSON object for this video now."""
         title=topic.get("title", ""),
         points=points,
         res_lines="\n".join(res_lines) or "- (none)",
-        site=channel.get("siteUrl", ""),
+        site=site_url,
     )
     if errors:
         prompt += ("\n\nYour previous reply had these problems. Fix every one of them and return the full JSON object again:\n"
@@ -223,6 +226,7 @@ DESCRIPTION_SYSTEM = """You write the YouTube description for a Short video from
 Description rules:
 - 2 to 4 short sentences about the problem and what the video covers. Start with the title idea in plain words.
 - Then a line "Where to get help:" followed by one line per resource used, written exactly as listed in the prompt (name, how to reach it, and website).
+- Then one line with the channel website link exactly as given: {site_url}
 - Then one line exactly: "{ai_disclosure}"
 - Then one line exactly: "{disclaimer}"
 - Use ONLY the resources given in the prompt. Never invent or change a phone number, text number, website, address, program name, dollar amount, eligibility rule, or statistic.
@@ -247,8 +251,10 @@ def description_prompt(cfg, script, topic, resources, errors=None):
     scenes = []
     for sc in (script.get("scenes") or [])[:4]:
         scenes.append("- " + str(sc.get("onScreenText") or sc.get("narration") or "")[:120])
-    system = _fill(DESCRIPTION_SYSTEM, {"ai_disclosure": AI_DISCLOSURE, "disclaimer": DISCLAIMER})
+    site = str(channel.get("siteUrl") or "").strip()
+    system = _fill(DESCRIPTION_SYSTEM, {"site_url": site, "ai_disclosure": AI_DISCLOSURE, "disclaimer": DISCLAIMER})
     prompt = """Channel: {channel} - {tagline}
+Channel website link that every description must include: {site}
 Category: {category_label}
 Video title: {title}
 
@@ -266,7 +272,7 @@ Write the description JSON object now."""
         channel=channel.get("name", "Illinois Help Network"), tagline=channel.get("tagline", ""),
         category_label=labels.get(topic.get("category"), topic.get("category", "")),
         title=script.get("title") or topic.get("title", ""), points=points,
-        scenes="\n".join(scenes) or "- (none)", res_lines="\n".join(res_lines) or "- (none)")
+        scenes="\n".join(scenes) or "- (none)", res_lines="\n".join(res_lines) or "- (none)", site=site)
     if errors:
         prompt += ("\n\nYour previous reply had these problems. Fix every one of them and return the full JSON object again:\n"
                    + "\n".join("- " + e for e in errors))

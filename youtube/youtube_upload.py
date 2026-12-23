@@ -24,6 +24,7 @@ import json
 import os
 import re
 
+from script_writer import ensure_site_link
 from storage import BASE, now_iso
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
@@ -203,9 +204,11 @@ def upload(cfg, script, video_path, thumb_path, privacy="private", publish_at=""
     for t in up.get("defaultTags") or []:
         if t not in tags and len(tags) < 15:
             tags.append(str(t)[:30])
+    # Every description must carry the channel website link.
+    description = ensure_site_link(script.get("description"), cfg)[:5000]
     snippet = {
         "title": str(script.get("title", ""))[:100],
-        "description": str(script.get("description", ""))[:5000],
+        "description": description,
         "tags": tags,
         "categoryId": str(up.get("categoryId") or "22"),
         "defaultLanguage": "en",

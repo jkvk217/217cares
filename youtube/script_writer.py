@@ -235,6 +235,43 @@ def template_script(cfg, topic, resources):
     }
 
 
+def category_tag(cfg, topic):
+    """The category's short label, used as a YouTube tag (lowercase, max 30 chars)."""
+    cat = str((topic or {}).get("category") or "")
+    label = (cfg.get("categoryLabels") or {}).get(cat) or ""
+    return str(label).strip().lower()[:30]
+
+
+def ensure_category_tag(tags, cfg, topic):
+    """Add the category label to the tag list when it is not there yet."""
+    out = [str(t).strip() for t in (tags or []) if str(t).strip()]
+    tag = category_tag(cfg, topic)
+    if not tag or tag in [t.lower() for t in out]:
+        return out
+    if len(out) >= 15:
+        return out[:14] + [tag]
+    return out + [tag]
+
+
+def site_url(cfg):
+    return str(((cfg or {}).get("channel") or {}).get("siteUrl") or "").strip().rstrip("/")
+
+
+def ensure_site_link(desc, cfg):
+    """Add the channel website line when the description does not have it yet."""
+    desc = str(desc or "").strip()
+    site = site_url(cfg)
+    if not site:
+        return desc
+    if site.lower() in desc.lower():
+        return desc
+    line = "More help: " + site
+    idx = desc.lower().find(prompts.AI_DISCLOSURE.lower())
+    if idx >= 0:
+        return (desc[:idx].rstrip() + "\n" + line + "\n" + desc[idx:]).strip()
+    return (desc + "\n" + line).strip()
+
+
 def template_description(cfg, topic, resources, title=None):
     """Build the YouTube description from the topic and resources. No AI involved."""
     cfg = cfg or {}
@@ -246,12 +283,14 @@ def template_description(cfg, topic, resources, title=None):
     for r in resources:
         how = "; ".join(r.get("how") or []) or r.get("url", "")
         res_lines.append("- %s: %s. %s" % (r.get("name", ""), how, r.get("url", "")))
+    site = site_url(cfg)
+    site_line = ("More help: " + site + "\n") if site else ""
     return (
         "%s\n\n"
         "Small, practical steps for %s from Illinois Help Network. General guidance only. "
         "Share it with someone who could use it.\n\n"
-        "Where to get help:\n%s\n\n%s\n%s"
-    ) % (_sentence(title), label.lower(), "\n".join(res_lines), prompts.AI_DISCLOSURE, prompts.DISCLAIMER)
+        "Where to get help:\n%s\n\n%s%s\n%s"
+    ) % (_sentence(title), label.lower(), "\n".join(res_lines), site_line, prompts.AI_DISCLOSURE, prompts.DISCLAIMER)
 
 
 def write_description(cfg, script, topic, resources, log=print):
@@ -268,6 +307,7 @@ def write_description(cfg, script, topic, resources, log=print):
             ai_error = str(e)
             break
         desc = str(data.get("description") or "").strip() if isinstance(data, dict) else ""
+        desc = ensure_site_link(desc, cfg)
         errs = validate.validate_description(desc, topic or {}, resources or [], cfg)
         if not errs:
             log("    AI description passed content checks (%s)." % model)
@@ -328,6 +368,8 @@ def write_script(cfg, topic, resources, log=print):
             break
         ai_attempts += 1
         script = normalize_script(data)
+        script["description"] = ensure_site_link(script.get("description"), cfg)
+        script["tags"] = ensure_category_tag(script.get("tags"), cfg, topic)
         errs = validate.validate_script(script, topic, resources, cfg)
         if not errs:
             log("    AI draft passed all content checks (%s)." % model)

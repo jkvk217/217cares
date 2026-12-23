@@ -333,7 +333,7 @@ def set_project_library(pid, in_library):
     with LOCK:
         p["inLibrary"] = bool(in_library)
         p["removedFromLibraryAt"] = "" if in_library else now_iso()
-        _proj_log(p, "Project restored to the library." if in_library else "Project removed from the library (files kept).")
+        _proj_log(p, "Project added back to the library." if in_library else "Project removed from projects (files kept).")
         save_project(p)
     return p
 
@@ -985,9 +985,8 @@ def job_produce(job, project_id):
 
     _job_set(job, stage="thumbnail", percent=96, message="Making the thumbnail")
     thumb = os.path.join(pdir, "thumbnail.jpg")
-    label = (run_cfg.get("categoryLabels") or {}).get(p["topic"].get("category"), "")
     first_img = os.path.join(pdir, images[0]["file"].replace("/", os.sep))
-    visuals_mod.make_thumbnail(first_img, p["script"]["title"], label, thumb, run_cfg)
+    visuals_mod.make_thumbnail(first_img, p["script"]["title"], thumb, run_cfg)
 
     p = load_project(project_id)
     p["output"] = {
@@ -1063,7 +1062,9 @@ def job_upload(job, project_id, privacy="private", publish_at=""):
     def prog(frac):
         _job_set(job, stage="upload", percent=round(10 + 80 * frac, 1), message="Uploading to YouTube (%d%%)" % int(frac * 100))
 
-    res = youtube_upload.upload(cfg, p["script"], os.path.join(pdir, "video.mp4"),
+    upload_script = dict(p["script"])
+    upload_script["tags"] = script_writer.ensure_category_tag(upload_script.get("tags"), cfg, p.get("topic") or {})
+    res = youtube_upload.upload(cfg, upload_script, os.path.join(pdir, "video.mp4"),
                                 os.path.join(pdir, "thumbnail.jpg"), privacy, publish_iso,
                                 log=log, progress=prog)
     p = load_project(project_id)

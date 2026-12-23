@@ -14,7 +14,7 @@ import urllib.request
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-from storage import WATERMARKS, WATERMARK_SHAPES, now_iso
+from storage import BASE, WATERMARKS, WATERMARK_SHAPES, now_iso
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) IllinoisHelpNetworkVideoBot/1.0"}
 
@@ -396,7 +396,16 @@ def make_outro(cfg, dst, width, height):
     _save_image(bg.convert("RGB"), dst)
 
 
-def make_thumbnail(scene_path, title, label, dst, cfg):
+def _logo_path():
+    """Path to the website logo (assets/logo.png), with the dashboard copy as a fallback."""
+    for path in (os.path.join(os.path.dirname(BASE), "assets", "logo.png"),
+                 os.path.join(BASE, "dashboard", "logo.png")):
+        if os.path.isfile(path):
+            return path
+    return ""
+
+
+def make_thumbnail(scene_path, title, dst, cfg):
     """1280x720 review thumbnail. Shorts use the video frame unless the owner sets this."""
     W, H = 1280, 720
     colors = brand_colors(cfg)
@@ -420,12 +429,20 @@ def make_thumbnail(scene_path, title, label, dst, cfg):
     im = Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(im)
 
-    # Category chip
-    cf = font("bold", 26)
-    chip = str(label or "Illinois Help Network").upper()
-    tw = draw.textlength(chip, font=cf)
-    draw.rounded_rectangle((56, 52, 56 + tw + 40, 52 + 50), radius=25, fill=colors["amber"])
-    draw.text((76, 63), chip, font=cf, fill=colors["ink"])
+    # Website logo in the upper-right corner (replaces the old category chip).
+    logo_path = _logo_path()
+    if logo_path:
+        try:
+            with Image.open(logo_path) as src:
+                logo = src.convert("RGBA")
+            side = 104
+            logo = logo.resize((side, side), Image.LANCZOS)
+            mask = Image.new("L", (side, side), 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, side - 1, side - 1),
+                                                   radius=int(side * 0.22), fill=255)
+            im.paste(logo, (W - 56 - side, 46), mask)
+        except Exception:  # noqa: BLE001 - keep the thumbnail working without the logo
+            pass
 
     # Title
     size = 74

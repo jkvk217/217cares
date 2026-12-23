@@ -591,9 +591,7 @@ function allProjects() {
 }
 
 function fitFilter(p) {
-  const removed = p.inLibrary === false;
-  if (state.filter === 'removed') return removed;
-  if (removed) return false;
+  if (p.inLibrary === false) return false;
   if (state.filter === 'all') return true;
   const onYt = Boolean(p.youtube && p.youtube.videoId);
   if (state.filter === 'review') return p.status === 'ready_for_review' && !onYt;
@@ -607,8 +605,8 @@ function fitFilter(p) {
 function projectListHtml(projects) {
   const running = (state.ov && state.ov.running) || {};
   const shown = projects.filter(fitFilter);
+  const library = projects.filter((p) => p.inLibrary === false);
   const inLibrary = projects.filter((p) => p.inLibrary !== false);
-  const removedCount = projects.length - inLibrary.length;
   return `<div class="plist-head">
       <div class="spread"><h3 style="margin:0;font-size:18px">Projects</h3><button class="btn tiny primary" data-action="quick-new">+ New</button></div>
       <select id="studio-filter" aria-label="Filter projects">
@@ -618,7 +616,6 @@ function projectListHtml(projects) {
         <option value="approved" ${state.filter === 'approved' ? 'selected' : ''}>Approved, not uploaded</option>
         <option value="youtube" ${state.filter === 'youtube' ? 'selected' : ''}>On YouTube</option>
         <option value="stopped" ${state.filter === 'stopped' ? 'selected' : ''}>Failed, rejected, or interrupted</option>
-        <option value="removed" ${state.filter === 'removed' ? 'selected' : ''}>Removed from library (${removedCount})</option>
       </select>
     </div>
     <div class="plist-scroll">
@@ -630,6 +627,15 @@ function projectListHtml(projects) {
           ${r ? `<span class="mini-bar"><span style="width:${Math.max(4, Math.round(r.percent || 0))}%"></span></span>` : ''}
         </button>`;
       }).join('') : '<p class="hint" style="padding:8px 4px">No projects match this filter.</p>'}
+    </div>
+    <div class="library-block">
+      <h3 style="margin:0;font-size:15px">Library (${library.length})</h3>
+      ${library.length ? `<div class="plist-scroll library-scroll">${library.map((p) => `
+        <div class="prow library-row ${p.id === state.projectId ? 'active' : ''}">
+          <button class="prow-title library-open" data-action="select-project" data-pid="${esc(p.id)}">${esc(p.title)}</button>
+          <span class="prow-sub">${badge(p.status, p.statusLabel)} <span>${esc(catShort(p.category))}</span></span>
+          <button class="btn tiny" data-action="restore-to-library" data-pid="${esc(p.id)}">Add back to the library</button>
+        </div>`).join('')}</div>` : '<p class="hint">Projects you remove from the list go here.</p>'}
     </div>`;
 }
 
@@ -638,7 +644,7 @@ function renderStudio() {
   if (!el) return;
   const projects = allProjects();
   const mobilePick = projects.length ? `<div class="studio-mobile-pick"><label class="field"><span>Project</span>
-      <select id="mobile-project">${projects.map((p) => `<option value="${esc(p.id)}" ${p.id === state.projectId ? 'selected' : ''}>${esc(short(p.title, 40))} — ${esc(p.statusLabel)}${p.inLibrary === false ? ' (removed from library)' : ''}</option>`).join('')}</select></label></div>` : '';
+      <select id="mobile-project">${projects.map((p) => `<option value="${esc(p.id)}" ${p.id === state.projectId ? 'selected' : ''}>${esc(short(p.title, 40))} — ${esc(p.statusLabel)}${p.inLibrary === false ? ' (in Library)' : ''}</option>`).join('')}</select></label></div>` : '';
   if (!state.project) {
     const emptyCard = `<div class="card empty">
       <h3>Studio</h3>
@@ -801,15 +807,13 @@ function workspaceHtml() {
       ${tonePicker}
       <button class="btn ghost" data-action="regenerate" ${busy ? 'disabled' : ''} title="Ask the AI writer for a fresh draft. Falls back to the built-in template draft when AI is not available.">${p.script ? 'Regenerate with AI' : 'Write script with AI'}</button>
       <span class="row right" style="margin-left:auto;gap:6px">
-        ${inLibrary
-          ? `<button class="btn ghost small" data-action="remove-from-library" ${busy ? 'disabled' : ''} title="Remove this project from the library. The files stay on this computer.">Remove from library</button>`
-          : `<button class="btn ghost small" data-action="restore-to-library" title="Put this project back in the library.">Restore to library</button>`}
+        ${inLibrary ? `<button class="btn ghost small" data-action="remove-from-library" ${busy ? 'disabled' : ''} title="Move this project from the Projects list to the Library. The files stay on this computer.">Remove from projects</button>` : ''}
         ${p.status !== 'uploaded' && p.status !== 'scheduled' && p.status !== 'published' ? `<button class="btn danger small" data-action="delete-project" ${busy ? 'disabled' : ''} title="Delete the project folder on this computer. This cannot be undone.">Delete</button>` : ''}
       </span>
     </div>
     <div id="studio-progress" class="progress-card" ${running ? '' : 'hidden'}>${running ? progressHtml(running) : ''}</div>
     <div id="studio-notice" class="alert warn" ${state.studioNotice ? '' : 'hidden'}>${esc(state.studioNotice)} <button class="btn tiny" data-action="force-reload">Reload editor</button></div>
-    ${!inLibrary ? `<div class="alert warn"><strong>This project is removed from the library.</strong> Its files are still on this computer. <button class="btn tiny ghost" data-action="restore-to-library">Restore to library</button></div>` : ''}
+    ${!inLibrary ? `<div class="alert warn"><strong>This project is in the Library.</strong> The files are still on this computer. <button class="btn tiny ghost" data-action="restore-to-library">Add back to the library</button></div>` : ''}
     ${p.error ? `<div class="alert error"><strong>${esc(STAGE_NAMES[p.error.stage] || p.error.stage || 'Task')} failed.</strong> ${linkify(p.error.message)} <button class="btn tiny ghost" data-action="retry" data-stage="${esc(p.error.stage || '')}">Retry</button></div>` : ''}
     ${(!running && p.status === 'producing' && !freshProducing) ? `<div class="alert warn"><strong>Production was interrupted.</strong> The server may have restarted while the video was rendering. Click "${esc(produceLabel)}" to run it again.</div>` : ''}
     ${(p.scriptMeta && p.scriptMeta.warning) ? `<div class="alert warn">${esc(p.scriptMeta.warning)} You can edit this draft freely, or add an AI key in Settings and regenerate it.</div>` : ''}
@@ -1145,7 +1149,6 @@ async function renderSchedule() {
   const hasYt = (p) => Boolean(p.youtube && p.youtube.videoId);
   const approved = projects.filter((p) => p.status === 'approved' && !hasYt(p));
   const onYt = projects.filter((p) => hasYt(p) || ['scheduled', 'uploaded', 'published'].includes(p.status));
-  const waiting = projects.filter((p) => p.status === 'ready_for_review' && !hasYt(p));
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'local time';
   const defPrivacy = (state.configData && state.configData.config.upload && state.configData.config.upload.privacy) || 'private';
   const active = (state.ov.activeJobs || []).filter((j) => j.kind === 'upload' || j.kind === 'connect');
@@ -1192,8 +1195,6 @@ async function renderSchedule() {
     <div id="schedule-progress" class="stack" style="margin-bottom:16px" ${active.length ? '' : 'hidden'}>
       ${active.map((j) => `<div class="progress-card">${progressHtml(j)}</div>`).join('')}
     </div>
-
-    ${waiting.length ? `<div class="alert warn" style="margin-bottom:16px"><strong>${waiting.length} video(s) waiting for your approval.</strong> Review them in Studio before they can be uploaded. <button class="btn tiny" data-view="studio" data-filter="review">Open Studio</button></div>` : ''}
 
     <div class="card" style="margin-bottom:16px">
       <h3>Approved, ready to upload (${approved.length})</h3>
@@ -1432,7 +1433,7 @@ function renderSettings() {
             <label class="field"><span>YouTube category id <em>— 22 is People and Blogs</em></span><input type="text" id="s-up-cat" maxlength="4" value="${esc(up.categoryId || '22')}"></label>
             <label class="field"><span>Default tags <em>— comma separated</em></span><input type="text" id="s-up-tags" value="${esc((up.defaultTags || []).join(', '))}"></label>
           </div>
-          <p class="hint">Titles must be 90 characters or fewer and descriptions must include the AI disclosure and general-information lines. Content checks enforce both before rendering.</p>
+          <p class="hint">Titles must be 90 characters or fewer and descriptions must include the website link, the AI disclosure line, and the general-information line. Content checks enforce these before rendering, and the upload step adds the website link if it is missing.</p>
         </div>
         </div>
 
@@ -1685,34 +1686,36 @@ async function reopen() {
 
 async function removeFromLibrary() {
   const p = state.project; if (!p) return;
-  const msg = (state.dirty || state.postsDirty)
-    ? 'Remove this project from the library? Unsaved edits will be lost. The project files stay on this computer.'
-    : 'Remove this project from the library? The files stay on this computer. You can find it again under "Removed from library".';
+  const msg = 'Move this project from the Projects list to the Library? ' +
+    ((state.dirty || state.postsDirty) ? 'Unsaved edits will be lost. ' : '') +
+    'The files stay on this computer.';
   if (!confirm(msg)) return;
   try {
     await api('/api/projects/' + encodeURIComponent(p.id) + '/library/remove', { method: 'POST', body: {} });
     state.projectId = ''; state.project = null; state.projectPayload = null; state.draft = null;
     state.dirty = false; state.postsDirty = false;
     try { localStorage.removeItem('cares.projectId'); } catch (e) { /* ignore */ }
-    toast('Removed from library. The files are kept.');
+    toast('Moved to the Library. The files are kept.');
     await refreshOverview();
     enterStudio();
   } catch (e) { toast(e.message, true); }
 }
 
-async function restoreToLibrary() {
-  const p = state.project; if (!p) return;
+async function restoreToLibrary(pid) {
+  const id = pid || (state.project && state.project.id);
+  if (!id) return;
   try {
-    await api('/api/projects/' + encodeURIComponent(p.id) + '/library/restore', { method: 'POST', body: {} });
-    toast('Project restored to the library.');
+    await api('/api/projects/' + encodeURIComponent(id) + '/library/restore', { method: 'POST', body: {} });
+    if (state.project && state.project.id === id) state.project.inLibrary = true;
+    toast('Added back to the library.');
     await refreshOverview();
-    try { await loadProject(p.id); } catch (e) { toast(e.message, true); }
+    renderStudio();
   } catch (e) { toast(e.message, true); }
 }
 
 async function deleteProject() {
   const p = state.project; if (!p) return;
-  if (!confirm('Delete this project and its generated files from this computer? This cannot be undone. To keep the files and only hide the project, use Remove from library instead.')) return;
+  if (!confirm('Delete this project and its generated files from this computer? This cannot be undone. To keep the files and only hide the project, use Remove from projects instead.')) return;
   try {
     await api('/api/projects/' + encodeURIComponent(p.id) + '/delete', { method: 'POST', body: {} });
     state.projectId = ''; state.project = null; state.projectPayload = null; state.draft = null;
@@ -1995,7 +1998,7 @@ const ACTIONS = {
   'unschedule': (ds) => unschedule(ds.pid),
   'delete-project': () => deleteProject(),
   'remove-from-library': () => removeFromLibrary(),
-  'restore-to-library': () => restoreToLibrary(),
+  'restore-to-library': (ds) => restoreToLibrary(ds.pid),
   'add-scene': () => addScene(),
   'remove-scene': (ds) => removeScene(Number(ds.i)),
   'force-reload': async () => { if (state.projectId) { try { await loadProject(state.projectId); } catch (e) { toast(e.message, true); } } },
